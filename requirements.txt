@@ -1,0 +1,4 @@
+# Dependências mínimas. Instalar em Linux, macOS ou WSL2 (Python 3.10 a 3.14).
+# Recomenda-se instalar com o arquivo de constraints oficial do Airflow (ver README).
+apache-airflow==3.3.2
+apache-airflow-providers-postgres>=7.0,<8

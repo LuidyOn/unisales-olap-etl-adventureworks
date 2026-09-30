@@ -1,0 +1,292 @@
+# Documentação Técnica — Data Warehouse de Vendas AdventureWorks (OLAP e ETL)
+
+**Disciplina:** OLAP e ETL — UniSales
+**Autor:** Luiz Gabriel de Oliveira Ferreira — Matrícula 6924106557
+**Repositório:** `unisales-olap-etl-adventureworks`
+
+Este documento reúne as decisões técnicas do projeto e serve de base para o artigo e para a apresentação. Os artefatos citados estão em `sql/`, `dags/` e `docs/`.
+
+## 1. Contexto: o AdventureWorks OLTP
+
+AdventureWorks é a base de exemplo da Microsoft que simula uma fabricante de bicicletas e acessórios. É um banco **OLTP** (*On-Line Transaction Processing*): normalizado, com dezenas de tabelas distribuídas em schemas (`sales`, `production`, `person`, `humanresources`, `purchasing`) e otimizado para registrar transações (pedidos, produtos, clientes), não para consultas analíticas agregadas.
+
+Neste projeto a base é usada na versão para PostgreSQL ("AdventureWorks-for-Postgres"), na qual schemas, tabelas e colunas ficam em letras minúsculas (`sales.salesorderheader`, `modifieddate`). Uma característica essencial para o ETL: **todas as tabelas possuem a coluna `modifieddate`**, que registra a última alteração de cada linha.
+
+Análise das tabelas do domínio de vendas usadas pelo ETL:
+
+| Tabela OLTP | Linhas (referência) | Papel | Colunas utilizadas |
+|-------------|--------------------:|-------|--------------------|
+| `sales.salesorderheader` | 31.465 | Cabeçalho do pedido | `salesorderid`, `orderdate`, `customerid`, `territoryid`, `modifieddate` |
+| `sales.salesorderdetail` | 121.317 | Item do pedido | `salesorderdetailid`, `salesorderid`, `productid`, `orderqty`, `unitprice`, `unitpricediscount`, `modifieddate` |
+| `sales.customer` | 19.820 | Cliente (pessoa e/ou loja) | `customerid`, `personid`, `storeid`, `modifieddate` |
+| `person.person` | 19.972 | Dados da pessoa | `businessentityid`, `firstname`, `lastname`, `modifieddate` |
+| `sales.store` | 701 | Dados da loja | `businessentityid`, `name`, `modifieddate` |
+| `sales.salesterritory` | 10 | Território de vendas | `territoryid`, `name`, `countryregioncode`, `"group"`, `modifieddate` |
+| `production.product` | 504 | Produto | `productid`, `name`, `productsubcategoryid`, `modifieddate` |
+| `production.productsubcategory` | 37 | Subcategoria | `productsubcategoryid`, `productcategoryid`, `name`, `modifieddate` |
+| `production.productcategory` | 4 | Categoria | `productcategoryid`, `name`, `modifieddate` |
+
+Observações relevantes da análise do OLTP:
+
+- O relacionamento pedido → item é 1:N; o item (`salesorderdetail`) é a menor unidade de venda.
+- O cliente pode ser uma pessoa (`personid`), uma loja (`storeid`) ou uma pessoa vinculada a uma loja (ambos preenchidos). Não existem clientes sem os dois.
+- A hierarquia produto → subcategoria → categoria está normalizada em três tabelas.
+- Na versão PostgreSQL a coluna calculada `LineTotal` do SQL Server não existe como coluna física; os valores financeiros são calculados no ETL.
+- `salesorderdetailid` é único em toda a tabela (gerado por sequência), o que permite usá-lo como chave natural da fato.
+- Todos os pedidos possuem território e cliente preenchidos.
+- O pacote atual do AdventureWorks distribuído pela Microsoft cobre pedidos de 30/05/2022 a 29/06/2025 (pacotes antigos cobrem 2011 a 2014). O ETL não depende do período.
+
+## 2. Domínio escolhido: vendas
+
+O trabalho modela **apenas o domínio de vendas**: itens de pedidos de venda com seus produtos, clientes, territórios e datas. É o menor domínio que permite demonstrar todos os conceitos exigidos (Star Schema, granularidade, ETL incremental, indicadores) sem modelar o banco inteiro. Compras, produção, recursos humanos e estoque ficam fora do escopo.
+
+## 3. Diferença entre o OLTP de origem e o DW criado
+
+| Aspecto | OLTP (AdventureWorks) | DW (schema `dw`) |
+|---------|-----------------------|------------------|
+| Objetivo | Registrar transações | Analisar vendas agregadas |
+| Modelo | Normalizado (muitas tabelas, joins longos) | Star Schema (1 fato + 4 dimensões) |
+| Produto | 3 tabelas (produto, subcategoria, categoria) | 1 dimensão com a hierarquia "achatada" |
+| Cliente | 3 tabelas (customer, person, store) | 1 dimensão com nome e tipo resolvidos |
+| Data | Coluna `orderdate` no pedido | Dimensão `dim_date` com dia, mês, trimestre e ano |
+| Chaves | Naturais (`productid`, `customerid`) | Substitutas (`product_key`, `customer_key`) + naturais para UPSERT |
+| Valores | `unitprice`, `unitpricediscount`, `orderqty` | Medidas já calculadas (`gross_amount`, `discount_amount`, `net_amount`) |
+| Atualização | Contínua, linha a linha | Carga periódica incremental (watermark) |
+
+Por simplicidade, o DW é criado **no mesmo banco PostgreSQL** do AdventureWorks, em schemas separados (`dw` e `stg`). Isso permite que a extração seja um único `INSERT ... SELECT` em SQL, sem conexão entre bancos. Em um cenário corporativo o DW ficaria em outro servidor e a extração usaria uma ferramenta de integração ou `dblink`/FDW, sem mudar a lógica aqui apresentada.
+
+## 4. Star Schema utilizado
+
+O diagrama está em `docs/star_schema.puml` (PlantUML). Estrutura:
+
+```
+        dim_date                 dim_product
+              \                   /
+               \                 /
+                >  fact_sales   <
+               /                 \
+              /                   \
+      dim_customer              dim_territory
+```
+
+- As quatro dimensões se ligam **diretamente** à `fact_sales` por chave estrangeira.
+- Não há tabelas intermediárias entre dimensões (não é snowflake): subcategoria e categoria são colunas de `dim_product`; pessoa e loja são resolvidas em `dim_customer`.
+- Cada dimensão tem uma chave substituta (`*_key`) e a chave natural do OLTP (`*_id`) com restrição `UNIQUE`, usada no UPSERT.
+
+## 5. Granularidade
+
+> **A granularidade da tabela `fact_sales` corresponde a um item de um pedido de venda do AdventureWorks.**
+
+Cada registro de `sales.salesorderdetail` origina, conceitualmente, um registro da `fact_sales`. Consequências:
+
+- Um pedido com N produtos gera N linhas na fato, com o mesmo `sales_order_id`.
+- Indicadores por pedido usam `COUNT(DISTINCT sales_order_id)`.
+- A carga inicial gera exatamente o número de itens do OLTP (121.317 no AdventureWorks de referência), o que é verificado em `sql/04_validation.sql`.
+
+## 6. Dimensões
+
+| Dimensão | Chave | Atributos | Origem |
+|----------|-------|-----------|--------|
+| `dim_date` | `date_key` (AAAAMMDD) | `full_date`, `day`, `month`, `month_name`, `quarter`, `year` | `salesorderheader.orderdate` |
+| `dim_product` | `product_key` | `product_id`, `product_name`, `subcategory_name`, `category_name` | `product` + `productsubcategory` + `productcategory` |
+| `dim_customer` | `customer_key` | `customer_id`, `customer_name`, `customer_type` (`Pessoa`/`Loja`) | `customer` + `person` + `store` |
+| `dim_territory` | `territory_key` | `territory_id`, `territory_name`, `country_region_code`, `territory_group` | `salesterritory` |
+
+Regras de derivação:
+
+- `customer_type = 'Loja'` quando `sales.customer.storeid` está preenchido; caso contrário `'Pessoa'`. O nome é o da loja, quando houver, senão `firstname || ' ' || lastname` da pessoa.
+- `dim_date` recebe apenas as datas em que houve pedido (inseridas conforme aparecem na staging). `month_name` é gerado pelo PostgreSQL em inglês (`TO_CHAR(..., 'FMMonth')`).
+- Os atributos descritivos são sobrescritos a cada reprocessamento (ver seção 11); o histórico de versões não é mantido (não há SCD tipo 2, fora do escopo).
+
+O detalhamento coluna a coluna está em `docs/dicionario_dados.md`.
+
+## 7. Tabela fato
+
+`fact_sales` guarda, por item de pedido:
+
+| Grupo | Colunas |
+|-------|---------|
+| Identificação | `sales_order_detail_id` (PK, chave natural), `sales_order_id` |
+| Chaves das dimensões | `date_key`, `product_key`, `customer_key`, `territory_key` (FKs) |
+| Medidas de origem | `order_qty`, `unit_price`, `unit_price_discount` |
+| Medidas calculadas | `gross_amount`, `discount_amount`, `net_amount` |
+| Controle | `source_modified_at` |
+
+Cálculos (feitos na task `load_fact_sales`):
+
+```
+gross_amount    = order_qty * unit_price
+discount_amount = ROUND(gross_amount * unit_price_discount, 4)
+net_amount      = gross_amount - discount_amount
+```
+
+`unit_price_discount` no AdventureWorks é uma fração (0.02 = 2%), e `net_amount` equivale ao `LineTotal` original (`UnitPrice * (1 - UnitPriceDiscount) * OrderQty`). O arredondamento explícito do desconto a 4 casas garante que `net_amount = gross_amount - discount_amount` seja exato na fato, o que é verificado na validação. Em teste local, a soma de `net_amount` (109.846.381,39) reproduziu a soma dos subtotais dos pedidos do OLTP (109.846.381,40) com diferença de um centavo, decorrente de arredondamento.
+
+## 8. Estratégia de ETL incremental
+
+Resumo: **na primeira execução são processados os registros existentes. Nas execuções seguintes, o sistema compara o `modifieddate` dos dados de origem com o último watermark salvo e processa apenas registros novos ou alterados.**
+
+Passos de cada execução:
+
+1. Consultar o último watermark bem-sucedido em `dw.etl_control`.
+2. Selecionar no OLTP somente os itens cujo `source_modified_at` é maior que o watermark.
+3. Carregar esses itens em `stg.sales_incremental`.
+4. Inserir/atualizar as dimensões a partir da staging (UPSERT).
+5. Inserir/atualizar a `fact_sales` a partir da staging (UPSERT).
+6. Validar a carga.
+7. Somente após sucesso, gravar o novo watermark.
+
+Definição de `source_modified_at`: como um item de venda depende de várias tabelas com datas de modificação diferentes, usa-se a regra simples e explícita
+
+```sql
+GREATEST(sod.modifieddate, soh.modifieddate,
+         p.modifieddate, psc.modifieddate, pc.modifieddate,
+         c.modifieddate, pe.modifieddate, s.modifieddate,
+         st.modifieddate)
+```
+
+Assim, uma alteração no item, no pedido, no produto (ou sua categoria), no cliente (ou sua pessoa/loja) ou no território faz o item ser reprocessado, e a dimensão correspondente é atualizada pelo UPSERT. É a forma mais simples de manter fato e dimensões coerentes sem CDC, triggers ou ferramentas externas. O custo é que uma alteração em um produto reprocessa todos os itens daquele produto ("registros realmente impactados pela estratégia"); com o volume do AdventureWorks isso leva poucos segundos.
+
+Limitações assumidas (fora do escopo): exclusões físicas no OLTP não são detectadas; alterações feitas sem atualizar `modifieddate` não são detectadas; não há histórico de versões nas dimensões.
+
+## 9. Watermark
+
+A tabela `dw.etl_control` guarda uma linha por processo:
+
+| Coluna | Uso |
+|--------|-----|
+| `process_name` | `adventureworks_sales_dw` (nome da DAG) |
+| `last_successful_modified_at` | Watermark: maior `source_modified_at` carregado com sucesso; `NULL` antes da carga inicial |
+| `last_run_at` | Data/hora da última execução bem-sucedida |
+| `last_rows_processed` | Itens processados na última execução |
+
+Comportamento esperado na demonstração:
+
+| Execução | Situação | Itens processados | Watermark |
+|----------|----------|-------------------|-----------|
+| 1 | `last_successful_modified_at` é NULL | Todos (121.317 na base de referência) | Passa a ser o maior `source_modified_at` carregado |
+| 2 | Nenhuma alteração na origem | 0 | Mantido |
+| 3 | Após inserir/alterar registros de teste | Somente os itens novos/alterados e os impactados | Avança para a nova data máxima |
+
+Quando a staging fica vazia, `update_watermark` mantém o valor anterior (`COALESCE`). A comparação é estrita (`>`), e a nova marca é o máximo do conjunto efetivamente carregado, portanto nenhum registro fica "entre" dois watermarks.
+
+## 10. Staging
+
+`stg.sales_incremental` é uma única tabela transitória:
+
+- É esvaziada (`TRUNCATE`) no início de cada execução, em `prepare_staging`.
+- Recebe apenas os itens da execução atual, já com os joins do OLTP resolvidos (nome do produto, categoria, cliente, território).
+- Alimenta tanto as dimensões quanto a fato, o que deixa o fluxo linear e fácil de inspecionar: basta consultar a staging para ver exatamente o que a execução processou.
+
+```
+AdventureWorks OLTP  →  extract_incremental  →  stg.sales_incremental  →  load_dimensions  →  load_fact_sales
+```
+
+## 11. UPSERT
+
+Todas as cargas usam `INSERT ... ON CONFLICT ... DO UPDATE` do PostgreSQL:
+
+| Tabela | Conflito em | Ação |
+|--------|-------------|------|
+| `dim_date` | `date_key` | `DO NOTHING` (atributos de data nunca mudam) |
+| `dim_product` | `product_id` | Atualiza nome, subcategoria e categoria |
+| `dim_customer` | `customer_id` | Atualiza nome e tipo |
+| `dim_territory` | `territory_id` | Atualiza nome, país e grupo |
+| `fact_sales` | `sales_order_detail_id` | Atualiza chaves, medidas e `source_modified_at` |
+
+Efeitos: uma alteração na origem atualiza a linha existente em vez de duplicá-la; uma reexecução da DAG com os mesmos dados não cria duplicatas (idempotência); a chave substituta das dimensões é preservada nas atualizações, então a fato não precisa ser recarregada quando só um atributo descritivo muda.
+
+## 12. Fluxo da DAG
+
+DAG `adventureworks_sales_dw` (`dags/adventureworks_sales_dw.py`), execução manual (`schedule=None`) para a demonstração:
+
+```
+prepare_staging >> extract_incremental >> load_dimensions >> load_fact_sales >> validate_load >> update_watermark
+```
+
+Implementação: TaskFlow API (`@dag`/`@task`), uma função Python por task, cada uma executando SQL via `PostgresHook` na conexão `adventureworks_db`. A senha não está no código: a conexão é cadastrada na interface do Airflow ou na variável de ambiente `AIRFLOW_CONN_ADVENTUREWORKS_DB`. O SQL do ETL fica no próprio arquivo da DAG, como constantes, para facilitar a leitura e a apresentação.
+
+## 13. Descrição de cada task
+
+| Task | Responsabilidade | SQL executado | Log gerado |
+|------|------------------|---------------|------------|
+| `prepare_staging` | Garantir que o DW existe e limpar a staging | `sql/01_create_dw.sql` (idempotente) e `sql/02_create_staging.sql` (cria e `TRUNCATE`) | Scripts executados |
+| `extract_incremental` | Ler o watermark e copiar do OLTP para a staging só os itens com `source_modified_at > watermark` | `SQL_GET_WATERMARK`, `SQL_EXTRACT` | Watermark usado e quantidade extraída |
+| `load_dimensions` | UPSERT de `dim_date`, `dim_product`, `dim_customer`, `dim_territory` a partir da staging | `SQL_LOAD_DIM_*` | Linhas afetadas por dimensão |
+| `load_fact_sales` | Calcular as medidas e fazer UPSERT da fato, buscando as chaves substitutas nas dimensões | `SQL_LOAD_FACT_SALES` | Linhas afetadas |
+| `validate_load` | Executar cinco verificações; qualquer resultado diferente de zero lança exceção | `SQL_VALIDATIONS` | Resultado de cada verificação e total da fato |
+| `update_watermark` | Gravar o maior `source_modified_at` da staging como novo watermark, além de `last_run_at` e `last_rows_processed` | `SQL_UPDATE_WATERMARK` | Watermark antes e depois |
+
+A decisão de executar `01_create_dw.sql` dentro de `prepare_staging` é uma pequena alteração em relação ao fluxo original: como o script é idempotente, isso torna a DAG autossuficiente (funciona mesmo se o DW ainda não tiver sido criado manualmente) sem acrescentar tasks.
+
+Verificações de `validate_load`:
+
+1. Itens da staging ausentes na fato.
+2. Itens da staging cujos valores diferem dos gravados na fato (prova de que o UPSERT atualizou).
+3. Linhas da fato sem dimensão correspondente.
+4. `sales_order_detail_id` duplicado na fato.
+5. Linhas com cálculo financeiro incoerente (`gross ≠ qty × price` ou `net ≠ gross − discount`).
+
+## 14. Dependências
+
+As dependências são lineares e explícitas no código (`>>`). Cada task só inicia se a anterior terminar com sucesso (regra padrão `all_success` do Airflow):
+
+- `extract_incremental` depende de `prepare_staging`, pois a staging precisa existir e estar vazia.
+- `load_dimensions` depende de `extract_incremental`, pois lê a staging.
+- `load_fact_sales` depende de `load_dimensions`, pois precisa das chaves substitutas já existentes.
+- `validate_load` depende de `load_fact_sales`.
+- `update_watermark` depende de `validate_load`: o watermark só avança após carga e validação bem-sucedidas.
+
+## 15. Tratamento de falhas
+
+- Se qualquer task falhar, as seguintes não executam e o watermark **não** é atualizado. Na próxima execução os mesmos itens são extraídos novamente (o watermark antigo continua valendo).
+- Cada carga é um único comando SQL, portanto atômica: em caso de erro no meio da carga da fato, nada é gravado parcialmente.
+- Como as cargas são UPSERT, reprocessar os mesmos itens após uma falha não gera duplicatas.
+- As dimensões carregadas antes de uma falha na fato permanecem no DW; isso é inofensivo, pois serão apenas atualizadas na reexecução.
+- Os logs do Airflow registram quantos itens foram extraídos, quantas linhas cada carga afetou e o resultado de cada validação.
+
+## 16. Justificativas das decisões de modelagem
+
+| Decisão | Justificativa |
+|---------|---------------|
+| Apenas o domínio de vendas | Menor escopo que cobre todos os requisitos; evita modelar 68 tabelas. |
+| Star Schema com 4 dimensões | Modelo pedido no trabalho; joins curtos e consultas simples para os indicadores. |
+| Grão = item de pedido | É a menor unidade de venda; permite calcular todos os KPIs (por pedido, produto, cliente, território, tempo) sem perda de detalhe. |
+| Hierarquia de produto achatada em `dim_product` | Evita snowflake; categoria e subcategoria são apenas atributos descritivos. |
+| Cliente com `customer_type` (`Pessoa`/`Loja`) | Resolve, de forma simples, a estrutura pessoa/loja do OLTP em um único atributo analítico. |
+| Chaves substitutas + chave natural `UNIQUE` | Padrão de DW; a chave natural permite o UPSERT e a substituta isola a fato de mudanças no OLTP. |
+| `date_key` AAAAMMDD | Legível, ordenável e fácil de derivar da data. |
+| Medidas calculadas na carga | Os KPIs viram `SUM` simples e o cálculo financeiro é feito uma única vez, com validação. |
+| DW no mesmo banco (schemas `dw`/`stg`) | ETL 100% em SQL, sem transferência de dados entre bancos; suficiente para o objetivo acadêmico. |
+| Incremental por watermark com `GREATEST` de `modifieddate` | Simples de explicar, usa apenas colunas que o AdventureWorks já possui e mantém dimensões e fato sincronizadas. |
+| Uma única staging | Torna visível o que cada execução processou, sem múltiplas camadas. |
+| Uma DAG com seis tasks lineares | Cada task tem uma responsabilidade clara; a ordem reflete o fluxo ETL. |
+| Sem SCD tipo 2, dashboard ou ferramentas extras | Fora do escopo do trabalho; mantém o projeto mínimo e didático. |
+
+## 17. Relação dos 10 indicadores (`sql/03_kpis.sql`)
+
+| Nº | Indicador | Cálculo | Tabelas |
+|----|-----------|---------|---------|
+| 01 | Receita líquida total | `SUM(net_amount)` | `fact_sales` |
+| 02 | Total de pedidos | `COUNT(DISTINCT sales_order_id)` | `fact_sales` |
+| 03 | Quantidade total de itens vendidos | `SUM(order_qty)` | `fact_sales` |
+| 04 | Ticket médio por pedido | `SUM(net_amount) / COUNT(DISTINCT sales_order_id)` | `fact_sales` |
+| 05 | Desconto total concedido | `SUM(discount_amount)` | `fact_sales` |
+| 06 | Clientes compradores distintos | `COUNT(DISTINCT customer_key)` | `fact_sales` |
+| 07 | Receita mensal | `SUM(net_amount)` agrupado por `year`, `month` | `fact_sales` + `dim_date` |
+| 08 | Receita por categoria de produto | `SUM(net_amount)` agrupado por `category_name` | `fact_sales` + `dim_product` |
+| 09 | Receita por território | `SUM(net_amount)` agrupado por território, país e grupo | `fact_sales` + `dim_territory` |
+| 10 | Top 5 produtos por receita | `SUM(net_amount)` por produto, ordem decrescente, `LIMIT 5` | `fact_sales` + `dim_product` |
+
+Todos são consultas SQL simples sobre o Star Schema, sem stored procedures.
+
+## 18. Como os indicadores permitem observar padrões
+
+Os indicadores 7 a 10 são os que revelam padrões (os indicadores 1 a 6 são totais de contexto):
+
+- **Evolução das vendas ao longo do tempo (KPI 07):** a receita por ano/mês mostra a tendência de crescimento entre os anos, a sazonalidade dentro de cada ano e meses atípicos (por exemplo, o último mês da base, que contém poucos dias de vendas).
+- **Categorias com maior receita (KPI 08):** evidencia a concentração da receita na categoria *Bikes*, seguida de *Components*, com *Clothing* e *Accessories* muito menores.
+- **Diferenças entre territórios (KPI 09):** compara mercados; a América do Norte (em especial Southwest, Canada e Northwest) concentra a maior parte da receita, seguida por Austrália e Europa.
+- **Produtos com maior participação nas vendas (KPI 10):** identifica os modelos que mais geram receita (bicicletas da linha Mountain e Road), base para análises de portfólio.
+
+Os valores efetivos devem ser coletados na execução real e registrados em `docs/evidencias_artigo.md` para uso no artigo.

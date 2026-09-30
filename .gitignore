@@ -1,0 +1,20 @@
+# credenciais e configuração local
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Airflow (metadados, logs e configuração gerados localmente)
+airflow_home/
+logs/
+airflow.cfg
+airflow.db
+webserver_config.py
+*.log
+
+# IDEs
+.idea/
+.vscode/
