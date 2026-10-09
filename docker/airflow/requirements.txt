@@ -1,0 +1,2 @@
+# Pacotes adicionados à imagem apache/airflow:3.3.1 (ver docker/airflow/Dockerfile).
+yfinance==1.7.0
