@@ -7,13 +7,17 @@ __pycache__/
 venv/
 .venv/
 
-# Airflow (metadados, logs e configuração gerados localmente)
-airflow_home/
-logs/
+# Airflow (logs, plugins e configuração gerados localmente)
+logs/*
+!logs/.gitkeep
 airflow.cfg
 airflow.db
 webserver_config.py
 *.log
+
+# dados baixados pelos scripts (AdventureWorks, CVM, cotações)
+data/*
+!data/.gitkeep
 
 # IDEs
 .idea/
