@@ -6,8 +6,8 @@ Este documento registra evidências produzidas em execuções reais do projeto, 
 
 ## 1. Star Schema
 
-- Fonte: `docs/star_schema.puml` (PlantUML). A sintaxe foi validada no servidor plantuml.com.
-- Pendência: renderizar o diagrama em imagem para o artigo (plantuml.com ou extensão PlantUML do VS Code).
+- Fonte: `docs/star_schema.puml` (PlantUML).
+- Imagem renderizada a partir desse arquivo no servidor plantuml.com em 09/10/2026: `docs/prints/00_star_schema.png` (fato ao centro, quatro dimensões ligadas por chave estrangeira, nota de granularidade).
 
 ## 2. DAG no Airflow
 
@@ -229,5 +229,4 @@ Observações factuais extraídas dos resultados acima (KPIs 07 a 10), para disc
 
 ## 10. Pendências desta seção
 
-- Renderizar `docs/star_schema.puml` em imagem para o artigo.
 - Tornar o repositório público e confirmar a URL antes de incluí-la nos artigos.
