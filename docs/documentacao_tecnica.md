@@ -120,7 +120,7 @@ discount_amount = ROUND(gross_amount * unit_price_discount, 4)
 net_amount      = gross_amount - discount_amount
 ```
 
-`unit_price_discount` no AdventureWorks é uma fração (0.02 = 2%), e `net_amount` equivale ao `LineTotal` original (`UnitPrice * (1 - UnitPriceDiscount) * OrderQty`). O arredondamento explícito do desconto a 4 casas garante que `net_amount = gross_amount - discount_amount` seja exato na fato, o que é verificado na validação. Em teste local, a soma de `net_amount` (109.846.381,39) reproduziu a soma dos subtotais dos pedidos do OLTP (109.846.381,40) com diferença de um centavo, decorrente de arredondamento.
+`unit_price_discount` no AdventureWorks é uma fração (0.02 = 2%), e `net_amount` equivale ao `LineTotal` original (`UnitPrice * (1 - UnitPriceDiscount) * OrderQty`). O arredondamento explícito do desconto a 4 casas garante que `net_amount = gross_amount - discount_amount` seja exato na fato, o que é verificado na validação. Na carga executada pelo Airflow (ver `docs/evidencias_artigo.md`), a soma de `net_amount` (109.846.381,39) reproduziu a soma dos subtotais dos pedidos do OLTP (109.846.381,40) com diferença de um centavo, decorrente de arredondamento.
 
 ## 8. Estratégia de ETL incremental
 
@@ -290,3 +290,22 @@ Os indicadores 7 a 10 são os que revelam padrões (os indicadores 1 a 6 são to
 - **Produtos com maior participação nas vendas (KPI 10):** identifica os modelos que mais geram receita (bicicletas da linha Mountain e Road), base para análises de portfólio.
 
 Os valores efetivos devem ser coletados na execução real e registrados em `docs/evidencias_artigo.md` para uso no artigo.
+
+## 19. Infraestrutura de execução (Docker Compose)
+
+O ambiente de execução reaproveita o `docker-compose.yml` da disciplina (repositório do professor, pasta `aula.etl.2`): Apache Airflow 3.3.1 com `LocalExecutor` em serviços separados (`airflow-init`, `airflow-apiserver`, `airflow-scheduler`, `airflow-dag-processor`, `airflow-triggerer`) e PostgreSQL 16 (`postgres:16-alpine`), com limites de memória por serviço para execução em computador pessoal. Adaptações feitas para o projeto:
+
+| Adaptação | Motivo |
+|-----------|--------|
+| Montagem de `./sql` em `/opt/airflow/sql` (Airflow) e `/sql` (PostgreSQL) | A task `prepare_staging` lê os scripts 01/02 pela pasta irmã de `dags/`; o `psql` do container executa os scripts de validação e KPIs |
+| `docker/postgres-init/01_create_databases.sql` | Cria os bancos `Adventureworks` (OLTP + DW) e `b3` (domínio financeiro) na primeira inicialização; o banco `airflow` guarda os metadados |
+| Variável `AIRFLOW_CONN_ADVENTUREWORKS_DB` montada a partir de `POSTGRES_USER`/`POSTGRES_PASSWORD` | Conexão `adventureworks_db` sem senha no código nem cadastro manual |
+| `AIRFLOW__LOGGING__LOGGING_LEVEL=INFO` (padrão da disciplina: WARNING) | As mensagens de quantidade extraída, linhas afetadas, validações e watermark são emitidas em nível INFO |
+| `AIRFLOW__CORE__DEFAULT_TIMEZONE=America/Sao_Paulo` | Interface e agendamentos no fuso local (necessário ao domínio financeiro, com cargas após o pregão) |
+| Montagem de `./data` em `/data` (PostgreSQL) | Permite carregar os CSVs do AdventureWorks com `\copy` dentro do container |
+
+A imagem oficial já inclui o provider PostgreSQL (7.0.1) e o `pandas`; nenhum pacote adicional foi necessário para o domínio AdventureWorks. O `PostgresHook` é instanciado com `log_sql=False` para que o log das tasks não repita o texto completo de cada comando SQL.
+
+## 20. Execução real no Airflow
+
+A DAG foi executada no ambiente Docker descrito acima em 09/10/2026, reproduzindo o cenário de demonstração: carga inicial (121.317 itens), execução sem alterações (0 itens), execução após alterações de teste na origem (4 itens: 1 alterado, 1 novo e 2 do produto renomeado) e nova execução sem alterações (0 itens). Os `run_id`, durações, trechos de log, capturas de tela da interface, resultados dos 10 indicadores e da validação estão em `docs/evidencias_artigo.md`.

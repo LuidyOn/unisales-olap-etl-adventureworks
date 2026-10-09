@@ -1,114 +1,233 @@
-# Evidências para o Artigo — Checklist
+# Evidências das Execuções Reais — Trabalho A (OLAP e ETL)
 
-Use este arquivo para registrar as evidências da execução real do projeto. Os itens marcados como `[PENDENTE]` dependem da execução no seu ambiente; **não preencha com valores inventados**. Os "valores de referência" indicados foram obtidos em um teste local com o pacote atual do AdventureWorks (pedidos de 2022 a 2025) e servem apenas para conferência: se sua base for de outra versão (2011 a 2014), os números serão diferentes.
+Este documento registra evidências produzidas em execuções reais do projeto, para uso no artigo e na apresentação. Nada aqui foi estimado: os valores vêm dos logs do Airflow, de consultas ao PostgreSQL e de capturas de tela da interface.
 
-Sugestão de pasta para os prints: `docs/prints/` (crie ao coletar as imagens).
+**Ambiente da coleta (09/10/2026):** Windows 11, Docker Desktop 29.8.1, `docker-compose.yml` deste repositório (Apache Airflow 3.3.1, LocalExecutor, PostgreSQL 16-alpine), AdventureWorks carregado a partir do pacote atual da Microsoft com o `install.sql` do projeto AdventureWorks-for-Postgres. Os horários dos logs estão em UTC; a interface exibe o fuso America/Sao_Paulo (UTC-3).
 
 ## 1. Star Schema
 
-- [ ] Print do diagrama renderizado a partir de `docs/star_schema.puml` (plantuml.com ou extensão do VS Code).
-- Arquivo: `[PENDENTE: docs/prints/star_schema.png]`
+- Fonte: `docs/star_schema.puml` (PlantUML). A sintaxe foi validada no servidor plantuml.com.
+- Pendência: renderizar o diagrama em imagem para o artigo (plantuml.com ou extensão PlantUML do VS Code).
 
 ## 2. DAG no Airflow
 
-- [ ] Print da DAG `adventureworks_sales_dw` na visão *Graph* (tasks: prepare_staging → extract_incremental → load_dimensions → load_fact_sales → validate_load → update_watermark).
-- Arquivo: `[PENDENTE: docs/prints/dag_graph.png]`
+| Print | Conteúdo |
+|-------|----------|
+| `docs/prints/01_lista_dags.png` | Lista de DAGs com `adventureworks_sales_dw` ativa e a última execução com sucesso |
+| `docs/prints/02_dag_visao_geral.png` | Visão geral da DAG: grade das execuções e gráfico de duração das 4 execuções da demonstração |
+| `docs/prints/03_dag_grafo.png` | Grafo da DAG: `prepare_staging → extract_incremental → load_dimensions → load_fact_sales → validate_load → update_watermark` |
+| `docs/prints/04_execucoes.png` | Lista das execuções com estado, tipo (manual), horário e duração |
 
-## 3. Execução bem-sucedida
+## 3. Execuções bem-sucedidas
 
-- [ ] Print da execução com todas as tasks em verde (*success*).
-- [ ] Print do log da task `extract_incremental` mostrando o watermark usado e a quantidade de itens extraídos.
-- [ ] Print do log da task `update_watermark` mostrando "Watermark: antes = ... | depois = ...".
-- Arquivos: `[PENDENTE: docs/prints/run_success.png, log_extract.png, log_watermark.png]`
+| Print | Conteúdo |
+|-------|----------|
+| `docs/prints/05_execucao1.png` | Execução 1 (carga inicial) com as seis tasks em sucesso |
+| `docs/prints/06_execucao1_log_extract.png` | Log de `extract_incremental` na execução 1: "Watermark inexistente: carga inicial" e "121317 itens extraídos" |
+| `docs/prints/10_execucao1_log_watermark.png` | Log de `update_watermark` na execução 1: "Watermark: antes = None \| depois = 2025-09-11 11:15:07.497000" |
+| `docs/prints/07_execucao2_log_extract.png` | Log de `extract_incremental` na execução 2: "0 itens extraídos" |
+| `docs/prints/08_execucao3_log_extract.png` | Log de `extract_incremental` na execução 3: "4 itens extraídos" |
+| `docs/prints/09_execucao3_log_watermark.png` | Log de `update_watermark` na execução 3: watermark avançando para 2026-10-09 17:35:27.956550 |
 
-## 4. Demonstração da primeira carga (Execução 1)
+## 4. Resumo das execuções da demonstração
 
-| Item | Valor obtido | Referência |
-|------|--------------|------------|
-| Watermark antes (`SELECT * FROM dw.etl_control`) | `[PENDENTE]` | `NULL` |
-| Itens extraídos para a staging (log de `extract_incremental`) | `[PENDENTE]` | 121.317 |
-| Linhas em `dw.fact_sales` após a carga | `[PENDENTE]` | 121.317 |
-| Linhas em `dw.dim_date` / `dim_product` / `dim_customer` / `dim_territory` | `[PENDENTE]` | 1.124 / 266 / 19.119 / 10 |
-| Watermark depois | `[PENDENTE]` | maior `modifieddate` da origem |
-| Duração da execução | `[PENDENTE]` | poucos segundos |
+| Execução | `run_id` | Início (UTC) | Duração | Itens processados | Watermark antes → depois |
+|----------|----------|--------------|---------|-------------------|--------------------------|
+| 1 — carga inicial | `manual__2026-10-09T17:31:20.730614+00:00` | 17:31:20 | 49,978 s | 121.317 | NULL → 2025-09-11 11:15:07.497 |
+| 2 — sem alterações | `manual__2026-10-09T17:35:08.494280+00:00` | 17:35:08 | 15,141 s | 0 | inalterado |
+| 3 — após alterações de teste | `manual__2026-10-09T17:35:30.498005+00:00` | 17:35:30 | 6,675 s | 4 | 2025-09-11 11:15:07.497 → 2026-10-09 17:35:27.956550 |
+| 4 — sem alterações | `manual__2026-10-09T17:35:47.596280+00:00` | 17:35:47 | 6,320 s | 0 | inalterado |
+| 5 — carga inicial após reset | `manual__2026-10-09T17:45:12.036269+00:00` | 17:45:12 | 27 s | 121.317 | NULL → 2025-09-11 11:15:07.497 |
 
-## 5. Demonstração da segunda carga incremental sem alterações (Execução 2)
+A execução 5 ocorreu depois do "Reset da demonstração" descrito no README (restauração dos registros de teste na origem e recriação dos schemas `dw` e `stg`), com a versão final da DAG, e deixou o DW no estado da carga inicial.
 
-| Item | Valor obtido | Referência |
-|------|--------------|------------|
-| Watermark antes | `[PENDENTE]` | igual ao "depois" da Execução 1 |
-| Itens extraídos | `[PENDENTE]` | 0 |
-| Linhas afetadas na fato | `[PENDENTE]` | 0 |
-| Watermark depois | `[PENDENTE]` | inalterado |
+### 4.1 Execução 1 — carga inicial (trechos do log)
 
-## 6. Demonstração da carga incremental após alteração/inserção de teste (Execução 3)
+```
+prepare_staging     Script 01_create_dw.sql executado. / Script 02_create_staging.sql executado.
+extract_incremental Watermark inexistente: carga inicial (todos os itens).
+                    Rows affected: 121317
+                    121317 itens extraídos para stg.sales_incremental.
+load_dimensions     dim_date: 1124 | dim_product: 266 | dim_customer: 19119 | dim_territory: 10 linhas inseridas/atualizadas.
+load_fact_sales     fact_sales: 121317 linhas inseridas/atualizadas.
+validate_load       cinco validações com resultado 0; "Carga validada. fact_sales possui 121317 registros."
+update_watermark    Watermark: antes = None | depois = 2025-09-11 11:15:07.497000
+```
 
-Alterações aplicadas na origem (ver README, seção "Como testar a incrementalidade"): `[PENDENTE: descrever exatamente o que foi alterado/inserido]`
+Estado do DW após a execução 1 (`SELECT ... FROM dw.etl_control` e contagens):
 
-| Item | Valor obtido | Referência |
-|------|--------------|------------|
-| Watermark antes | `[PENDENTE]` | igual ao da Execução 2 |
-| Itens extraídos | `[PENDENTE]` | 4 com o roteiro do README (1 item alterado + 1 item novo + 2 itens do produto renomeado) |
-| Linhas em `dw.fact_sales` após a carga | `[PENDENTE]` | 121.318 |
-| Item alterado refletido na fato (`SELECT ... WHERE sales_order_detail_id = 1`) | `[PENDENTE]` | `order_qty` atualizado, sem duplicata |
-| Produto renomeado refletido em `dw.dim_product` | `[PENDENTE]` | nome com sufixo " (teste)" |
-| Watermark depois | `[PENDENTE]` | data/hora da alteração de teste |
+| Item | Valor |
+|------|-------|
+| `last_successful_modified_at` | 2025-09-11 11:15:07.497 |
+| `last_run_at` | 2026-10-09 17:32:09 (UTC) |
+| `last_rows_processed` | 121.317 |
+| `dw.fact_sales` | 121.317 linhas |
+| `dw.dim_date` / `dim_product` / `dim_customer` / `dim_territory` | 1.124 / 266 / 19.119 / 10 linhas |
 
-- [ ] Print do log de `extract_incremental` da Execução 3.
-- [ ] Print de `SELECT * FROM dw.etl_control;` antes e depois.
+### 4.2 Execução 2 — sem alterações na origem
 
-## 7. Resultado dos 10 indicadores (`sql/03_kpis.sql`)
+```
+extract_incremental Watermark atual: 2025-09-11 11:15:07.497000. Extraindo itens modificados depois dele.
+                    0 itens extraídos para stg.sales_incremental.
+load_dimensions     0 linhas em todas as dimensões
+load_fact_sales     fact_sales: 0 linhas inseridas/atualizadas.
+validate_load       cinco validações com resultado 0; fact_sales possui 121317 registros.
+update_watermark    Watermark: antes = 2025-09-11 11:15:07.497000 | depois = 2025-09-11 11:15:07.497000
+```
 
-Execute `psql -d Adventureworks -f sql/03_kpis.sql` após a carga e registre:
+`dw.etl_control` após a execução: `last_rows_processed = 0`, watermark inalterado, `fact_sales` com 121.317 linhas.
+
+### 4.3 Execução 3 — após alterações de teste na origem
+
+Alterações aplicadas antes da execução (comandos do README, seção "Como testar a incrementalidade"): item 1 com `orderqty` alterado, item novo 121318 inserido no pedido 43659 e produto 897 renomeado para "LL Touring Frame - Blue, 58 (teste)", todos com `modifieddate = NOW()`.
+
+```
+extract_incremental Watermark atual: 2025-09-11 11:15:07.497000. Extraindo itens modificados depois dele.
+                    4 itens extraídos para stg.sales_incremental.
+load_dimensions     dim_date: 0 | dim_product: 2 | dim_customer: 3 | dim_territory: 3 linhas inseridas/atualizadas.
+load_fact_sales     fact_sales: 4 linhas inseridas/atualizadas.
+validate_load       cinco validações com resultado 0; fact_sales possui 121318 registros.
+update_watermark    Watermark: antes = 2025-09-11 11:15:07.497000 | depois = 2026-10-09 17:35:27.956550
+```
+
+Conteúdo de `stg.sales_incremental` ao final da execução (exatamente os itens impactados):
+
+| `sales_order_detail_id` | `product_id` | `order_qty` | `source_modified_at` |
+|------------------------:|-------------:|------------:|----------------------|
+| 1 | 776 | 2 | 2026-10-09 17:35:27.894221 |
+| 41781 | 897 | 1 | 2026-10-09 17:35:27.956550 |
+| 42912 | 897 | 3 | 2026-10-09 17:35:27.956550 |
+| 121318 | 776 | 2 | 2026-10-09 17:35:27.933073 |
+
+Verificações no DW: `dw.dim_product` com `product_id = 897` passou a exibir "LL Touring Frame - Blue, 58 (teste)"; `dw.fact_sales` com `sales_order_detail_id` 1 ficou com `order_qty = 2` e `net_amount = 4049,9880` (sem duplicata) e o item 121318 foi inserido com os mesmos valores; `last_rows_processed = 4`; total de 121.318 linhas na fato.
+
+### 4.4 Execução 4 — sem alterações
+
+```
+extract_incremental Watermark atual: 2026-10-09 17:35:27.956550. Extraindo itens modificados depois dele.
+                    0 itens extraídos para stg.sales_incremental.
+update_watermark    Watermark: antes = 2026-10-09 17:35:27.956550 | depois = 2026-10-09 17:35:27.956550
+```
+
+## 5. Resultado dos 10 indicadores (`sql/03_kpis.sql`)
+
+Executados com `docker compose exec postgres psql -U airflow -d Adventureworks -f /sql/03_kpis.sql` após a execução 1, com o DW no estado da carga inicial (121.317 itens; o mesmo estado da execução 5).
 
 | KPI | Indicador | Resultado |
 |-----|-----------|-----------|
-| 01 | Receita líquida total | `[PENDENTE]` |
-| 02 | Total de pedidos | `[PENDENTE]` |
-| 03 | Quantidade total de itens vendidos | `[PENDENTE]` |
-| 04 | Ticket médio por pedido | `[PENDENTE]` |
-| 05 | Desconto total concedido | `[PENDENTE]` |
-| 06 | Clientes compradores distintos | `[PENDENTE]` |
-| 07 | Receita mensal | `[PENDENTE: colar tabela ano/mês ou print]` |
-| 08 | Receita por categoria de produto | `[PENDENTE: colar tabela]` |
-| 09 | Receita por território | `[PENDENTE: colar tabela]` |
-| 10 | Top 5 produtos por receita | `[PENDENTE: colar tabela]` |
+| 01 | Receita líquida total | 109.846.381,39 |
+| 02 | Total de pedidos | 31.465 |
+| 03 | Quantidade total de itens vendidos | 274.914 |
+| 04 | Ticket médio por pedido | 3.491,07 |
+| 05 | Desconto total concedido | 527.507,93 |
+| 06 | Clientes compradores distintos | 19.119 |
 
-- [ ] Print (ou saída em texto) de cada consulta.
+KPI 07 — Receita mensal (ano, mês, receita líquida):
 
-## 8. Validação (`sql/04_validation.sql`)
+| Ano | Mês | Receita líquida | | Ano | Mês | Receita líquida |
+|-----|-----|----------------:|-|-----|-----|----------------:|
+| 2022 | 5 (May) | 517.737,44 | | 2024 | 1 (January) | 2.087.872,46 |
+| 2022 | 6 (June) | 2.001.278,97 | | 2024 | 2 (February) | 2.343.260,23 |
+| 2022 | 7 (July) | 1.668.510,50 | | 2024 | 3 (March) | 3.407.037,41 |
+| 2022 | 8 (August) | 1.326.138,11 | | 2024 | 4 (April) | 2.533.057,41 |
+| 2022 | 9 (September) | 2.836.409,61 | | 2024 | 5 (May) | 3.258.341,13 |
+| 2022 | 10 (October) | 2.269.438,23 | | 2024 | 6 (June) | 5.063.798,38 |
+| 2022 | 11 (November) | 1.437.342,53 | | 2024 | 7 (July) | 4.918.580,18 |
+| 2022 | 12 (December) | 2.504.196,21 | | 2024 | 8 (August) | 3.325.296,10 |
+| 2023 | 1 (January) | 2.076.791,61 | | 2024 | 9 (September) | 4.539.828,99 |
+| 2023 | 2 (February) | 1.449.883,20 | | 2024 | 10 (October) | 4.820.725,33 |
+| 2023 | 3 (March) | 2.975.748,24 | | 2024 | 11 (November) | 3.291.238,29 |
+| 2023 | 4 (April) | 1.634.600,80 | | 2024 | 12 (December) | 4.082.853,58 |
+| 2023 | 5 (May) | 3.074.602,81 | | 2025 | 1 (January) | 4.276.427,72 |
+| 2023 | 6 (June) | 4.099.354,36 | | 2025 | 2 (February) | 3.565.879,32 |
+| 2023 | 7 (July) | 3.417.953,87 | | 2025 | 3 (March) | 4.987.901,53 |
+| 2023 | 8 (August) | 2.175.637,22 | | 2025 | 4 (April) | 5.222.758,74 |
+| 2023 | 9 (September) | 3.454.151,94 | | 2025 | 5 (May) | 1.908.059,49 |
+| 2023 | 10 (October) | 2.544.091,11 | | 2025 | 6 (June) | 47.491,55 |
+| 2023 | 11 (November) | 1.872.701,98 | | | | |
+| 2023 | 12 (December) | 2.829.404,82 | | | | |
+
+Totais anuais (soma dos valores mensais acima): 2022 (maio a dezembro) 14.561.051,60; 2023: 31.604.921,96; 2024: 43.671.889,49; 2025 (janeiro a junho): 20.008.518,35.
+
+KPI 08 — Receita por categoria de produto:
+
+| Categoria | Receita líquida | Participação |
+|-----------|----------------:|-------------:|
+| Bikes | 94.651.172,70 | 86,2% |
+| Components | 11.802.593,29 | 10,7% |
+| Clothing | 2.120.542,52 | 1,9% |
+| Accessories | 1.272.072,88 | 1,2% |
+
+KPI 09 — Receita por território:
+
+| Território | País | Grupo | Receita líquida |
+|------------|------|-------|----------------:|
+| Southwest | US | North America | 24.184.609,60 |
+| Canada | CA | North America | 16.355.770,45 |
+| Northwest | US | North America | 16.084.942,55 |
+| Australia | AU | Pacific | 10.655.335,96 |
+| Central | US | North America | 7.909.009,01 |
+| Southeast | US | North America | 7.879.655,07 |
+| United Kingdom | GB | Europe | 7.670.721,04 |
+| France | FR | Europe | 7.251.555,65 |
+| Northeast | US | North America | 6.939.374,48 |
+| Germany | DE | Europe | 4.915.407,59 |
+
+Por grupo (soma dos territórios): North America 79.353.361,16 (72,2%); Europe 19.837.684,28 (18,1%); Pacific 10.655.335,96 (9,7%).
+
+KPI 10 — Top 5 produtos por receita:
+
+| Produto | Categoria | Receita líquida |
+|---------|-----------|----------------:|
+| Mountain-200 Black, 38 | Bikes | 4.400.592,80 |
+| Mountain-200 Black, 42 | Bikes | 4.009.494,76 |
+| Mountain-200 Silver, 38 | Bikes | 3.693.678,03 |
+| Mountain-200 Silver, 42 | Bikes | 3.438.478,86 |
+| Mountain-200 Silver, 46 | Bikes | 3.434.256,94 |
+
+Os cinco produtos somam 18.976.501,39 (17,3% da receita líquida total).
+
+## 6. Validação (`sql/04_validation.sql`)
+
+Executada após a execução 1 (DW no estado da carga inicial):
 
 | Verificação | Resultado | Esperado |
 |-------------|-----------|----------|
-| Registros da `fact_sales` | `[PENDENTE]` | igual ao total de itens do OLTP |
-| Registros das dimensões | `[PENDENTE]` | > 0 em todas |
-| Fato sem dimensão correspondente | `[PENDENTE]` | 0 em todas as colunas |
-| Duplicidade de `sales_order_detail_id` | `[PENDENTE]` | nenhuma linha |
-| Intervalo de datas carregado | `[PENDENTE]` | igual ao intervalo do OLTP |
-| Cálculo financeiro incoerente | `[PENDENTE]` | 0 |
-| Itens origem x DW | `[PENDENTE]` | iguais |
+| Registros da `fact_sales` | 121.317 | igual ao total de itens do OLTP |
+| Registros das dimensões | dim_date 1.124; dim_product 266; dim_customer 19.119; dim_territory 10 | > 0 em todas |
+| Fato sem dimensão correspondente | 0 / 0 / 0 / 0 | 0 em todas as colunas |
+| Duplicidade de `sales_order_detail_id` | nenhuma linha | nenhuma linha |
+| Intervalo de datas carregado | 2022-05-30 a 2025-06-29 (1.124 dias com venda) | igual ao intervalo do OLTP |
+| Cálculo financeiro incoerente | 0 | 0 |
+| Último watermark salvo | 2025-09-11 11:15:07.497; 121.317 itens processados | — |
+| Itens origem x DW | 121.317 x 121.317 | iguais |
 
-## 9. Quantidade de registros processados e watermarks
+Conferência adicional: a soma de `net_amount` (109.846.381,39) reproduz a soma de `subtotal` dos pedidos no OLTP (109.846.381,40), com diferença de um centavo decorrente de arredondamento.
+
+## 7. Registros processados e watermarks (fonte: `dw.etl_control` e logs)
 
 | Execução | Registros processados | Watermark antes | Watermark depois |
-|----------|----------------------|-----------------|------------------|
-| 1 (carga inicial) | `[PENDENTE]` | `[PENDENTE]` | `[PENDENTE]` |
-| 2 (sem alterações) | `[PENDENTE]` | `[PENDENTE]` | `[PENDENTE]` |
-| 3 (após teste) | `[PENDENTE]` | `[PENDENTE]` | `[PENDENTE]` |
+|----------|----------------------:|-----------------|------------------|
+| 1 (carga inicial) | 121.317 | NULL | 2025-09-11 11:15:07.497 |
+| 2 (sem alterações) | 0 | 2025-09-11 11:15:07.497 | 2025-09-11 11:15:07.497 |
+| 3 (após teste) | 4 | 2025-09-11 11:15:07.497 | 2026-10-09 17:35:27.956550 |
+| 4 (sem alterações) | 0 | 2026-10-09 17:35:27.956550 | 2026-10-09 17:35:27.956550 |
 
-Fonte: coluna `last_rows_processed` e `last_successful_modified_at` de `dw.etl_control`, e logs do Airflow.
+## 8. Repositório GitHub
 
-## 10. URL final do GitHub
+- Remote configurado no clone local: `https://github.com/LuidyOn/unisales-olap-etl-adventureworks.git`.
+- Em 09/10/2026 a página `https://github.com/LuidyOn/unisales-olap-etl-adventureworks` respondeu 404 sem autenticação, ou seja, o repositório ainda não está público. Pendência: tornar o repositório público (ou confirmar a URL definitiva) antes de citar o endereço nos artigos.
 
-- Repositório: `[PENDENTE: https://github.com/<usuario>/unisales-olap-etl-adventureworks]`
-- Commit/tag da versão entregue: `[PENDENTE]`
+## 9. Padrões observados nos indicadores
 
-## 11. Observações e padrões encontrados nos indicadores
+Observações factuais extraídas dos resultados acima (KPIs 07 a 10), para discussão no artigo:
 
-Preencher após analisar os resultados dos KPIs 07 a 10:
+- **Evolução no tempo (KPI 07):** a receita anual cresce de 31,6 milhões em 2023 para 43,7 milhões em 2024 (alta de 38%), e o primeiro semestre de 2025 (20,0 milhões) já supera o mesmo período de 2024 (18,7 milhões, soma de janeiro a junho). Os maiores meses de cada ano concentram-se no fim do primeiro semestre e no início do segundo (junho e julho) e entre setembro e outubro. Junho de 2025 contém apenas vendas até o dia 29 e poucos pedidos, por isso o valor é residual.
+- **Categorias (KPI 08):** a receita é concentrada em bicicletas (86,2%); componentes respondem por 10,7%, e vestuário e acessórios juntos por cerca de 3%.
+- **Territórios (KPI 09):** a América do Norte concentra 72,2% da receita, com Southwest, Canada e Northwest como os três maiores mercados; a Europa responde por 18,1% e a Austrália por 9,7%. O menor território, Germany, fatura cerca de um quinto do Southwest.
+- **Produtos (KPI 10):** os cinco produtos de maior receita são variações do mesmo modelo de bicicleta (Mountain-200, cores Black e Silver, tamanhos 38, 42 e 46) e somam 17,3% da receita total, o que indica dependência de uma única linha de produto.
 
-- Evolução das vendas ao longo do tempo (KPI 07): `[PENDENTE]`
-- Categorias com maior receita (KPI 08): `[PENDENTE]`
-- Diferenças entre territórios (KPI 09): `[PENDENTE]`
-- Produtos com maior participação (KPI 10): `[PENDENTE]`
-- Outras observações: `[PENDENTE]`
+## 10. Pendências desta seção
+
+- Renderizar `docs/star_schema.puml` em imagem para o artigo.
+- Tornar o repositório público e confirmar a URL antes de incluí-la nos artigos.
