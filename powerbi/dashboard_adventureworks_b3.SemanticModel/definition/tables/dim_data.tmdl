@@ -1,0 +1,82 @@
+table dim_data
+	lineageTag: cb9f2547-742c-5367-99db-193ba1be4b23
+	dataCategory: Time
+
+	column data_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 098bc761-3cb2-56b4-8269-e27ef0c639f6
+		summarizeBy: none
+		sourceColumn: data_key
+
+		annotation SummarizationSetBy = User
+
+	column data
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: e543e179-5a6d-5fd0-8bdd-fc10c8887108
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column dia
+		dataType: int64
+		formatString: 0
+		lineageTag: dbf3caf3-4f4f-54e9-a77a-cb5118ca5012
+		summarizeBy: none
+		sourceColumn: dia
+
+		annotation SummarizationSetBy = User
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a35fc20-3e27-57ed-a80e-455b93d94e67
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = User
+
+	column nome_mes
+		dataType: string
+		lineageTag: 85d6762c-f6f7-5332-8b9f-7ccc56e942e0
+		sortByColumn: mes
+		summarizeBy: none
+		sourceColumn: nome_mes
+
+		annotation SummarizationSetBy = User
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 3658fff6-0e0d-505c-9797-a32ab6467c0b
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = User
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 72b4d6b2-4994-5faa-858f-b66418a55f01
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = User
+
+	partition dim_data = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(PostgresServidor, PostgresBancoB3),
+				    Tabela = Fonte{[Schema="dw",Item="dim_data"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"data_key", Int64.Type}, {"data", type date}, {"dia", Int64.Type}, {"mes", Int64.Type}, {"nome_mes", type text}, {"trimestre", Int64.Type}, {"ano", Int64.Type}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

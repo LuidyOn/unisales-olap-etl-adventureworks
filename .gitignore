@@ -22,3 +22,8 @@ data/*
 # IDEs
 .idea/
 .vscode/
+
+# Power BI Desktop: cache e configuracoes locais criados ao abrir o projeto PBIP
+powerbi/**/.pbi/
+powerbi/**/*.abf
+powerbi/**/localSettings.json

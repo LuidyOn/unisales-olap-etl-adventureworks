@@ -1,0 +1,110 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "71422a78-152b-5c9f-b",
+  "position": {
+    "x": 20,
+    "y": 460,
+    "z": 0,
+    "height": 240,
+    "width": 1240
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_data"
+                    }
+                  },
+                  "Property": "ano"
+                }
+              },
+              "queryRef": "dim_data.ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cotacao_diaria"
+                    }
+                  },
+                  "Property": "Primeiro Fechamento (R$)"
+                }
+              },
+              "queryRef": "fact_cotacao_diaria.Primeiro Fechamento (R$)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cotacao_diaria"
+                    }
+                  },
+                  "Property": "Último Fechamento (R$)"
+                }
+              },
+              "queryRef": "fact_cotacao_diaria.Último Fechamento (R$)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cotacao_diaria"
+                    }
+                  },
+                  "Property": "Variação da Cotação"
+                }
+              },
+              "queryRef": "fact_cotacao_diaria.Variação da Cotação"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cotacao_diaria"
+                    }
+                  },
+                  "Property": "Pregões"
+                }
+              },
+              "queryRef": "fact_cotacao_diaria.Pregões"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Variação da cotação por ano-calendário'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "ef37b3fd-bdce-5f05-b",
+  "position": {
+    "x": 860,
+    "y": 20,
+    "z": 0,
+    "height": 120,
+    "width": 400
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "etl_control_b3"
+                    }
+                  },
+                  "Property": "Último Pregão Carregado"
+                }
+              },
+              "queryRef": "etl_control_b3.Último Pregão Carregado"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Último pregão carregado'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

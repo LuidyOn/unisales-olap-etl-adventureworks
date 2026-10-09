@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "d5a0b873-401a-5a2f-9",
+  "position": {
+    "x": 440,
+    "y": 20,
+    "z": 0,
+    "height": 120,
+    "width": 400
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "etl_control_b3"
+                    }
+                  },
+                  "Property": "Última Carga B3"
+                }
+              },
+              "queryRef": "etl_control_b3.Última Carga B3"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Última carga B3'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

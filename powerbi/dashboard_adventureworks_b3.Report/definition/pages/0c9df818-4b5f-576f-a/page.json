@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "0c9df818-4b5f-576f-a",
+  "displayName": "Produtos e categorias (AdventureWorks)",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

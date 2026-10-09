@@ -1,0 +1,17 @@
+/// Servidor e porta do PostgreSQL do projeto
+expression PostgresServidor = "localhost:5432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 190ef798-3912-5945-8a08-f1e081f0c6c9
+
+	annotation PBI_ResultType = Text
+
+/// Banco com o DW de vendas
+expression PostgresBancoAdventureWorks = "Adventureworks" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8c2fad69-064d-537a-a723-e4e160456fdc
+
+	annotation PBI_ResultType = Text
+
+/// Banco com o DW financeiro
+expression PostgresBancoB3 = "b3" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3277d943-b237-5f28-b93e-da4f69a12ae3
+
+	annotation PBI_ResultType = Text

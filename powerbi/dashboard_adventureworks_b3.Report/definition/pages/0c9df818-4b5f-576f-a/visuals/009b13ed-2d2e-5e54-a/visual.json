@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "009b13ed-2d2e-5e54-a",
+  "position": {
+    "x": 240,
+    "y": 20,
+    "z": 0,
+    "height": 100,
+    "width": 300
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sales"
+                    }
+                  },
+                  "Property": "Participação dos Top 5 Produtos"
+                }
+              },
+              "queryRef": "fact_sales.Participação dos Top 5 Produtos"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Participação dos 5 maiores produtos (KPI 10)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

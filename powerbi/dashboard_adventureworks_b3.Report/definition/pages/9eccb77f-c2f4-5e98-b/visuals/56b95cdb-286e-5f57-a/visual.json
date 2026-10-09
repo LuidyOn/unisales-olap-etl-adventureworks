@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "56b95cdb-286e-5f57-a",
+  "position": {
+    "x": 980,
+    "y": 140,
+    "z": 0,
+    "height": 120,
+    "width": 280
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "etl_control_aw"
+                    }
+                  },
+                  "Property": "Última Carga AdventureWorks"
+                }
+              },
+              "queryRef": "etl_control_aw.Última Carga AdventureWorks"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Última carga do DW'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

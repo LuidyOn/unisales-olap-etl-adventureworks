@@ -1,0 +1,56 @@
+table dim_empresa
+	lineageTag: 640b4af1-9a89-5148-a1f5-7a732fb76d5d
+
+	column empresa_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 541d317b-4f8a-53ca-a557-66bac629ed08
+		summarizeBy: none
+		sourceColumn: empresa_key
+
+		annotation SummarizationSetBy = User
+
+	column ticker
+		dataType: string
+		lineageTag: 236841f6-26bb-54b8-9a63-15e61d4e24f0
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = User
+
+	column nome
+		dataType: string
+		lineageTag: 9b5edd1a-d937-5172-b659-150655b77699
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = User
+
+	column setor
+		dataType: string
+		lineageTag: fc4e82f5-7ea8-519b-9bbf-e74876c5f8f4
+		summarizeBy: none
+		sourceColumn: setor
+
+		annotation SummarizationSetBy = User
+
+	column cd_cvm
+		dataType: string
+		lineageTag: db7894d7-e9df-57e5-a1d9-0c9a7dbac57d
+		summarizeBy: none
+		sourceColumn: cd_cvm
+
+		annotation SummarizationSetBy = User
+
+	partition dim_empresa = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(PostgresServidor, PostgresBancoB3),
+				    Tabela = Fonte{[Schema="dw",Item="dim_empresa"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"empresa_key", Int64.Type}, {"ticker", type text}, {"nome", type text}, {"setor", type text}, {"cd_cvm", type text}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

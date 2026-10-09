@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "3f1a17aa-60d6-5bfc-b",
+  "position": {
+    "x": 20,
+    "y": 440,
+    "z": 0,
+    "height": 260,
+    "width": 1240
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financeiro_anual"
+                    }
+                  },
+                  "Property": "exercicio"
+                }
+              },
+              "queryRef": "fact_financeiro_anual.exercicio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financeiro_anual"
+                    }
+                  },
+                  "Property": "ROE"
+                }
+              },
+              "queryRef": "fact_financeiro_anual.ROE"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financeiro_anual"
+                    }
+                  },
+                  "Property": "ROA"
+                }
+              },
+              "queryRef": "fact_financeiro_anual.ROA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financeiro_anual"
+                    }
+                  },
+                  "Property": "Margem Líquida"
+                }
+              },
+              "queryRef": "fact_financeiro_anual.Margem Líquida"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financeiro_anual"
+                    }
+                  },
+                  "Property": "Margem Operacional"
+                }
+              },
+              "queryRef": "fact_financeiro_anual.Margem Operacional"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financeiro_anual"
+                    }
+                  },
+                  "Property": "Endividamento Geral"
+                }
+              },
+              "queryRef": "fact_financeiro_anual.Endividamento Geral"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financeiro_anual"
+                    }
+                  },
+                  "Property": "Variação do Lucro (R$ mi)"
+                }
+              },
+              "queryRef": "fact_financeiro_anual.Variação do Lucro (R$ mi)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Indicadores por exercício da empresa selecionada'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

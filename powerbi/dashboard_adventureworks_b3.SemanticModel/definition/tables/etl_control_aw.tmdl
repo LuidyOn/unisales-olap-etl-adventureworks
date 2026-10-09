@@ -1,0 +1,59 @@
+table etl_control_aw
+	lineageTag: 849ae849-926d-5b74-b465-c80b04cd6d4f
+
+	column process_name
+		dataType: string
+		lineageTag: b7a95000-bc99-5aab-abc8-e2fda844b07e
+		summarizeBy: none
+		sourceColumn: process_name
+
+		annotation SummarizationSetBy = User
+
+	column last_successful_modified_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e67018a0-9229-53f7-a583-87726e27aa0f
+		summarizeBy: none
+		sourceColumn: last_successful_modified_at
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = DateTime
+
+	column last_run_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 08d47455-bf94-51be-b96c-0e62ed825d89
+		summarizeBy: none
+		sourceColumn: last_run_at
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = DateTime
+
+	column last_rows_processed
+		dataType: int64
+		formatString: 0
+		lineageTag: c34002fa-ff60-5fe9-be77-05899adda6ea
+		summarizeBy: none
+		sourceColumn: last_rows_processed
+
+		annotation SummarizationSetBy = User
+
+	/// Data/hora da última execução bem-sucedida da DAG adventureworks_sales_dw.
+	measure 'Última Carga AdventureWorks' = MAX ( etl_control_aw[last_run_at] )
+		formatString: dd/mm/yyyy hh:nn
+		displayFolder: 03 Controle
+		lineageTag: eb532494-e9c5-5d78-8d9a-ad95dece0e5f
+
+	partition etl_control_aw = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(PostgresServidor, PostgresBancoAdventureWorks),
+				    Tabela = Fonte{[Schema="dw",Item="etl_control"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"process_name", type text}, {"last_successful_modified_at", type datetime}, {"last_run_at", type datetime}, {"last_rows_processed", Int64.Type}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
