@@ -18,7 +18,7 @@ Construir, a partir do banco transacional AdventureWorks (OLTP), um Data Warehou
 | Domínio 2: DW financeiro B3 (CVM + yfinance), DAGs `b3_cotacoes_incremental` e `b3_financeiro_incremental`, 10 KPIs | Concluído e executado no Airflow real (`docs/evidencias_b3.md`) |
 | Preparação dos modelos para o Power BI (medidas DAX, relacionamentos, páginas, conferência SQL × DAX) | Concluída em `powerbi/` e `docs/powerbi_preparacao.md` |
 | Data storytelling com resultados reais | Concluído em `docs/storytelling.md` |
-| Dashboard Power BI (`.pbix`) | **Pendente**: construir no Power BI Desktop seguindo `powerbi/README.md` |
+| Dashboard Power BI: projeto PBIP (modelo semântico TMDL com 41 medidas e relatório PBIR com 7 páginas e 49 visuais) | Implementado em arquivos em `powerbi/`; modelo carregado pelo Power BI Desktop 2.157 sem erros; visuais, atualização dos dados e arquivo `.pbix` **pendentes de validação no Desktop** (`powerbi/README.md`, seção 0) |
 | Artigos acadêmicos (`docs/artigos/`) | Próxima etapa |
 
 ## Arquitetura resumida
@@ -47,7 +47,7 @@ Domínio 2  CVM (DFP anual) ------> b3_financeiro_incremental (segundas 7h)  -->
 - Apache Airflow 3.3.1 com `LocalExecutor`, provider PostgreSQL (`PostgresHook`) e TaskFlow API
 - Python com pandas (já incluído na imagem) e yfinance (adicionado na imagem derivada) para o domínio B3
 - SQL puro para extração, carga, validação e indicadores
-- Power BI Desktop para o dashboard (Trabalho B)
+- Power BI Desktop para o dashboard (Trabalho B), no formato de projeto PBIP (modelo semântico em TMDL e relatório em PBIR)
 
 ## Estrutura de pastas
 
@@ -80,7 +80,11 @@ unisales-olap-etl-adventureworks/
 |   |-- storytelling.md                 # perguntas de negócio, resultados reais e decisões para a apresentação
 |   `-- prints/                         # capturas reais do Airflow e diagramas renderizados
 |-- powerbi/
-|   |-- README.md                       # roteiro de construção do dashboard (páginas, visuais, filtros, conferência)
+|   |-- README.md                       # projeto PBIP, validações, roteiro do dashboard e conferência
+|   |-- dashboard_adventureworks_b3.pbip             # projeto Power BI (abrir no Power BI Desktop)
+|   |-- dashboard_adventureworks_b3.SemanticModel/   # modelo semântico em TMDL (tabelas, relacionamentos, medidas)
+|   |-- dashboard_adventureworks_b3.Report/          # relatório em PBIR (7 páginas, 49 visuais)
+|   |-- gerar_projeto_pbip.py           # gerador do projeto PBIP a partir das definições
 |   |-- medidas_adventureworks.dax      # medidas DAX do domínio 1
 |   |-- medidas_b3.dax                  # medidas DAX do domínio 2
 |   |-- conferencia_adventureworks.sql  # valores que as medidas devem reproduzir (domínio 1)
@@ -280,4 +284,5 @@ As DAGs também rodam em uma instalação local do Airflow (Linux, macOS ou WSL2
 | Estratégias incrementais, tasks, dependências e justificativas | `docs/documentacao_tecnica.md` |
 | Execuções reais, logs, resultados dos KPIs, prints | `docs/evidencias_artigo.md` (domínio 1) e `docs/evidencias_b3.md` (domínio 2) |
 | Preparação para o Power BI (modelo, medidas DAX, páginas, conferência) | `docs/powerbi_preparacao.md`, `powerbi/README.md`, `powerbi/*.dax`, `powerbi/conferencia_*.sql` |
+| Projeto Power BI (PBIP), gerador e validações (esquemas oficiais, TOM, carga no Desktop) | `powerbi/dashboard_adventureworks_b3.pbip`, `powerbi/*.SemanticModel/`, `powerbi/*.Report/`, `powerbi/gerar_projeto_pbip.py`, `powerbi/README.md` (seção 0) |
 | Storytelling e roteiro de apresentação | `docs/storytelling.md` |

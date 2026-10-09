@@ -1,6 +1,62 @@
-# Power BI — artefatos e roteiro de construção do dashboard
+# Power BI — projeto PBIP, artefatos e roteiro
 
-**Situação em 09/10/2026:** o arquivo `.pbix` **ainda não foi criado**. O Power BI Desktop (versão 2.157, instalado pela Microsoft Store) existe no computador usado neste marco, mas não havia meio de operar sua interface de forma verificável, e um arquivo não testado não seria entregue como pronto. Esta pasta reúne tudo o que é preciso para construir o dashboard no Power BI Desktop com o mínimo de trabalho manual: medidas DAX prontas para colar, lista exata de tabelas, relacionamentos, páginas, visuais, segmentadores, formatação e consultas de conferência.
+**Situação em 09/10/2026 (Marco 3.1):** o dashboard existe como **projeto Power BI (PBIP) implementado em arquivos**: modelo semântico em TMDL e relatório em PBIR, gerados por `gerar_projeto_pbip.py`, validados contra os esquemas oficiais da Microsoft e pela biblioteca TOM, e **carregados pelo Power BI Desktop 2.157**: ao abrir o `.pbip`, o Desktop iniciou seu motor Analysis Services local e carregou as 12 tabelas, os 9 relacionamentos e as 41 medidas sem nenhum erro (detalhes em "Validações já realizadas", abaixo). O que ainda **não** foi verificado é a parte visual: a sessão do Windows estava bloqueada durante o teste, portanto a renderização das 7 páginas, os segmentadores e os números dos visuais não foram inspecionados, e os dados ainda não foram atualizados (exige usuário e senha do PostgreSQL). O arquivo `.pbix` ainda não existe: ele é produzido ao abrir o projeto no Desktop, atualizar os dados e salvar como `.pbix`. Estado, portanto: **implementado em arquivos, modelo carregado pelo Desktop, visuais e dados pendentes de validação no Power BI Desktop**.
+
+## 0. Projeto PBIP
+
+```
+powerbi/
+|-- dashboard_adventureworks_b3.pbip               # abrir este arquivo no Power BI Desktop
+|-- dashboard_adventureworks_b3.SemanticModel/     # modelo semântico (TMDL)
+|   |-- definition.pbism
+|   `-- definition/ (database, model, expressions, relationships, cultures, tables/*.tmdl)
+|-- dashboard_adventureworks_b3.Report/            # relatório (PBIR)
+|   |-- definition.pbir
+|   |-- definition/ (report.json, version.json, pages/pages.json, pages/<pagina>/page.json, visuals/<visual>/visual.json)
+|   `-- StaticResources/SharedResources/BaseThemes/CY24SU10.json
+`-- gerar_projeto_pbip.py                          # gerador (fonte de verdade das definições)
+```
+
+| Componente | Conteúdo implementado |
+|------------|-----------------------|
+| Modelo (TMDL) | 12 tabelas em modo Importação: `dim_date` (+ coluna calculada `AnoMes`), `dim_product`, `dim_customer`, `dim_territory`, `fact_sales`, `etl_control_aw`, `dim_empresa`, `dim_data`, `fact_financeiro_anual`, `fact_cotacao_diaria`, `vw_indicadores_anuais`, `etl_control_b3`; 90 colunas tipadas; `dim_date` e `dim_data` marcadas como tabelas de datas; nomes de mês ordenados pelo número do mês; chaves ocultas |
+| Parâmetros M | `PostgresServidor` (`localhost:5432`), `PostgresBancoAdventureWorks` (`Adventureworks`), `PostgresBancoB3` (`b3`); cada partição é `PostgreSQL.Database(PostgresServidor, <banco>)` + navegação ao objeto `dw.<tabela>` + tipos explícitos. **Nenhuma credencial** fica no projeto: o Desktop pede usuário e senha na primeira atualização |
+| Relacionamentos | 9, todos muitos-para-um e filtro em direção única: `fact_sales` → 4 dimensões; `fact_financeiro_anual` e `fact_cotacao_diaria` → `dim_empresa` e `dim_data`; `vw_indicadores_anuais` → `dim_empresa` (por `ticker`) |
+| Medidas DAX | 41 (16 AdventureWorks, 25 B3), com descrição, pasta de exibição (`01 Indicadores`, `02 Apoio`, `03 Controle`) e formato; mesmas fórmulas dos arquivos `medidas_*.dax` |
+| Páginas (PBIR) | 7 páginas e 49 visuais: cartões, gráficos de linha/colunas/barras, rosca, matrizes, tabelas e segmentadores, com títulos, conforme a seção 4 deste documento |
+
+### Os dez KPIs do AdventureWorks no dashboard
+
+O enunciado do Trabalho B penaliza indicadores redundantes. Os dez KPIs em SQL (`sql/03_kpis.sql`) continuam inalterados; no dashboard, os quatro últimos (que em SQL são a receita segmentada por período, categoria, território e produto) ganharam **medidas próprias e distintas**, sem alterar nenhuma definição existente: KPI 07 → `Crescimento Anual da Receita` (sobre a série mensal/anual), KPI 08 → `Participação na Receita (Categoria)`, KPI 09 → `Participação na Receita (Território)`, KPI 10 → `Receita Top 5 Produtos` e `Participação dos Top 5 Produtos`. Com as seis medidas básicas, são dez indicadores comerciais distintos, todos conferíveis em `conferencia_adventureworks.sql`.
+
+### Como abrir e concluir
+
+1. Containers no ar (`docker compose up -d`).
+2. Abrir `powerbi/dashboard_adventureworks_b3.pbip` no Power BI Desktop (versão 2.157 ou superior; em Opções > Recursos em versão prévia, mantenha habilitados "Power BI Project (.pbip)", "TMDL" e "PBIR", se a versão ainda os listar como prévia).
+3. Página Inicial > Atualizar: informar usuário e senha do PostgreSQL (`POSTGRES_USER`/`POSTGRES_PASSWORD` do `.env`) com nível de privacidade "Organizacional" ou "Público" para as duas fontes; se houver erro de SSL, desmarcar "Criptografar conexões" na caixa de diálogo de credenciais.
+4. Conferir os visuais com as consultas de `conferencia_*.sql` (seção 5).
+5. Salvar (`Ctrl+S`) para que o Desktop grave o projeto no formato dele e, em seguida, Arquivo > Salvar como > `powerbi/dashboard_adventureworks_b3.pbix` para a entrega.
+6. Para alterar o servidor ou os bancos: Transformar dados > Editar parâmetros.
+
+Depois de editar no Desktop, não execute `gerar_projeto_pbip.py` de novo sem transportar as alterações para ele: o gerador sobrescreve os arquivos.
+
+### Validações já realizadas
+
+- Esquemas oficiais: todos os arquivos JSON (`.pbip`, `.pbir`, `.pbism`, `report.json`, `version.json`, `pages.json`, 7 `page.json`, 49 `visual.json`) validados contra os esquemas de `github.com/microsoft/json-schemas` (pbipProperties 1.0.0, report 3.1.0, page 2.1.0, visualContainer 2.5.0, pagesMetadata 1.0.0, versionMetadata 1.0.0, semanticModel definitionProperties 1.0.0): 0 erros.
+- Biblioteca TOM (Microsoft.AnalysisServices.Tabular 19.118): modelo TMDL desserializado com 12 tabelas, 9 relacionamentos, 3 expressões, 41 medidas e 90 colunas; serialização de ida e volta sem erros.
+- Cruzamento das 49 definições de visual com o modelo: todas as colunas e medidas referenciadas existem.
+- Power BI Desktop 2.157.1354 (Microsoft Store), em 09/10/2026 às 18h38: o `.pbip` foi aberto por linha de comando; o processo permaneceu ativo, com a janela principal intitulada `dashboard_adventureworks_b3` e sem nenhuma caixa de diálogo de erro; o Desktop iniciou o motor Analysis Services local (`msmdsrv.exe` 17.0.83.18) e carregou o modelo. A inspeção do motor, somente leitura, feita com a biblioteca TOM pela porta local, retornou:
+
+  ```
+  Banco: e5c828db-5f05-425a-aec0-a8fc3d397787 | compat=1606 | cultura=pt-BR | tabelas=12 | relacionamentos=9 | expressoes=3
+  coluna calculada AnoMes: estado=Ready tipo=String expr=FORMAT ( [full_date], "yyyy-MM" )
+  estados das medidas: Ready=41
+  estados das colunas: Ready=90
+  TOTAIS: colunas=90 medidas=41 erros=0
+  ```
+
+  Os 9 relacionamentos apareceram como `Many:One`, filtro em direção única e ativos; o Desktop eleva o nível de compatibilidade de 1567 para 1606 em memória; as partições ficam em `NoData` até a primeira atualização. O Desktop foi fechado em seguida sem pedir para salvar e sem alterar os arquivos do projeto.
+- Não validado: renderização das páginas e dos visuais, comportamento dos segmentadores, atualização dos dados e conferência numérica DAX × SQL. A sessão do Windows estava bloqueada durante o teste; essas verificações dependem de abrir o Desktop com a tela visível e informar as credenciais.
 
 | Arquivo | Conteúdo |
 |---------|----------|
