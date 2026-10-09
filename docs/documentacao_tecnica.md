@@ -309,3 +309,87 @@ A imagem oficial já inclui o provider PostgreSQL (7.0.1) e o `pandas`; nenhum p
 ## 20. Execução real no Airflow
 
 A DAG foi executada no ambiente Docker descrito acima em 09/10/2026, reproduzindo o cenário de demonstração: carga inicial (121.317 itens), execução sem alterações (0 itens), execução após alterações de teste na origem (4 itens: 1 alterado, 1 novo e 2 do produto renomeado) e nova execução sem alterações (0 itens). Os `run_id`, durações, trechos de log, capturas de tela da interface, resultados dos 10 indicadores e da validação estão em `docs/evidencias_artigo.md`.
+
+## 21. Domínio 2: empresas brasileiras da B3
+
+O segundo domínio, implementado para a análise adicional do Trabalho B, cobre cinco companhias abertas: Vale (VALE3), Petrobras (PETR4), Vivo (VIVT3), Smart Fit (SMFT3) e Magazine Luiza (MGLU3). Duas fontes reais são usadas:
+
+| Fonte | Conteúdo | Acesso |
+|-------|----------|--------|
+| Portal de Dados Abertos da CVM | Demonstrações Financeiras Padronizadas (DFP) consolidadas, um arquivo ZIP por ano (`dfp_cia_aberta_AAAA.zip`) com DRE, balanço patrimonial ativo (BPA) e passivo (BPP) | HTTP, sem autenticação |
+| Yahoo Finance | Cotações diárias de fechamento ajustadas por proventos e desdobramentos | biblioteca `yfinance` (`auto_adjust=True`) |
+
+As regras de extração reaproveitam o `src/etl.py` do projeto Dashboard Analítico P1 (seleção de 31/12, maior versão, `ORDEM_EXERC = ÚLTIMO`, conferência de código e descrição das contas, conversão de escala para R$ milhões, fórmulas dos indicadores). O domínio fica isolado no banco `b3` (schemas `dw` e `stg`), com conexão própria (`b3_db`), e não altera nada do AdventureWorks. A única dependência extra, `yfinance`, é instalada na imagem derivada `docker/airflow/Dockerfile`, construída uma vez com `docker compose build`.
+
+## 22. Modelo dimensional financeiro
+
+Star Schema com duas tabelas fato de granularidades diferentes, que compartilham as dimensões (`docs/star_schema_b3.puml`, imagem em `docs/prints/b3_00_star_schema.png`):
+
+| Tabela | Granularidade | Chave |
+|--------|---------------|-------|
+| `dw.dim_empresa` | uma linha por empresa (ticker, nome, setor, código CVM) | `empresa_key`; `ticker` e `cd_cvm` únicos |
+| `dw.dim_data` | uma linha por data (pregões e datas de referência 31/12) | `data_key` AAAAMMDD |
+| `dw.fact_financeiro_anual` | **uma empresa por exercício anual** (DFP consolidada de 31/12) | PK (`empresa_key`, `exercicio`) |
+| `dw.fact_cotacao_diaria` | **uma empresa por data de negociação** | PK (`empresa_key`, `data_key`) |
+
+Demonstrações anuais e cotações diárias nunca são misturadas na mesma fato. Cada medida da fato anual corresponde a uma conta da CVM (3.01 receita, 3.05 resultado antes do resultado financeiro e dos tributos, 3.11 lucro/prejuízo consolidado, 1 ativo total, 2.01 passivo circulante, 2.02 passivo não circulante, 2.03 patrimônio líquido), em R$ milhões, e a linha guarda `versao` (versão da DFP), `fonte_arquivo` e `data_coleta`, o que preserva a rastreabilidade até o arquivo da CVM. O passivo total não é armazenado: é calculado como 2.01 + 2.02 nos indicadores. `fact_cotacao_diaria` guarda apenas o fechamento ajustado e a data de coleta; volume e outros campos não são necessários aos indicadores. A view `dw.vw_indicadores_anuais` entrega os dez indicadores por empresa e exercício para o Power BI, com as mesmas fórmulas de `sql/b3/03_kpis.sql`. `dw.etl_control` guarda o controle incremental das duas DAGs.
+
+## 23. Extração e regras de seleção
+
+**CVM.** Para cada ano desde 2023 até o ano corrente, a DAG consulta os cabeçalhos HTTP do arquivo (`Last-Modified`, `ETag` e tamanho). Arquivos novos ou alterados são baixados para `data/cvm/` (pasta não versionada) e os CSVs consolidados de DRE, BPA e BPP são lidos em blocos de 100 mil linhas, guardando só as linhas dos cinco códigos CVM (pico de memória medido: 199 MB). Para cada empresa, usa-se a demonstração com `DT_REFER = AAAA-12-31`, a maior `VERSAO` e `ORDEM_EXERC = ÚLTIMO`; a descrição de cada conta é conferida contra a esperada, a moeda deve ser real e a escala (unidade, mil ou milhão) é convertida para R$ milhões. Empresa que ainda não entregou a DFP do exercício é apenas registrada no log e ignorada; estrutura inesperada (coluna, conta ou descrição) interrompe a carga. O ZIP é removido após o processamento.
+
+**Yahoo Finance.** `yfinance.download("<ticker>.SA", start, end, auto_adjust=True)` devolve os fechamentos ajustados; a série é validada (sem datas repetidas, sem fim de semana, preços positivos, datas dentro da janela pedida) antes de ir para a staging. Resposta vazia ou sem a coluna `Close` é tratada como resposta inválida da fonte (erro), diferente de "nenhum dado novo" (série devolvida, mas sem pregão posterior ao último carregado).
+
+## 24. Incrementalidade do domínio financeiro
+
+**Cotações (`b3_cotacoes_incremental`).** `dw.etl_control` guarda, por ticker, o último pregão carregado com sucesso. Cada execução consulta da data (último pregão − `dias_reconferencia`, padrão 30) até hoje, grava na `stg.cotacao` e faz `INSERT ... ON CONFLICT (empresa_key, data_key) DO UPDATE ... WHERE fechamento_ajustado IS DISTINCT FROM EXCLUDED.fechamento_ajustado`, de modo que linhas iguais não são tocadas. Antes do UPSERT a staging é comparada com a fato para registrar no log quantas cotações serão inseridas, atualizadas e mantidas. A janela de reconferência captura revisões recentes da série ajustada; como proventos alteram todo o histórico ajustado, o parâmetro `recarga_completa=true` refaz a série desde 2023. Em feriados ou fins de semana não há pregão novo e a execução termina com zero inserções. Erros de conexão e respostas inválidas lançam exceção, a DAG falha e o controle não avança.
+
+**Demonstrações (`b3_financeiro_incremental`).** O controle guarda, por ano de arquivo, a versão publicada (`Last-Modified|ETag|tamanho`) na última carga bem-sucedida. Um arquivo só é baixado quando essa versão muda (ou quando `forcar_reprocessamento=true`); dentro dele, a maior `VERSAO` de cada empresa é usada, o que incorpora retificações. O UPSERT por (empresa, exercício) compara versão e as sete medidas (`IS DISTINCT FROM`) e atualiza somente o que mudou. O arquivo do ano corrente é verificado a cada execução; enquanto não contiver DFPs de 31/12 das cinco empresas, gera zero linhas, e o exercício em andamento nunca é tratado como anual. Não há CDC nem histórico de versões: cada linha reflete a última versão publicada, com `versao` e `data_coleta` registrados.
+
+## 25. DAGs e agendamentos do domínio financeiro
+
+| DAG | Agendamento | Tasks (em ordem) | Parâmetros |
+|-----|-------------|------------------|------------|
+| `b3_cotacoes_incremental` | `0 19 * * 1-5` (dias úteis às 19h, America/Sao_Paulo) | `prepare_structures` → `extract_cotacoes` → `load_cotacoes` → `validate_load` → `update_control` | `dias_reconferencia` (30), `recarga_completa` (false) |
+| `b3_financeiro_incremental` | `0 7 * * 1` (segundas-feiras às 7h) | `prepare_structures` → `check_cvm_updates` → `extract_financeiro` → `load_financeiro` → `validate_load` → `update_control` | `forcar_reprocessamento` (false) |
+
+Ambas usam a TaskFlow API, `catchup=False`, `max_active_runs=1` (uma execução por vez, pois cada DAG esvazia a própria staging no início) e o fuso definido no `start_date` com `pendulum`. As responsabilidades: `prepare_structures` executa os scripts idempotentes `sql/b3/01_create_dw.sql` e `02_create_staging.sql` e esvazia a staging da DAG; a extração grava na staging; a carga faz o UPSERT de `dim_data` e da fato e registra inseridas/atualizadas/inalteradas; a validação executa consultas que devem devolver zero; o controle só é atualizado na última task. As DAGs nascem pausadas (configuração da disciplina); ao despausar, o scheduler cria imediatamente a execução agendada mais recente, que funciona como carga inicial. O código compartilhado (empresas, funções de extração e validação) fica no pacote `dags/b3/`, excluído da descoberta de DAGs por `dags/.airflowignore`.
+
+## 26. Validações e tratamento de falhas
+
+| DAG | Verificações da task `validate_load` (todas devem devolver 0) |
+|-----|--------------------------------------------------------------|
+| cotações | tickers da staging sem cadastro; cotações da staging ausentes ou diferentes na fato; linhas da fato sem dimensão; cotações não positivas, futuras ou em fim de semana |
+| demonstrações | tickers sem cadastro; demonstrações da staging ausentes ou diferentes na fato (versão e valores); linhas sem dimensão; data de referência fora de 31/12 ou exercício futuro; denominadores zerados (receita, ativo ou patrimônio líquido) |
+
+Além disso, as cargas verificam que o número de linhas afetadas pelo UPSERT é igual a inseridas + atualizadas, e as funções de extração validam a resposta das fontes antes de gravar na staging. Qualquer falha interrompe a DAG antes de `update_control`, de modo que a próxima execução repete a janela ou o arquivo pendente; como as cargas são UPSERT, a repetição não gera duplicatas. Os logs registram o horário local de início e fim, as quantidades consultadas, inseridas, atualizadas e inalteradas, os arquivos e versões da CVM e o resultado de cada validação, sem expor credenciais.
+
+## 27. Os dez indicadores financeiros (`sql/b3/03_kpis.sql`)
+
+| Nº | Indicador | Fórmula | Unidade | Regras |
+|----|-----------|---------|---------|--------|
+| 01 | ROE | lucro líquido / patrimônio líquido × 100 | % | `NULLIF` no denominador |
+| 02 | ROA | lucro líquido / ativo total × 100 | % | idem |
+| 03 | Margem líquida | lucro líquido / receita líquida × 100 | % | idem |
+| 04 | Margem operacional | resultado antes do resultado financeiro e dos tributos / receita líquida × 100 | % | idem |
+| 05 | Endividamento geral | (passivo circulante + passivo não circulante) / ativo total × 100 | % | idem |
+| 06 | Receita líquida anual | conta 3.01 | R$ milhões | valor absoluto |
+| 07 | Lucro líquido anual | conta 3.11 | R$ milhões | valor absoluto |
+| 08 | Crescimento anual da receita | (receita do ano / receita do ano anterior − 1) × 100 | % | NULL sem exercício imediatamente anterior ou com base ≤ 0 |
+| 09 | Crescimento anual do lucro | (lucro do ano / lucro do ano anterior − 1) × 100 | % | NULL com base ≤ 0 (prejuízo); a variação absoluta em R$ milhões é informada |
+| 10 | Variação da cotação ajustada no período | (último fechamento / primeiro fechamento − 1) × 100 | % | por ano-calendário e para um período editável |
+
+Os indicadores 1 a 9 são calculados por empresa e exercício (grão da fato anual) e podem ser agrupados por empresa, setor e ano; o indicador 10 usa a série diária e aceita qualquer período. Datas de demonstração (31/12 do exercício), de pregão e de coleta são colunas distintas.
+
+## 28. Delimitações do domínio financeiro
+
+- Apenas demonstrações anuais (DFP). As ITRs trimestrais não foram incluídas para não ampliar o modelo; o indicador anual nunca é comparado com trimestres.
+- Apenas demonstrações consolidadas; nunca se misturam consolidadas e individuais.
+- Cinco empresas; o conjunto não representa o Ibovespa.
+- Cotações ajustadas mudam retroativamente com proventos; a janela de reconferência cobre revisões recentes e a recarga completa cobre o histórico.
+- Coletas feitas durante o pregão capturam o preço corrente do dia, que é revisado na execução seguinte (por isso o agendamento é às 19h).
+- Exclusões de linhas na fonte não são detectadas (mesma limitação do AdventureWorks).
+
+## 29. Execução real do domínio financeiro
+
+As DAGs foram executadas no ambiente Docker em 09/10/2026: carga inicial de 15 demonstrações (2023 a 2025, com o arquivo de 2026 verificado e ainda sem DFP anual) e de 4.715 cotações (943 por empresa, de 02/01/2023 a 09/10/2026); execuções sem alterações com zero inserções; retificação simulada com uma linha atualizada; alteração legítima com uma cotação inserida e correções registradas; falhas de validação provocadas que interromperam as DAGs sem avançar o controle; e os dez indicadores executados. Logs, `run_id`, contagens, capturas de tela e resultados estão em `docs/evidencias_b3.md`.

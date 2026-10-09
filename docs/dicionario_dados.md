@@ -125,3 +125,80 @@ Cada registro de `sales.salesorderdetail` (uma linha de produto dentro de um ped
 | `sales.customer`, `person.person`, `sales.store` | `dim_customer`. |
 | `sales.salesterritory` | `dim_territory`. |
 | `modifieddate` de todas as tabelas acima | `source_modified_at` (controle incremental). |
+
+---
+
+# Domínio 2 — DW financeiro das empresas da B3 (banco `b3`)
+
+Scripts: `sql/b3/01_create_dw.sql` (schema `dw`) e `sql/b3/02_create_staging.sql` (schema `stg`). Valores das demonstrações em R$ milhões; cotações em R$ por ação.
+
+## Granularidades
+
+> **`fact_financeiro_anual`: uma empresa por exercício financeiro anual** (DFP consolidada de 31/12, última versão entregue à CVM).
+> **`fact_cotacao_diaria`: uma empresa por data de negociação** (fechamento ajustado; não há linhas em dias sem pregão).
+
+## dw.dim_empresa
+
+| Coluna | Tipo | Chave | Descrição |
+|--------|------|-------|-----------|
+| `empresa_key` | SERIAL | PK | Chave substituta. |
+| `ticker` | VARCHAR(10) | UNIQUE | Código de negociação na B3 (VALE3, PETR4, VIVT3, SMFT3, MGLU3). |
+| `nome` | VARCHAR(100) | | Nome da empresa. |
+| `setor` | VARCHAR(100) | | Setor de atuação. |
+| `cd_cvm` | VARCHAR(6) | UNIQUE | Código da companhia aberta na CVM (`CD_CVM`, seis dígitos). |
+
+## dw.dim_data
+
+| Coluna | Tipo | Chave | Descrição |
+|--------|------|-------|-----------|
+| `data_key` | INTEGER | PK | Chave inteligente AAAAMMDD. |
+| `data` | DATE | UNIQUE | Data (pregão ou 31/12 de referência). |
+| `dia`, `mes`, `trimestre`, `ano` | SMALLINT | | Partes da data. |
+| `nome_mes` | VARCHAR(20) | | Nome do mês em português. |
+
+## dw.fact_financeiro_anual
+
+| Coluna | Tipo | Chave | Descrição |
+|--------|------|-------|-----------|
+| `empresa_key` | INTEGER | PK, FK → `dim_empresa` | Empresa. |
+| `exercicio` | SMALLINT | PK | Ano do exercício social. |
+| `data_key` | INTEGER | FK → `dim_data` | Data de referência (31/12 do exercício). |
+| `dt_refer` | DATE | | `DT_REFER` da DFP (sempre 31/12 do exercício). |
+| `versao` | SMALLINT | | `VERSAO` da DFP na CVM; retificações geram versões maiores. |
+| `receita_liquida` | NUMERIC(18,6) | | Conta 3.01 — Receita de venda de bens e/ou serviços. |
+| `resultado_operacional` | NUMERIC(18,6) | | Conta 3.05 — Resultado antes do resultado financeiro e dos tributos. |
+| `lucro_liquido` | NUMERIC(18,6) | | Conta 3.11 — Lucro/prejuízo consolidado do período. |
+| `ativo_total` | NUMERIC(18,6) | | Conta 1 — Ativo total. |
+| `passivo_circulante` | NUMERIC(18,6) | | Conta 2.01 — Passivo circulante. |
+| `passivo_nao_circulante` | NUMERIC(18,6) | | Conta 2.02 — Passivo não circulante. |
+| `patrimonio_liquido` | NUMERIC(18,6) | | Conta 2.03 — Patrimônio líquido consolidado. |
+| `fonte_arquivo` | VARCHAR(60) | | Arquivo da CVM de origem (ex.: `dfp_cia_aberta_2024.zip`). |
+| `data_coleta` | TIMESTAMP | | Data/hora local em que o ETL coletou o dado. |
+
+## dw.fact_cotacao_diaria
+
+| Coluna | Tipo | Chave | Descrição |
+|--------|------|-------|-----------|
+| `empresa_key` | INTEGER | PK, FK → `dim_empresa` | Empresa. |
+| `data_key` | INTEGER | PK, FK → `dim_data` | Data do pregão. |
+| `fechamento_ajustado` | NUMERIC(14,6) | CHECK > 0 | Fechamento ajustado por proventos e desdobramentos (yfinance, `auto_adjust=True`). |
+| `data_coleta` | TIMESTAMP | | Data/hora local da coleta. |
+
+## dw.etl_control
+
+| Coluna | Tipo | Chave | Descrição |
+|--------|------|-------|-----------|
+| `process_name` | VARCHAR(50) | PK | `b3_cotacoes_incremental` ou `b3_financeiro_incremental`. |
+| `chave` | VARCHAR(20) | PK | Ticker (cotações) ou ano do arquivo DFP (demonstrações). |
+| `ultima_data_pregao` | DATE | | Cotações: último pregão carregado com sucesso (watermark). |
+| `versao_arquivo_fonte` | VARCHAR(120) | | Demonstrações: `Last-Modified|ETag|tamanho` do arquivo da CVM na última carga. |
+| `last_run_at` | TIMESTAMP | | Última execução bem-sucedida que tocou a chave. |
+| `last_rows_processed` | INTEGER | | Linhas processadas nessa execução. |
+
+## dw.vw_indicadores_anuais (view)
+
+Uma linha por empresa e exercício com `ticker`, `nome`, `setor`, `exercicio` e os dez indicadores: `roe_pct`, `roa_pct`, `margem_liquida_pct`, `margem_operacional_pct`, `endividamento_geral_pct`, `receita_liquida_mi`, `lucro_liquido_mi`, `crescimento_receita_pct`, `crescimento_lucro_pct` (mais `variacao_lucro_mi`) e `variacao_cotacao_ano_pct`. Percentuais em %, valores em R$ milhões; NULL quando o indicador não é calculável.
+
+## stg.cotacao e stg.financeiro_anual
+
+Staging transitória de cada DAG (esvaziada no início da execução). `stg.cotacao`: `ticker`, `data_pregao`, `fechamento_ajustado`, `data_coleta`. `stg.financeiro_anual`: `ticker`, `cd_cvm`, `exercicio`, `dt_refer`, `versao`, as sete medidas, `fonte_arquivo`, `data_coleta`.

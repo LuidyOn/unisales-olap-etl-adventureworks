@@ -1,0 +1,75 @@
+@startuml star_schema_b3
+' =============================================================================
+' Star Schema do DW financeiro (banco b3, schema dw): empresas brasileiras da B3
+' Duas tabelas fato de granularidades diferentes compartilham as dimensões.
+' Renderizar em https://www.plantuml.com/plantuml ou com a extensão PlantUML.
+' =============================================================================
+title Star Schema - dw (empresas da B3: demonstrações da CVM e cotações)
+
+hide circle
+skinparam linetype ortho
+skinparam defaultFontSize 12
+
+entity "dim_empresa" as dim_empresa #DDEBF7 {
+  * empresa_key : SERIAL <<PK>>
+  --
+  ticker : VARCHAR(10) <<UNIQUE>>
+  nome   : VARCHAR(100)
+  setor  : VARCHAR(100)
+  cd_cvm : VARCHAR(6) <<UNIQUE>>
+}
+
+entity "dim_data" as dim_data #DDEBF7 {
+  * data_key : INTEGER <<PK>>  (AAAAMMDD)
+  --
+  data      : DATE <<UNIQUE>>
+  dia       : SMALLINT
+  mes       : SMALLINT
+  nome_mes  : VARCHAR(20)
+  trimestre : SMALLINT
+  ano       : SMALLINT
+}
+
+entity "fact_financeiro_anual" as fin #FFF2CC {
+  * empresa_key : INTEGER <<PK, FK>>
+  * exercicio   : SMALLINT <<PK>>
+  --
+  data_key : INTEGER <<FK>>  (31/12 do exercício)
+  dt_refer : DATE
+  versao   : SMALLINT  (versão da DFP na CVM)
+  --
+  receita_liquida        : NUMERIC(18,6)  conta 3.01
+  resultado_operacional  : NUMERIC(18,6)  conta 3.05
+  lucro_liquido          : NUMERIC(18,6)  conta 3.11
+  ativo_total            : NUMERIC(18,6)  conta 1
+  passivo_circulante     : NUMERIC(18,6)  conta 2.01
+  passivo_nao_circulante : NUMERIC(18,6)  conta 2.02
+  patrimonio_liquido     : NUMERIC(18,6)  conta 2.03
+  fonte_arquivo : VARCHAR(60)
+  data_coleta   : TIMESTAMP
+}
+
+entity "fact_cotacao_diaria" as cot #FFF2CC {
+  * empresa_key : INTEGER <<PK, FK>>
+  * data_key    : INTEGER <<PK, FK>>  (pregão)
+  --
+  fechamento_ajustado : NUMERIC(14,6)  R$ por ação
+  data_coleta         : TIMESTAMP
+}
+
+dim_empresa ||--o{ fin : empresa_key
+dim_data    ||--o{ fin : data_key
+cot }o--|| dim_empresa : empresa_key
+cot }o--|| dim_data    : data_key
+
+note bottom of fin
+  Granularidade: uma empresa por exercício anual
+  (DFP consolidada, R$ milhões, última versão entregue à CVM).
+end note
+
+note bottom of cot
+  Granularidade: uma empresa por data de negociação
+  (fechamento ajustado por proventos, Yahoo Finance).
+end note
+
+@enduml
