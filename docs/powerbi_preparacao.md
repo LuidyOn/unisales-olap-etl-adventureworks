@@ -1,6 +1,6 @@
 # Preparação dos modelos para o Power BI
 
-Este documento descreve como conectar o Power BI Desktop aos dois Data Warehouses do projeto, quais tabelas importar, como relacioná-las e quais medidas reproduzem os indicadores calculados em SQL. O dashboard em si (arquivo `.pbix`) ainda não foi construído; ele é a próxima etapa do Trabalho B.
+Este documento descreve como conectar o Power BI Desktop aos dois Data Warehouses do projeto, quais tabelas importar, como relacioná-las e quais medidas reproduzem os indicadores calculados em SQL. O dashboard em si (arquivo `.pbix`) ainda não foi construído. O roteiro completo de construção (páginas, visuais, segmentadores, formatação e conferência) está em `powerbi/README.md`; as medidas definitivas, prontas para colar, estão em `powerbi/medidas_adventureworks.dax` e `powerbi/medidas_b3.dax`, e as consultas de conferência em `powerbi/conferencia_*.sql`. Em caso de diferença entre este documento e esses arquivos, prevalecem os arquivos da pasta `powerbi/`.
 
 ## 1. Conexão
 
@@ -119,13 +119,15 @@ Crescimento da Receita (%) =
 O crescimento do lucro segue o mesmo padrão com `lucro_liquido` e devolve vazio quando a base é zero ou negativa, como no SQL. Variação da cotação no período selecionado (uma empresa no contexto):
 
 ```DAX
-Variação da Cotação (%) =
-    VAR PrimeiraData = MIN ( dim_data[data] )
-    VAR UltimaData = MAX ( dim_data[data] )
+Variação da Cotação =
+    VAR PrimeiraData = MINX ( fact_cotacao_diaria, RELATED ( dim_data[data] ) )
+    VAR UltimaData = MAXX ( fact_cotacao_diaria, RELATED ( dim_data[data] ) )
     VAR Primeiro = CALCULATE ( SUM ( fact_cotacao_diaria[fechamento_ajustado] ), dim_data[data] = PrimeiraData )
     VAR Ultimo = CALCULATE ( SUM ( fact_cotacao_diaria[fechamento_ajustado] ), dim_data[data] = UltimaData )
     RETURN IF ( HASONEVALUE ( dim_empresa[ticker] ), DIVIDE ( Ultimo, Primeiro ) - 1 )
 ```
+
+As datas inicial e final são tomadas das linhas da fato (primeira e última data com cotação), e não de `dim_data`, porque a dimensão também contém as datas de referência 31/12, que podem não ser pregões.
 
 Os percentuais devem ser formatados como porcentagem (as medidas acima já são frações). Razões como ROE não devem ser somadas entre empresas; use `HASONEVALUE ( dim_empresa[ticker] )` como proteção nos cartões.
 

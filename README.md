@@ -16,8 +16,9 @@ Construir, a partir do banco transacional AdventureWorks (OLTP), um Data Warehou
 | Infraestrutura Docker Compose (Airflow 3.3.1 + PostgreSQL 16), baseada no ambiente da disciplina | Concluída e validada |
 | Domínio 1: DW AdventureWorks (Star Schema), DAG `adventureworks_sales_dw`, ETL incremental, 10 KPIs | Concluído e executado no Airflow real (`docs/evidencias_artigo.md`) |
 | Domínio 2: DW financeiro B3 (CVM + yfinance), DAGs `b3_cotacoes_incremental` e `b3_financeiro_incremental`, 10 KPIs | Concluído e executado no Airflow real (`docs/evidencias_b3.md`) |
-| Preparação dos modelos para o Power BI | Documentada em `docs/powerbi_preparacao.md` |
-| Dashboard Power BI (`.pbix`) | Próxima etapa |
+| Preparação dos modelos para o Power BI (medidas DAX, relacionamentos, páginas, conferência SQL × DAX) | Concluída em `powerbi/` e `docs/powerbi_preparacao.md` |
+| Data storytelling com resultados reais | Concluído em `docs/storytelling.md` |
+| Dashboard Power BI (`.pbix`) | **Pendente**: construir no Power BI Desktop seguindo `powerbi/README.md` |
 | Artigos acadêmicos (`docs/artigos/`) | Próxima etapa |
 
 ## Arquitetura resumida
@@ -75,8 +76,15 @@ unisales-olap-etl-adventureworks/
 |   |-- documentacao_tecnica.md         # documentação técnica completa
 |   |-- evidencias_artigo.md            # execuções reais do domínio 1
 |   |-- evidencias_b3.md                # execuções reais do domínio 2
-|   |-- powerbi_preparacao.md           # conexão, tabelas, relacionamentos e medidas para o Power BI
+|   |-- powerbi_preparacao.md           # conexão, tabelas, relacionamentos e limitações para o Power BI
+|   |-- storytelling.md                 # perguntas de negócio, resultados reais e decisões para a apresentação
 |   `-- prints/                         # capturas reais do Airflow e diagramas renderizados
+|-- powerbi/
+|   |-- README.md                       # roteiro de construção do dashboard (páginas, visuais, filtros, conferência)
+|   |-- medidas_adventureworks.dax      # medidas DAX do domínio 1
+|   |-- medidas_b3.dax                  # medidas DAX do domínio 2
+|   |-- conferencia_adventureworks.sql  # valores que as medidas devem reproduzir (domínio 1)
+|   `-- conferencia_b3.sql              # valores que as medidas devem reproduzir (domínio 2)
 |-- config/, plugins/, logs/, data/     # pastas montadas nos containers (logs e data não são versionados)
 |-- docker-compose.yml
 |-- .env.example
@@ -271,4 +279,5 @@ As DAGs também rodam em uma instalação local do Airflow (Linux, macOS ou WSL2
 | Dicionário de dados e granularidades | `docs/dicionario_dados.md` |
 | Estratégias incrementais, tasks, dependências e justificativas | `docs/documentacao_tecnica.md` |
 | Execuções reais, logs, resultados dos KPIs, prints | `docs/evidencias_artigo.md` (domínio 1) e `docs/evidencias_b3.md` (domínio 2) |
-| Preparação para o Power BI | `docs/powerbi_preparacao.md` |
+| Preparação para o Power BI (modelo, medidas DAX, páginas, conferência) | `docs/powerbi_preparacao.md`, `powerbi/README.md`, `powerbi/*.dax`, `powerbi/conferencia_*.sql` |
+| Storytelling e roteiro de apresentação | `docs/storytelling.md` |
