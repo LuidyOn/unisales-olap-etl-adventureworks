@@ -250,7 +250,9 @@ WHERE process_name = %(process_name)s
 
 
 def get_hook() -> PostgresHook:
-    return PostgresHook(postgres_conn_id=POSTGRES_CONN_ID)
+    # log_sql=False evita copiar o texto completo de cada comando SQL para o log
+    # da task; as mensagens de quantidade e "Rows affected" continuam aparecendo.
+    return PostgresHook(postgres_conn_id=POSTGRES_CONN_ID, log_sql=False)
 
 
 # -----------------------------------------------------------------------------
