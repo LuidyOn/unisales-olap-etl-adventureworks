@@ -1,0 +1,136 @@
+// =============================================================================
+// Medidas DAX - Domínio 2: empresas da B3 (banco b3, schema dw)
+// Tabelas: fact_financeiro_anual, fact_cotacao_diaria, dim_empresa, dim_data,
+//          vw_indicadores_anuais (view com os dez indicadores já calculados), etl_control
+// Referência de validação: sql/b3/03_kpis.sql, dw.vw_indicadores_anuais e
+// powerbi/conferencia_b3.sql
+//
+// Regras: valores das demonstrações em R$ milhões; percentuais são frações
+// (formatar como % no Power BI); razões (ROE, ROA, margens, endividamento) só fazem
+// sentido para UMA empresa e UM exercício, por isso ficam vazias em totais e em
+// seleções com várias empresas ou vários exercícios (nunca são somadas).
+// =============================================================================
+
+// ---- Valores absolutos (fact_financeiro_anual) ---------------------------------
+
+// KPI 06 - Receita líquida anual (conta 3.01). Unidade: R$ milhões.
+Receita Líquida (R$ mi) = SUM ( fact_financeiro_anual[receita_liquida] )
+
+// KPI 07 - Lucro líquido anual (conta 3.11). Unidade: R$ milhões.
+Lucro Líquido (R$ mi) = SUM ( fact_financeiro_anual[lucro_liquido] )
+
+// Resultado antes do resultado financeiro e dos tributos (conta 3.05). Unidade: R$ milhões.
+Resultado Operacional (R$ mi) = SUM ( fact_financeiro_anual[resultado_operacional] )
+
+// Ativo total (conta 1). Unidade: R$ milhões.
+Ativo Total (R$ mi) = SUM ( fact_financeiro_anual[ativo_total] )
+
+// Patrimônio líquido consolidado (conta 2.03). Unidade: R$ milhões.
+Patrimônio Líquido (R$ mi) = SUM ( fact_financeiro_anual[patrimonio_liquido] )
+
+// Passivo total = passivo circulante (2.01) + passivo não circulante (2.02). Unidade: R$ milhões.
+Passivo Total (R$ mi) =
+    SUM ( fact_financeiro_anual[passivo_circulante] ) + SUM ( fact_financeiro_anual[passivo_nao_circulante] )
+
+// Verdadeiro quando o contexto tem uma única empresa e um único exercício.
+// Usada como proteção das razões (evita somar ou misturar percentuais).
+Contexto Unitário =
+    HASONEVALUE ( dim_empresa[ticker] ) && HASONEVALUE ( fact_financeiro_anual[exercicio] )
+
+// ---- Razões (KPI 01 a 05) ------------------------------------------------------
+
+// KPI 01 - ROE = lucro líquido / patrimônio líquido. Unidade: fração (formatar como %).
+ROE = IF ( [Contexto Unitário], DIVIDE ( [Lucro Líquido (R$ mi)], [Patrimônio Líquido (R$ mi)] ) )
+
+// KPI 02 - ROA = lucro líquido / ativo total. Unidade: fração.
+ROA = IF ( [Contexto Unitário], DIVIDE ( [Lucro Líquido (R$ mi)], [Ativo Total (R$ mi)] ) )
+
+// KPI 03 - Margem líquida = lucro líquido / receita líquida. Unidade: fração.
+Margem Líquida = IF ( [Contexto Unitário], DIVIDE ( [Lucro Líquido (R$ mi)], [Receita Líquida (R$ mi)] ) )
+
+// KPI 04 - Margem operacional = resultado operacional / receita líquida. Unidade: fração.
+Margem Operacional =
+    IF ( [Contexto Unitário], DIVIDE ( [Resultado Operacional (R$ mi)], [Receita Líquida (R$ mi)] ) )
+
+// KPI 05 - Endividamento geral = passivo total / ativo total. Unidade: fração.
+Endividamento Geral = IF ( [Contexto Unitário], DIVIDE ( [Passivo Total (R$ mi)], [Ativo Total (R$ mi)] ) )
+
+// ---- Crescimentos anuais (KPI 08 e 09) ------------------------------------------
+
+// Receita do exercício imediatamente anterior ao exercício no contexto. Unidade: R$ milhões.
+// REMOVEFILTERS(dim_data) ignora um eventual segmentador de ano baseado em dim_data;
+// o filtro exercicio = Ex - 1 garante que só o exercício imediatamente anterior conta
+// (sem ele, lacunas na série produziriam comparações erradas).
+Receita Exercício Anterior (R$ mi) =
+    VAR Ex = MAX ( fact_financeiro_anual[exercicio] )
+    RETURN
+        CALCULATE (
+            [Receita Líquida (R$ mi)],
+            REMOVEFILTERS ( dim_data ),
+            fact_financeiro_anual[exercicio] = Ex - 1
+        )
+
+// KPI 08 - Crescimento anual da receita = receita / receita anterior - 1. Unidade: fração.
+// Vazio sem exercício anterior ou com base <= 0 (mesma regra do SQL).
+Crescimento da Receita =
+    VAR Anterior = [Receita Exercício Anterior (R$ mi)]
+    RETURN IF ( [Contexto Unitário] && Anterior > 0, DIVIDE ( [Receita Líquida (R$ mi)], Anterior ) - 1 )
+
+// Lucro do exercício imediatamente anterior. Unidade: R$ milhões.
+Lucro Exercício Anterior (R$ mi) =
+    VAR Ex = MAX ( fact_financeiro_anual[exercicio] )
+    RETURN
+        CALCULATE (
+            [Lucro Líquido (R$ mi)],
+            REMOVEFILTERS ( dim_data ),
+            fact_financeiro_anual[exercicio] = Ex - 1
+        )
+
+// KPI 09 - Crescimento anual do lucro = lucro / lucro anterior - 1. Unidade: fração.
+// Vazio com base <= 0 (prejuízo no ano anterior); use [Variação do Lucro (R$ mi)] nesses casos.
+Crescimento do Lucro =
+    VAR Anterior = [Lucro Exercício Anterior (R$ mi)]
+    RETURN IF ( [Contexto Unitário] && Anterior > 0, DIVIDE ( [Lucro Líquido (R$ mi)], Anterior ) - 1 )
+
+// Variação absoluta do lucro em relação ao exercício anterior. Unidade: R$ milhões.
+Variação do Lucro (R$ mi) =
+    VAR Anterior = [Lucro Exercício Anterior (R$ mi)]
+    RETURN IF ( [Contexto Unitário] && NOT ISBLANK ( Anterior ), [Lucro Líquido (R$ mi)] - Anterior )
+
+// ---- Cotações (fact_cotacao_diaria) --------------------------------------------
+
+// Fechamento ajustado. Unidade: R$ por ação. Use em gráficos de linha por dim_data[data]
+// com uma empresa selecionada (em um dia há um único valor por empresa).
+Fechamento Ajustado (R$) = SUM ( fact_cotacao_diaria[fechamento_ajustado] )
+
+// Média dos fechamentos ajustados no período filtrado (por mês ou ano, por exemplo).
+Fechamento Médio (R$) = AVERAGE ( fact_cotacao_diaria[fechamento_ajustado] )
+
+// Primeiro fechamento do período filtrado (primeira data COM cotação, não o 1º dia do calendário).
+Primeiro Fechamento (R$) =
+    VAR PrimeiraData = MINX ( fact_cotacao_diaria, RELATED ( dim_data[data] ) )
+    RETURN CALCULATE ( SUM ( fact_cotacao_diaria[fechamento_ajustado] ), dim_data[data] = PrimeiraData )
+
+// Último fechamento do período filtrado (última data com cotação).
+Último Fechamento (R$) =
+    VAR UltimaData = MAXX ( fact_cotacao_diaria, RELATED ( dim_data[data] ) )
+    RETURN CALCULATE ( SUM ( fact_cotacao_diaria[fechamento_ajustado] ), dim_data[data] = UltimaData )
+
+// KPI 10 - Variação percentual da cotação ajustada no período selecionado
+// = último fechamento / primeiro fechamento - 1. Unidade: fração. Exige uma empresa no contexto.
+Variação da Cotação =
+    IF (
+        HASONEVALUE ( dim_empresa[ticker] ),
+        DIVIDE ( [Último Fechamento (R$)], [Primeiro Fechamento (R$)] ) - 1
+    )
+
+// Quantidade de pregões no período filtrado. Unidade: pregões.
+Pregões = COUNTROWS ( fact_cotacao_diaria )
+
+// ---- Controle -------------------------------------------------------------------
+
+// Último pregão carregado pela DAG de cotações (etl_control, sem relacionamento).
+Último Pregão Carregado = MAX ( etl_control[ultima_data_pregao] )
+
+// Data/hora da última execução bem-sucedida de qualquer DAG do domínio.
+Última Carga do DW = MAX ( etl_control[last_run_at] )
