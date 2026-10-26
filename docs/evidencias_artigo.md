@@ -111,7 +111,7 @@ update_watermark    Watermark: antes = 2026-10-09 17:35:27.956550 | depois = 202
 
 ## 5. Resultado dos 10 indicadores (`sql/03_kpis.sql`)
 
-Executados com `docker compose exec postgres psql -U airflow -d Adventureworks -f /sql/03_kpis.sql` após a execução 1, com o DW no estado da carga inicial (121.317 itens; o mesmo estado da execução 5).
+Executados com `docker compose exec postgres psql -U airflow -d Adventureworks -f /sql/03_kpis.sql` após a execução 1, com o DW no estado da carga inicial (121.317 itens; o mesmo estado da execução 5). Os KPIs 07 a 10 desta seção estão na definição original (receita segmentada por mês, categoria, território e produto); os valores continuam corretos e aparecem como contexto nas consultas atuais. A definição atual desses quatro indicadores e os resultados conferidos em 26/10/2026 estão na seção 11.
 
 | KPI | Indicador | Resultado |
 |-----|-----------|-----------|
@@ -216,13 +216,13 @@ Conferência adicional: a soma de `net_amount` (109.846.381,39) reproduz a soma 
 ## 8. Repositório GitHub
 
 - Remote configurado no clone local: `https://github.com/LuidyOn/unisales-olap-etl-adventureworks.git`.
-- Em 09/10/2026 a página `https://github.com/LuidyOn/unisales-olap-etl-adventureworks` respondeu 404 sem autenticação, ou seja, o repositório ainda não está público. Pendência: tornar o repositório público (ou confirmar a URL definitiva) antes de citar o endereço nos artigos.
+- Em 09/10/2026 a página `https://github.com/LuidyOn/unisales-olap-etl-adventureworks` respondeu 404 sem autenticação, ou seja, o repositório ainda não está público. Em 26/10/2026 a página continuava respondendo 404 sem autenticação. Pendência: tornar o repositório público (ou confirmar a URL definitiva) antes de citar o endereço nos artigos.
 
 ## 9. Padrões observados nos indicadores
 
 Observações factuais extraídas dos resultados acima (KPIs 07 a 10), para discussão no artigo:
 
-- **Evolução no tempo (KPI 07):** a receita anual cresce de 31,6 milhões em 2023 para 43,7 milhões em 2024 (alta de 38%), e o primeiro semestre de 2025 (20,0 milhões) já supera o mesmo período de 2024 (18,7 milhões, soma de janeiro a junho). Os maiores meses de cada ano concentram-se no fim do primeiro semestre e no início do segundo (junho e julho) e entre setembro e outubro. Junho de 2025 contém apenas vendas até o dia 29 e poucos pedidos, por isso o valor é residual.
+- **Evolução no tempo (KPI 07):** a receita anual cresce de 31,6 milhões em 2023 para 43,7 milhões em 2024 (alta de 38%), e o primeiro semestre de 2025 (20,0 milhões) já supera o mesmo período de 2024 (18,7 milhões, soma de janeiro a junho). Os maiores meses de cada ano concentram-se no fim do primeiro semestre e no início do segundo (junho e julho) e entre setembro e outubro. Junho de 2025, último mês da base, tem 905 pedidos, todos de pessoas físicas e somente de acessórios e vestuário (ticket médio de 52,48), por isso a receita do mês é residual.
 - **Categorias (KPI 08):** a receita é concentrada em bicicletas (86,2%); componentes respondem por 10,7%, e vestuário e acessórios juntos por cerca de 3%.
 - **Territórios (KPI 09):** a América do Norte concentra 72,2% da receita, com Southwest, Canada e Northwest como os três maiores mercados; a Europa responde por 18,1% e a Austrália por 9,7%. O menor território, Germany, fatura cerca de um quinto do Southwest.
 - **Produtos (KPI 10):** os cinco produtos de maior receita são variações do mesmo modelo de bicicleta (Mountain-200, cores Black e Silver, tamanhos 38, 42 e 46) e somam 17,3% da receita total, o que indica dependência de uma única linha de produto.
@@ -230,3 +230,107 @@ Observações factuais extraídas dos resultados acima (KPIs 07 a 10), para disc
 ## 10. Pendências desta seção
 
 - Tornar o repositório público e confirmar a URL antes de incluí-la nos artigos.
+
+## 11. Revalidação de 26/10/2026
+
+Nova rodada de execuções reais, feita depois da revisão da infraestrutura e da redefinição dos KPIs 07 a 10 (`docs/indicadores.md`, seção 4).
+
+**Ambiente:**
+
+- Docker Desktop 29.8.1 e `docker-compose.yml` deste repositório.
+- Serviços do Airflow com a imagem oficial `apache/airflow:3.3.1`, sem pacotes adicionais.
+- PostgreSQL 16.15 (`postgres:16-alpine`), com os dados preservados no volume `postgres-db-volume`.
+- Nesta sessão a porta 5432 do computador estava ocupada por outro serviço local. O PostgreSQL foi publicado em `127.0.0.1:5433` pela variável `POSTGRES_PORT`, sem efeito na comunicação interna dos containers.
+- `docker compose config` validou o arquivo. O Airflow listou a DAG `adventureworks_sales_dw` sem erros de importação.
+
+**Estado do DW antes das execuções:**
+
+- `dw.fact_sales` e `sales.salesorderdetail` com 121.317 itens cada.
+- Watermark em 2025-09-11 11:15:07.497 e última execução em 2026-10-09 17:45:39 (UTC), a execução 5.
+
+### 11.1 Execuções 6 a 8
+
+| Execução | `run_id` | Início (UTC) | Duração | Itens processados | Watermark antes → depois |
+|----------|----------|--------------|---------|-------------------|--------------------------|
+| 6 — sem alterações | `manual__2026-10-26T18:16:38.375791+00:00` | 18:16:38 | 39,371 s | 0 | 2025-09-11 11:15:07.497 → inalterado |
+| 7 — após alterar a data de modificação do item 1 | `manual__2026-10-26T18:18:23.850835+00:00` | 18:18:25 | 19,198 s | 1 | 2025-09-11 11:15:07.497 → 2026-10-26 18:17:53.057646 |
+| 8 — sem alterações | `manual__2026-10-26T18:19:27.488944+00:00` | 18:19:27 | 27,379 s | 0 | 2026-10-26 18:17:53.057646 → inalterado |
+
+Nas três execuções, as seis tasks terminaram com sucesso e as cinco validações de `validate_load` retornaram 0.
+
+**Alteração de teste da execução 7.** O comando abaixo altera apenas a data de modificação do item 1. Quantidade (1), preço (2.024,9940) e desconto (0) ficaram iguais, de modo que o teste exercita a incrementalidade sem mudar nenhum valor de negócio:
+
+```sql
+UPDATE sales.salesorderdetail SET modifieddate = NOW() WHERE salesorderdetailid = 1;
+-- modifieddate = 2026-10-26 18:17:53.057646
+```
+
+Trechos do log da execução 7:
+
+```
+extract_incremental Watermark atual: 2025-09-11 11:15:07.497000. Extraindo itens modificados depois dele.
+                    1 itens extraídos para stg.sales_incremental.
+load_dimensions     dim_date: 0 | dim_product: 1 | dim_customer: 1 | dim_territory: 1 linhas inseridas/atualizadas.
+load_fact_sales     fact_sales: 1 linhas inseridas/atualizadas.
+validate_load       cinco validações com resultado 0; "Carga validada. fact_sales possui 121317 registros."
+update_watermark    Watermark: antes = 2025-09-11 11:15:07.497000 | depois = 2026-10-26 18:17:53.057646
+```
+
+Depois da execução 7:
+
+- a staging tinha só o item 1 (produto 776, quantidade 1);
+- na fato, o item 1 manteve `order_qty = 1` e `net_amount = 2024,9940` e passou a ter `source_modified_at = 2026-10-26 18:17:53.057646`;
+- a fato continuou com 121.317 linhas, sem duplicata;
+- a receita líquida total continuou 109.846.381,39.
+
+A execução 8 extraiu 0 itens e manteve o watermark.
+
+### 11.2 Validação e chaves
+
+`sql/04_validation.sql` após a execução 8:
+
+- 121.317 registros na fato e o mesmo número de itens na origem;
+- dimensões com 1.124, 266, 19.119 e 10 linhas;
+- 0 linhas da fato sem dimensão;
+- nenhuma duplicidade;
+- datas de 2022-05-30 a 2025-06-29;
+- 0 linhas com cálculo incoerente;
+- watermark 2026-10-26 18:17:53.057646 e última execução 2026-10-26 18:19:54 (UTC), com 0 itens.
+
+Restrições do schema `dw` conferidas no catálogo do PostgreSQL:
+
+- chaves primárias nas cinco tabelas do modelo e em `etl_control`;
+- `UNIQUE` nas chaves naturais das dimensões;
+- quatro chaves estrangeiras da fato: `fk_fact_sales_date`, `fk_fact_sales_product`, `fk_fact_sales_customer` e `fk_fact_sales_territory`.
+
+### 11.3 Os 10 KPIs na definição atual (`sql/03_kpis.sql`)
+
+| KPI | Indicador | Resultado |
+|-----|-----------|-----------|
+| 01 | Receita líquida total | 109.846.381,39 |
+| 02 | Total de pedidos | 31.465 |
+| 03 | Itens vendidos | 274.914 |
+| 04 | Ticket médio por pedido | 3.491,07 |
+| 05 | Desconto total concedido | 527.507,93 |
+| 06 | Clientes compradores distintos | 19.119 |
+| 07 | Crescimento anual da receita | 2024 × 2023: +38,18% (2022: 8 meses com venda; 2025: 6 meses; sem comparação válida) |
+| 08 | Participação da categoria na receita | Bikes 86,17%; Components 10,74%; Clothing 1,93%; Accessories 1,16% |
+| 09 | Participação do território na receita | Southwest 22,02%; Canada 14,89%; Northwest 14,64%; Australia 9,70%; Central 7,20%; Southeast 7,17%; United Kingdom 6,98%; France 6,60%; Northeast 6,32%; Germany 4,47% |
+| 10 | Participação dos 5 maiores produtos | 17,28% (Mountain-200 Black 38 e 42; Silver 38, 42 e 46) |
+
+Receita por ano usada no KPI 07, calculada diretamente sobre a fato:
+
+| Ano | Meses com venda | Receita líquida |
+|-----|-----------------|-----------------|
+| 2022 | 8 | 14.561.051,59 |
+| 2023 | 12 | 31.604.921,94 |
+| 2024 | 12 | 43.671.889,49 |
+| 2025 | 6 | 20.008.518,36 |
+
+Os totais anuais da seção 5 diferem destes em um ou dois centavos porque foram somados a partir dos valores mensais já arredondados.
+
+### 11.4 Dashboard Power BI
+
+- **Conferência.** As 16 medidas do modelo semântico foram conferidas contra o SQL no motor do Power BI Desktop 2.157: 66 comparações sem divergência (`docs/indicadores.md`, seção 5).
+- **Capturas.** As quatro páginas foram exibidas no Desktop com os dados do DW e capturadas em `docs/prints/dashboard_1_visao_executiva.png`, `dashboard_2_evolucao_vendas.png`, `dashboard_3_produtos_categorias.png` e `dashboard_4_territorios_clientes.png`.
+- **Como foi feito.** As capturas vêm de uma cópia de validação do projeto em que as consultas ao PostgreSQL foram trocadas pelos mesmos dados do DW incorporados ao arquivo, porque o Desktop só se conecta ao PostgreSQL depois que usuário e senha são digitados na interface. Relatório, medidas e dados são os mesmos do projeto. Procedimento completo em `powerbi/README.md`, seção 6.

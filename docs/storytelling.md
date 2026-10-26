@@ -1,96 +1,128 @@
-# Data storytelling — roteiro de apresentação com resultados reais
+# Data storytelling — vendas da AdventureWorks
 
-Todos os números abaixo foram obtidos por consultas aos dois Data Warehouses em 09/10/2026 (`sql/03_kpis.sql`, `sql/b3/03_kpis.sql` e `powerbi/conferencia_*.sql`). As interpretações se limitam ao que os dados mostram; não há afirmações de causa que a base não comprove.
+Este documento organiza a análise do dashboard em uma narrativa: perguntas de negócio, o que os dados mostram, a interpretação possível, uma decisão que a empresa poderia tomar e o limite do que a base permite afirmar. Ao final está o roteiro da defesa individual.
 
-## Parte 1 — AdventureWorks (vendas)
+**Sobre a base.** A AdventureWorks é uma fabricante de bicicletas e acessórios **fictícia**, criada pela Microsoft para demonstração. Os números são reais dentro da base, mas não descrevem uma empresa existente; por isso as decisões abaixo são hipóteses de gestão. O Data Warehouse cobre 31.465 pedidos e 121.317 itens vendidos entre 30/05/2022 e 29/06/2025, em dez territórios de três grupos (North America, Europe e Pacific). Os valores estão em dólares. Todos os números foram obtidos por consultas SQL ao DW e conferidos contra as medidas do Power BI em 26/10/2026 (`docs/indicadores.md`, seção 5).
 
-**Contexto.** A AdventureWorks é uma fabricante fictícia de bicicletas e acessórios. O DW cobre 31.465 pedidos e 121.317 itens vendidos entre 30/05/2022 e 29/06/2025, em dez territórios de três continentes. Moeda: dólar (valores do AdventureWorks). Os anos de 2022 (maio a dezembro) e 2025 (janeiro a junho) são parciais.
+**Cuidados de leitura.**
 
-### 1.1 Como evoluíram as vendas?
+- Os anos de 2022 (desde 30/05) e 2025 (até 29/06) são parciais.
+- O DW não tem custo dos produtos: receita e participação na receita não indicam lucro.
+- A base não informa campanhas, canais de venda, preços de concorrentes nem dados de mercado; por isso nenhuma frase abaixo afirma causa.
 
-- **Indicadores:** receita líquida (KPI 01), total de pedidos (KPI 02), ticket médio (KPI 04), receita mensal (KPI 07).
-- **Resultados:** a receita anual foi de 31,6 milhões em 2023 para 43,7 milhões em 2024 (+38,18%); o primeiro semestre de 2025 somou 20,0 milhões, acima dos 18,7 milhões de janeiro a junho de 2024. O número de pedidos saltou de 3.830 em 2023 para 14.244 em 2024, enquanto o ticket médio caiu de 8.251,94 para 3.065,98 e para 1.710,28 no primeiro semestre de 2025. Os meses mais fortes concentram-se em junho/julho e setembro/outubro (junho de 2024: 5,06 milhões; outubro de 2024: 4,82 milhões).
-- **Interpretação:** o crescimento da receita veio acompanhado de uma mudança de perfil: muito mais pedidos, de valor unitário bem menor. Isso é coerente com a composição por tipo de cliente (item 1.4): pedidos de pessoas físicas são numerosos e pequenos, pedidos de lojas são poucos e grandes.
-- **Decisões possíveis:** planejar estoque e logística para o padrão sazonal (picos no meio e no fim do segundo semestre) e tratar separadamente as metas de pedidos de lojas e de pessoas, já que o ticket médio geral deixou de representar qualquer um dos dois grupos.
-- **Limitações:** anos parciais em 2022 e 2025; a base não informa canal de venda nem campanhas, então a causa do aumento de pedidos não pode ser afirmada.
+## A história em uma frase
 
-### 1.2 Quais produtos e categorias geraram mais receita?
+A AdventureWorks cresceu 38,18% em 2024, puxada pela Europa e pelo Pacífico e por um salto no número de pedidos de pessoas físicas. Ainda assim, a receita continua concentrada em poucas lojas revendedoras, em bicicletas e em uma única linha de produto.
 
-- **Indicadores:** receita por categoria (KPI 08), top 5 produtos (KPI 10).
-- **Resultados:** bicicletas respondem por 86,17% da receita (94,65 milhões), componentes por 10,74%, vestuário por 1,93% e acessórios por 1,16%. Os cinco produtos de maior receita são variações do mesmo modelo (Mountain-200 nas cores Black e Silver, tamanhos 38, 42 e 46) e somam 17,28% da receita total; o primeiro deles, Mountain-200 Black 38, faturou 4,40 milhões.
-- **Interpretação:** a receita é concentrada em uma categoria e, dentro dela, em uma linha de produto. Vestuário e acessórios têm participação marginal na receita, embora apareçam em muitos pedidos de baixo valor.
-- **Decisões possíveis:** priorizar disponibilidade e margem da linha Mountain-200; avaliar se vestuário e acessórios devem ser tratados como itens complementares (venda cruzada) em vez de linhas de receita; acompanhar a dependência de uma única linha como risco.
-- **Limitações:** o DW não contém custo nem margem por produto, então "maior receita" não significa "maior lucro".
+## 1. Qual é o tamanho do negócio? (página 1)
 
-### 1.3 Existem diferenças relevantes entre territórios?
+- **Indicadores:** KPIs 01 a 06 (cartões da página 1).
+- **O que os dados mostram:** receita líquida de 109.846.381,39 em 31.465 pedidos, 274.914 itens vendidos, ticket médio de 3.491,07 por pedido, 527.507,93 de desconto concedido e 19.119 clientes compradores.
+- **Interpretação:** um pedido médio tem quase nove itens (274.914 ÷ 31.465) e vale cerca de 3,5 mil dólares, mas essa média mistura dois públicos muito diferentes (seção 6).
+- **Decisão possível:** usar os seis cartões como painel de acompanhamento mensal, sempre lidos junto com os filtros de tipo de cliente e território.
+- **Limitação:** médias gerais escondem a diferença entre lojas e pessoas físicas.
 
-- **Indicadores:** receita por território (KPI 09) e participação por grupo.
-- **Resultados:** a América do Norte concentra 72,2% da receita (79,35 milhões), com Southwest (24,18 milhões), Canada (16,36 milhões) e Northwest (16,08 milhões) como os três maiores territórios; a Europa soma 18,1% (19,84 milhões) e a Austrália 9,7% (10,66 milhões). O ticket médio é de 4.926,33 na América do Norte, 2.330,01 na Europa e 1.557,11 no Pacífico. O menor território, Germany (4,92 milhões), fatura cerca de um quinto do Southwest.
-- **Interpretação:** além de concentrar a receita, a América do Norte tem pedidos maiores, o que sugere maior peso de lojas nessa região; Europa e Pacífico têm pedidos menores e mais pulverizados.
-- **Decisões possíveis:** manter a estratégia de lojas/distribuidores na América do Norte e investigar o potencial de crescimento na Europa, onde o ticket é menor; definir metas por território em vez de uma meta global.
-- **Limitações:** a base não traz população, número de pontos de venda ou investimento por território, então diferenças de potencial de mercado não são mensuráveis aqui.
+## 2. Como as vendas evoluíram? (páginas 1 e 2)
 
-### 1.4 Como os descontos impactaram as vendas?
+- **Indicadores:** KPI 07 (crescimento anual), receita mensal, pedidos e ticket médio por ano, sazonalidade.
+- **O que os dados mostram:**
+  - A receita foi de 31.604.921,94 em 2023 para 43.671.889,49 em 2024: **crescimento de 38,18%**, a única comparação entre dois anos completos.
+  - Os pedidos passaram de 3.830 para 14.244 e o ticket médio caiu de 8.251,94 para 3.065,98. Em 2025 (até 29/06) foram 11.699 pedidos com ticket de 1.710,28.
+  - De janeiro a maio, 2025 somou 19.961.026,81, contra 13.629.568,64 no mesmo período de 2024 (+46,45%). Com junho incluído, a alta cai para 7,04%, porque junho de 2025 teve 905 pedidos de 52,48 em média, todos de pessoas físicas e só de acessórios e vestuário.
+  - Os meses mais fortes dos anos completos foram junho, julho e setembro em 2023 e junho, julho e outubro em 2024 (junho de 2024: 5.063.798,38).
+- **Interpretação:** o crescimento veio de volume. A empresa passou a vender muito mais pedidos, de valor menor. O último mês da base é atípico e não deve ser lido como queda de vendas.
+- **Decisão possível:** planejar estoque e logística para os picos de junho e julho e de setembro e outubro, e acompanhar pedidos e ticket médio separadamente, já que se moveram em direções opostas.
+- **Limitação:** a base não informa o motivo do aumento de pedidos (campanha, novo canal ou mudança de cadastro não são observáveis).
 
-- **Indicadores:** desconto total (KPI 05), taxa de desconto (desconto / receita bruta), itens com desconto.
-- **Resultados:** o desconto total foi de 527.507,93, apenas 0,48% da receita bruta de 110,37 milhões; só 2,71% dos itens tiveram desconto. Por categoria, a taxa é de 0,98% em vestuário, 0,52% em bicicletas e acessórios e 0,04% em componentes; em valor, 494.640,65 (94% do desconto) foram concedidos em bicicletas. Por ano, a taxa foi de 0,59% em 2023, 0,68% em 2024 e 0,18% no primeiro semestre de 2025.
-- **Interpretação:** descontos são raros e pequenos na base; não há evidência de que a receita dependa de política de descontos. O ano de maior crescimento (2024) teve a maior taxa de desconto, mas a diferença é pequena e a base não permite atribuir o crescimento aos descontos.
-- **Decisões possíveis:** manter a política atual e, se descontos forem usados como alavanca, concentrá-los nas categorias de baixa participação (vestuário e acessórios), medindo o efeito sobre itens por pedido.
-- **Limitações:** o DW registra o desconto aplicado ao item, não a razão do desconto nem a existência de promoções sem desconto.
+## 3. De onde veio o crescimento de 2024? (páginas 2 e 4, com o segmentador de ano)
 
-### 1.5 Clientes e pedidos: quem compra?
+- **Indicadores:** KPI 07 filtrado por grupo de territórios e tipo de cliente; KPI 09 por ano.
+- **O que os dados mostram:**
+  - Por grupo, de 2023 para 2024: **Europe +172,10%** (3.685.501,14 para 10.028.432,39), **Pacific +100,87%** (2.114.048,37 para 4.246.450,55) e **North America +13,92%** (25.805.372,43 para 29.397.006,55).
+  - A participação da América do Norte na receita do ano caiu de 81,65% para 67,31%; a da Europa subiu de 11,66% para 22,96%.
+  - Por tipo de cliente: a receita de pessoas físicas cresceu 69,20% e o número de pedidos delas 362,04%; nas lojas, a receita cresceu 30,35% e os pedidos 46,20%.
+- **Interpretação:** a América do Norte continua sendo o maior mercado, mas o crescimento de 2024 veio principalmente da Europa e do Pacífico e das vendas para pessoas físicas.
+- **Decisão possível:** reforçar a operação (estoque, entrega e atendimento) nos mercados que mais cresceram e definir metas por grupo de territórios, em vez de uma meta única.
+- **Limitação:** crescimento relativo alto parte de uma base menor; mesmo em 2024, a Europa faturou cerca de um terço do que faturou a América do Norte.
 
-- **Indicadores:** clientes distintos (KPI 06), pedidos e ticket por tipo de cliente.
-- **Resultados:** 19.119 clientes compraram no período. As 635 lojas geraram 3.806 pedidos e 73,27% da receita (80,49 milhões), com ticket médio de 21.147,58; as 18.484 pessoas geraram 27.659 pedidos e 26,73% da receita (29,36 milhões), com ticket médio de 1.061,45.
-- **Interpretação:** o negócio é dominado por poucos clientes empresariais de alto valor; a base de pessoas é ampla, mas de valor individual baixo.
-- **Decisões possíveis:** programa de relacionamento e metas de retenção para as 635 lojas (perda de poucas lojas tem impacto grande); para pessoas físicas, ações de aumento do valor por pedido (itens complementares) e de recompra.
-- **Limitações:** o DW não guarda histórico de recompra por cliente além dos pedidos existentes, nem dados demográficos.
+## 4. Quais produtos e categorias concentram a receita? (página 3)
 
-## Parte 2 — Empresas da B3 (análise fundamentalista)
+- **Indicadores:** KPI 08 (participação da categoria), KPI 10 (participação dos 5 maiores produtos), matriz de categorias e subcategorias.
+- **O que os dados mostram:**
+  - Bicicletas respondem por **86,17%** da receita, componentes por 10,74%, vestuário por 1,93% e acessórios por 1,16%.
+  - A participação das bicicletas caiu de 94,63% (2022) para 85,91% (2023) e 83,15% (2024), e voltou a 87,00% no primeiro semestre de 2025.
+  - Os cinco produtos de maior receita são todos variações da **Mountain-200** (preta e prata, tamanhos 38, 42 e 46) e somam **17,28%** da receita total, ou 20,05% da receita de bicicletas.
+  - Vestuário e acessórios aparecem em 74,82% dos pedidos, mas somam só 3,09% da receita.
+- **Interpretação:** a receita depende de uma categoria e, dentro dela, de uma linha de produto. Vestuário e acessórios são frequentes nos pedidos, mas de valor baixo.
+- **Decisão possível:** proteger a disponibilidade da linha Mountain-200, acompanhar essa dependência como risco e testar vestuário e acessórios como venda complementar à bicicleta.
+- **Limitação:** sem custo e margem, não é possível dizer se as bicicletas são também as mais lucrativas.
 
-**Contexto.** Cinco companhias abertas de setores distintos: Vale (mineração), Petrobras (petróleo e gás), Vivo (telecomunicações), Smart Fit (academias) e Magazine Luiza (varejo). Demonstrações anuais consolidadas da CVM de 2023 a 2025 (R$ milhões) e cotações ajustadas do Yahoo Finance de 02/01/2023 a 09/10/2026. Rentabilidade contábil e valorização das ações são medidas diferentes e são apresentadas separadamente.
+## 5. Como varia o desempenho entre os territórios? (página 4)
 
-### 2.1 Diferenças de rentabilidade (ROE e ROA)
+- **Indicadores:** KPI 09 (participação do território), receita, pedidos, ticket médio e clientes por território.
+- **O que os dados mostram:**
+  - Southwest lidera com **22,02%** da receita (24.184.609,60), seguido de Canada (14,89%) e Northwest (14,64%); Germany tem a menor participação (4,47%).
+  - Por grupo, a América do Norte concentra 72,24% da receita do período, a Europa 18,06% e o Pacífico 9,70%.
+  - Há dois perfis de território. Central, Southeast e Northeast têm poucos pedidos (de 352 a 486) com ticket acima de 16 mil dólares. Australia, Germany, United Kingdom e France têm milhares de pedidos com ticket abaixo de 3 mil.
+- **Interpretação:** o perfil de cliente muda de território para território: onde predominam lojas revendedoras, os pedidos são poucos e grandes; onde predominam pessoas físicas, são muitos e pequenos.
+- **Decisão possível:** tratar os territórios de perfil revendedor com gestão de contas e os de perfil varejo com ações de volume e recompra.
+- **Limitação:** a base não traz população, número de lojas ou investimento por território, então não mede potencial de mercado.
 
-- **Resultados 2025:** ROE de 26,49% na Petrobras, 11,31% na Smart Fit, 8,95% na Vivo, 6,25% na Vale e 1,81% na Magazine Luiza; ROA de 9,04%, 2,98%, 4,82%, 2,48% e 0,54%, respectivamente. Em 2023 a Petrobras (32,74%), a Smart Fit (20,49%) e a Vale (20,45%) tinham ROE bem mais alto; a Magazine Luiza teve ROE negativo (-10,19%).
-- **Interpretação:** a Petrobras é a mais rentável sobre o patrimônio nos três exercícios; a Vale perdeu rentabilidade ano a ano (20,45% → 14,24% → 6,25%); a Vivo é a única com ROE crescente em todos os anos (7,24% → 7,96% → 8,95%); a Magazine Luiza saiu de prejuízo para lucros pequenos.
-- **Limitações:** o ROE usa o patrimônio de encerramento (não a média do ano) e é sensível à estrutura de capital; não é uma recomendação de investimento.
+## 6. Quem compra? (página 4)
 
-### 2.2 Crescimento ou retração da receita
+- **Indicadores:** KPI 06 (clientes), KPI 02 e KPI 04 por tipo de cliente.
+- **O que os dados mostram:**
+  - As **635 lojas** (3,32% dos clientes) geraram 3.806 pedidos e **73,27%** da receita (80.487.704,17), com ticket médio de 21.147,58 e cerca de 6 pedidos por loja.
+  - As **18.484 pessoas físicas** geraram 27.659 pedidos e 26,73% da receita (29.358.677,22), com ticket de 1.061,45 e 1,5 pedido por pessoa.
+- **Interpretação:** a receita depende de poucos clientes empresariais que compram com frequência; a base de pessoas é ampla, mas de valor individual baixo.
+- **Decisão possível:** criar um programa de relacionamento e retenção para as lojas, em que a perda de poucos clientes teria grande impacto, e ações de recompra para pessoas físicas.
+- **Limitação:** o DW não guarda dados demográficos nem o histórico de atendimento dos clientes.
 
-- **Resultados:** a Smart Fit cresceu 31,46% em 2024 e 29,77% em 2025; a Vivo 7,19% e 6,71%; a Magazine Luiza 3,45% e 1,75%; a Vale -0,99% e +3,68%; a Petrobras -4,13% e +1,37%.
-- **Interpretação:** há dois ritmos: uma empresa em expansão acelerada (Smart Fit), uma de crescimento estável (Vivo) e três com receita praticamente estável em termos nominais. Como os valores são nominais, crescimentos abaixo da inflação indicam receita real estável ou em queda.
+## 7. Como os descontos se relacionam com o faturamento? (páginas 1 e 3)
 
-### 2.3 Evolução dos resultados (lucro líquido)
+- **Indicadores:** KPI 05 (desconto total) e taxa de desconto (desconto ÷ receita bruta).
+- **O que os dados mostram:**
+  - O desconto total foi de 527.507,93, apenas **0,48%** da receita bruta de 110.373.889,31; só 2,71% dos itens tiveram desconto.
+  - As bicicletas concentram 93,77% do valor descontado. A maior taxa é a do vestuário (0,98%) e a menor a dos componentes (0,04%).
+  - Por ano, a taxa foi de 0,59% em 2023, 0,68% em 2024 e 0,18% em 2025.
+- **Interpretação:** descontos são raros e pequenos. O ano de maior crescimento teve a maior taxa de desconto, mas a diferença é pequena e não permite atribuir o crescimento aos descontos.
+- **Decisão possível:** manter a política atual e, se descontos forem usados como alavanca, aplicá-los em teste controlado, medindo pedidos e ticket antes e depois.
+- **Limitação:** o DW registra o desconto aplicado ao item, não o motivo nem a existência de promoções.
 
-- **Resultados:** Petrobras 125.166 → 37.009 → 110.605 milhões (-70,43% e +198,86%); Vale 40.554 → 30.431 → 11.811 (-24,96% e -61,19%); Vivo 5.040 → 5.557 → 6.178 (+10,27% e +11,16%); Smart Fit 1.044 → 441 → 641 (-57,81% e +45,39%); Magazine Luiza -979 → 449 → 205 (variação de +1.427,82 milhões em 2024, crescimento percentual não calculável sobre base negativa; -54,40% em 2025).
-- **Interpretação:** os lucros de Petrobras e Vale oscilam muito mais que a receita, o que indica forte influência de itens não operacionais ou de preços de commodities, que a base não detalha. A Vivo tem o resultado mais previsível.
+## 8. Roteiro da defesa individual
 
-### 2.4 Margens
+### 8.1 Sequência sugerida (cerca de 10 minutos)
 
-- **Resultados 2025:** margem líquida de 22,23% (Petrobras), 10,37% (Vivo), 8,85% (Smart Fit), 5,53% (Vale) e 0,53% (Magazine Luiza); margem operacional de 29,27%, 16,54%, 23,45%, 14,97% e 4,96%. A margem operacional da Vale caiu de 31,37% (2023) para 14,97% (2025); a da Smart Fit ficou entre 22,64% e 24,62% nos três anos.
-- **Interpretação:** a Smart Fit combina crescimento alto com margem operacional estável; a Vale mostra compressão de margem; o varejo (Magazine Luiza) opera com margens muito baixas, típicas do setor.
+1. **Problema e base (1 min).** Uma empresa precisa acompanhar vendas; a base é a AdventureWorks, fictícia, de 2022 a 2025.
+2. **Arquitetura (2 min).** AdventureWorks OLTP no PostgreSQL → DAG `adventureworks_sales_dw` no Airflow (incremental, com watermark) → Data Warehouse em Star Schema → consultas SQL e Power BI. O dashboard lê o mesmo DW que o ETL alimenta.
+3. **Os dez KPIs (2 min).** Seis medem "quanto" (receita, pedidos, itens, ticket, desconto, clientes) e quatro medem "como" e "onde" (crescimento, mix de categorias, territórios, concentração em produtos). Cada um responde a uma pergunta diferente.
+4. **A história no dashboard (4 min).** Página 1: tamanho e evolução. Página 2: crescimento de 38,18% e mudança de perfil dos pedidos. Página 3: dependência de bicicletas e da Mountain-200. Página 4: lojas versus pessoas físicas e crescimento da Europa e do Pacífico.
+5. **Decisões e limites (1 min).** Retenção das lojas, operação nos mercados que cresceram e acompanhamento da dependência de produto, lembrando que a base é fictícia e sem custo.
 
-### 2.5 Endividamento
+### 8.2 Por que cada tipo de visual
 
-- **Resultados 2025:** endividamento geral de 73,66% (Smart Fit), 70,25% (Magazine Luiza), 65,87% (Petrobras), 60,32% (Vale) e 46,12% (Vivo). A Smart Fit subiu de 64,19% para 73,66% em dois anos; a Vivo é a menos alavancada, embora em alta leve (42,33% → 46,12%).
-- **Interpretação:** o indicador é passivo total sobre ativo total (inclui obrigações operacionais, não só dívida financeira). O crescimento acelerado da Smart Fit vem acompanhado de mais alavancagem; a Vivo financia-se mais com capital próprio.
+| Visual | Onde | Motivo |
+|--------|------|--------|
+| Cartões | página 1, KPI 10 e taxa de desconto na página 3 | um número por indicador, lido de relance |
+| Linha | receita mensal (página 1) e sazonalidade (página 2) | evolução no tempo; na sazonalidade, uma linha por ano permite comparar os mesmos meses |
+| Tabela | crescimento anual (página 2) e detalhes da página 4 | mostra junto o valor e a regra (meses com venda), e números exatos |
+| Colunas e linha combinadas | pedidos e ticket por ano | duas grandezas de escalas diferentes que se movem em direções opostas |
+| Barras horizontais | KPIs 08, 09 e 10 | ranking com nomes longos legíveis, ordenado do maior para o menor |
+| Matriz | categorias e subcategorias | permite expandir da categoria para a subcategoria |
+| Pizza | tipo de cliente | composição de apenas duas partes (lojas e pessoas físicas) |
 
-### 2.6 Comportamento das cotações
+### 8.3 Interatividade
 
-- **Resultados:** variação do fechamento ajustado por ano-calendário: MGLU3 -16,60% (2023), -66,10% (2024), +50,38% (2025) e +40,04% em 2026 até 09/10; PETR4 +110,38%, +17,38%, -6,66% e +94,18%; SMFT3 +108,62%, -29,77%, +46,27% e +10,84%; VALE3 -6,28%, -22,65%, +50,13% e -3,61%; VIVT3 +53,97%, -5,93%, +49,02% e -0,89%. No período completo (02/01/2023 a 09/10/2026): PETR4 +359,73%, SMFT3 +119,12%, VIVT3 +109,64%, VALE3 +4,72% e MGLU3 -44,79%.
-- **Interpretação:** a valorização não acompanha a rentabilidade contábil de forma direta: a Magazine Luiza teve o maior ganho em 2025 (+50,38%) com o menor ROE do grupo, e a Vale valorizou 50,13% em 2025 enquanto o lucro caiu 61,19%. Preços refletem expectativas e fatores de mercado que não estão nas demonstrações.
-- **Limitações:** preços ajustados por proventos; o ano de 2026 é parcial; variação de preço não é retorno total nem recomendação.
+- Os segmentadores de ano, grupo de territórios e tipo de cliente ficam na mesma posição em todas as páginas e são sincronizados: a seleção feita em uma página vale para as outras.
+- Clicar em uma barra filtra ou destaca os demais visuais da página (comportamento padrão do Power BI). Por exemplo, ao clicar em "Bikes" no KPI 08, os cartões e a matriz passam a considerar só bicicletas.
+- A matriz da página 3 expande cada categoria em subcategorias.
 
-### 2.7 Diferenças entre setores
+### 8.4 Perguntas prováveis e respostas curtas
 
-- **Resultados:** mineração e petróleo (Vale, Petrobras) têm receitas de centenas de bilhões e lucros voláteis; telecomunicações (Vivo) tem crescimento e margens estáveis e menor alavancagem; academias (Smart Fit) é a de maior crescimento e maior endividamento; varejo (Magazine Luiza) tem a menor margem e a menor rentabilidade.
-- **Interpretação:** como cada empresa representa um setor, as diferenças observadas combinam efeito setorial e efeito da empresa; com uma empresa por setor não é possível separá-los.
-
-## Parte 3 — Roteiro sugerido de apresentação
-
-1. Abrir com a página comercial: evolução da receita e a mudança de perfil dos pedidos (1.1).
-2. Mostrar a concentração em bicicletas e na linha Mountain-200 (1.2).
-3. Comparar territórios e tipos de cliente (1.3 e 1.5) e fechar o bloco com a política de descontos (1.4).
-4. Passar ao B3 pelo panorama de 2025 (2.1, 2.4, 2.5), depois a evolução de uma empresa (2.2, 2.3) e as cotações (2.6), destacando que rentabilidade e valorização são medidas distintas.
-5. Encerrar com a página "Sobre os dados": fontes, datas de atualização e limitações.
+- **Por que o crescimento só aparece em 2024?** Porque 2022 e 2025 são anos parciais; comparar um ano parcial com um completo mediria cobertura, não crescimento.
+- **Por que participação em vez de receita por categoria?** A receita por categoria seria o KPI 01 dividido em grupos. A participação mostra a composição, que é outra pergunta, e continua exibindo a receita no mesmo visual.
+- **Os números do Power BI batem com o SQL?** Sim. As medidas foram consultadas no motor do Power BI Desktop e comparadas com o SQL: 66 comparações, nenhuma divergência.
+- **Como o dashboard é atualizado?** O Airflow atualiza o DW. O Power BI, em modo Importação, relê o DW quando o arquivo é atualizado no Desktop.
+- **Por que o ticket médio caiu se a receita subiu?** Porque o número de pedidos de pessoas físicas, de valor baixo, cresceu muito mais que o de lojas.
+- **Receita maior significa lucro maior?** Não necessariamente; o DW não tem custo dos produtos.
+- **Por que usar o DW do primeiro trabalho?** Porque ele é o Data Warehouse do AdventureWorks construído e mantido pelo ETL. A dúvida sobre usar o banco de exemplo AdventureWorksDW da Microsoft está registrada em `docs/conformidade_academica.md`, seção 3.
