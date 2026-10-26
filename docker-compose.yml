@@ -4,10 +4,11 @@
 # Baseado no docker-compose.yml da disciplina (repositório do professor,
 # pasta aula.etl.2), com as adaptações necessárias ao projeto:
 #   - montagem da pasta sql/ nos containers do Airflow e do PostgreSQL;
-#   - criação automática dos bancos do projeto (docker/postgres-init);
+#   - criação automática do banco Adventureworks (docker/postgres-init);
 #   - conexão Airflow "adventureworks_db" definida por variável de ambiente;
 #   - nível de log INFO, para que as mensagens das tasks apareçam nos logs;
-#   - fuso horário America/Sao_Paulo (agendamentos do domínio financeiro).
+#   - fuso horário America/Sao_Paulo (horários da interface no fuso local);
+#   - portas publicadas somente em 127.0.0.1 (acesso apenas pelo próprio computador).
 #
 # Uso: copie .env.example para .env, ajuste os segredos e execute
 #   docker compose up airflow-init
@@ -16,9 +17,7 @@
 name: unisales-etl
 
 x-airflow-common: &airflow-common
-  # imagem oficial + yfinance (ver docker/airflow/Dockerfile); "docker compose build" uma vez
-  build: docker/airflow
-  image: unisales-etl-airflow:3.3.1
+  image: apache/airflow:3.3.1
   env_file:
     - .env
   environment: &airflow-common-env
@@ -39,8 +38,6 @@ x-airflow-common: &airflow-common
     # Conexão usada pela DAG adventureworks_sales_dw (conn_id = adventureworks_db).
     # O banco "Adventureworks" é criado por docker/postgres-init/01_create_databases.sql.
     AIRFLOW_CONN_ADVENTUREWORKS_DB: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/Adventureworks
-    # Conexão usada pelas DAGs b3_* (conn_id = b3_db); banco "b3" criado pelo mesmo script de inicialização.
-    AIRFLOW_CONN_B3_DB: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/b3
     _PIP_ADDITIONAL_REQUIREMENTS: ${_PIP_ADDITIONAL_REQUIREMENTS:-}
   volumes:
     - ./dags:/opt/airflow/dags
