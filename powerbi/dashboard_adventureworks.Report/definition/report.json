@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU08",
+      "reportVersionAtImport": {
+        "visual": "2.5.0",
+        "page": "2.1.0",
+        "report": "3.1.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "TemaAdventureWorks.json",
+      "reportVersionAtImport": {
+        "visual": "2.5.0",
+        "page": "2.1.0",
+        "report": "3.1.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU08",
+          "path": "BaseThemes/CY26SU08.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "TemaAdventureWorks.json",
+          "path": "TemaAdventureWorks.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true
+  }
+}

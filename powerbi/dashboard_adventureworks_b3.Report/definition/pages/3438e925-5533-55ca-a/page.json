@@ -1,8 +1,0 @@
-{
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-  "name": "3438e925-5533-55ca-a",
-  "displayName": "Evolução financeira (B3)",
-  "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280
-}

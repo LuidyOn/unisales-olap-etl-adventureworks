@@ -1,8 +1,0 @@
-{
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-  "name": "0de72648-ce2c-5b92-b",
-  "displayName": "Territórios e clientes (AdventureWorks)",
-  "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280
-}

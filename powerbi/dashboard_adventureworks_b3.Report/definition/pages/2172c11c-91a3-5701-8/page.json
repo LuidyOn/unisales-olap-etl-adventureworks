@@ -1,8 +1,0 @@
-{
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-  "name": "2172c11c-91a3-5701-8",
-  "displayName": "Cotações (B3)",
-  "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280
-}

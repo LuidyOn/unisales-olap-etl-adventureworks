@@ -1,0 +1,11 @@
+/// Servidor e porta do PostgreSQL do projeto (docker-compose.yml)
+expression PostgresServidor = "localhost:5432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 190ef798-3912-5945-8a08-f1e081f0c6c9
+
+	annotation PBI_ResultType = Text
+
+/// Banco com o OLTP AdventureWorks e o Data Warehouse (schema dw)
+expression PostgresBanco = "Adventureworks" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4dd66e2d-1642-586c-89c7-bc4b6f8b7e30
+
+	annotation PBI_ResultType = Text
