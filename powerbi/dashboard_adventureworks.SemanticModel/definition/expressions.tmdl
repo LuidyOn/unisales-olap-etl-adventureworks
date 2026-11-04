@@ -1,5 +1,5 @@
-/// Servidor e porta do PostgreSQL do projeto (docker-compose.yml)
-expression PostgresServidor = "localhost:5432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+/// Servidor e porta do PostgreSQL do projeto (POSTGRES_PORT no .env)
+expression PostgresServidor = "localhost:5433" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 190ef798-3912-5945-8a08-f1e081f0c6c9
 
 	annotation PBI_ResultType = Text

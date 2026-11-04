@@ -197,7 +197,7 @@ MEDIDAS = [
 ]
 
 PARAMETROS = [
-    ("PostgresServidor", "localhost:5432", "Servidor e porta do PostgreSQL do projeto (docker-compose.yml)"),
+    ("PostgresServidor", "localhost:5433", "Servidor e porta do PostgreSQL do projeto (POSTGRES_PORT no .env)"),
     ("PostgresBanco", "Adventureworks", "Banco com o OLTP AdventureWorks e o Data Warehouse (schema dw)"),
 ]
 

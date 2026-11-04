@@ -8,7 +8,9 @@
 #   - conexão Airflow "adventureworks_db" definida por variável de ambiente;
 #   - nível de log INFO, para que as mensagens das tasks apareçam nos logs;
 #   - fuso horário America/Sao_Paulo (horários da interface no fuso local);
-#   - portas publicadas somente em 127.0.0.1 (acesso apenas pelo próprio computador).
+#   - portas publicadas somente em 127.0.0.1 (acesso apenas pelo próprio computador);
+#   - PostgreSQL publicado na porta 5433, porque a 5432 costuma estar ocupada por
+#     um PostgreSQL instalado no próprio computador.
 #
 # Uso: copie .env.example para .env, ajuste os segredos e execute
 #   docker compose up airflow-init
@@ -56,8 +58,8 @@ services:
   postgres:
     image: postgres:16-alpine
     ports:
-      # publicada somente para o próprio computador (Power BI e psql locais)
-      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+      # publicada somente para o próprio computador (Power BI e psql locais), na porta 5433
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
