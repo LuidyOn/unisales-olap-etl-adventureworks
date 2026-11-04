@@ -9,7 +9,7 @@ Este documento descreve todas as tabelas criadas pelo projeto no PostgreSQL:
 | `dw` | `etl_control` | Controle do ETL incremental (watermark) |
 | `stg` | `sales_incremental` | Staging da execução incremental atual |
 
-Os scripts de criação estão em `sql/01_create_dw.sql` (schema `dw`) e `sql/02_create_staging.sql` (schema `stg`).
+Os scripts de criação estão em `sql/01_create_dw.sql` (schema `dw`) e `sql/02_create_staging.sql` (schema `stg`). O diagrama do Star Schema está em `docs/star_schema.dbml`, para abrir no dbdiagram.io.
 Convenções: nomes em inglês e `snake_case`; `*_key` são chaves substitutas (surrogate keys) geradas no DW; `*_id` são as chaves naturais vindas do AdventureWorks.
 
 ## Granularidade da tabela fato

@@ -1,6 +1,6 @@
-# Data storytelling — vendas da AdventureWorks
+# Data storytelling — roteiro da apresentação do dashboard
 
-Este documento organiza a análise do dashboard em uma narrativa: perguntas de negócio, o que os dados mostram, a interpretação possível, uma decisão que a empresa poderia tomar e o limite do que a base permite afirmar. Ao final está o roteiro da defesa individual.
+Roteiro da apresentação e da arguição individual do Trabalho B, entregue com o arquivo `powerbi/dashboard_adventureworks.pbix` (não há artigo neste trabalho). Cada seção segue uma página do dashboard e traz a pergunta de negócio, o que os dados mostram, a interpretação possível, uma decisão que a empresa poderia tomar e o limite do que a base permite afirmar. Ao final estão a ordem da apresentação e as perguntas prováveis.
 
 **Sobre a base.** A AdventureWorks é uma fabricante de bicicletas e acessórios **fictícia**, criada pela Microsoft para demonstração. Os números são reais dentro da base, mas não descrevem uma empresa existente; por isso as decisões abaixo são hipóteses de gestão. O Data Warehouse cobre 31.465 pedidos e 121.317 itens vendidos entre 30/05/2022 e 29/06/2025, em dez territórios de três grupos (North America, Europe e Pacific). Os valores estão em dólares. Todos os números foram obtidos por consultas SQL ao DW e conferidos contra as medidas do Power BI em 26/10/2026 (`docs/indicadores.md`, seção 5).
 
@@ -93,6 +93,8 @@ A AdventureWorks cresceu 38,18% em 2024, puxada pela Europa e pelo Pacífico e p
 
 ### 8.1 Sequência sugerida (cerca de 10 minutos)
 
+Antes de começar, abra o `.pbix`: ele já traz os dados e não precisa do banco nem do Docker. Não clique em Atualizar durante a apresentação.
+
 1. **Problema e base (1 min).** Uma empresa precisa acompanhar vendas; a base é a AdventureWorks, fictícia, de 2022 a 2025.
 2. **Arquitetura (2 min).** AdventureWorks OLTP no PostgreSQL → DAG `adventureworks_sales_dw` no Airflow (incremental, com watermark) → Data Warehouse em Star Schema → consultas SQL e Power BI. O dashboard lê o mesmo DW que o ETL alimenta.
 3. **Os dez KPIs (2 min).** Seis medem "quanto" (receita, pedidos, itens, ticket, desconto, clientes) e quatro medem "como" e "onde" (crescimento, mix de categorias, territórios, concentração em produtos). Cada um responde a uma pergunta diferente.
@@ -125,4 +127,5 @@ A AdventureWorks cresceu 38,18% em 2024, puxada pela Europa e pelo Pacífico e p
 - **Como o dashboard é atualizado?** O Airflow atualiza o DW. O Power BI, em modo Importação, relê o DW quando o arquivo é atualizado no Desktop.
 - **Por que o ticket médio caiu se a receita subiu?** Porque o número de pedidos de pessoas físicas, de valor baixo, cresceu muito mais que o de lojas.
 - **Receita maior significa lucro maior?** Não necessariamente; o DW não tem custo dos produtos.
-- **Por que usar o DW do primeiro trabalho?** Porque ele é o Data Warehouse do AdventureWorks construído e mantido pelo ETL. A dúvida sobre usar o banco de exemplo AdventureWorksDW da Microsoft está registrada em `docs/conformidade_academica.md`, seção 3.
+- **Por que usar o DW do Trabalho A?** Porque ele é o Data Warehouse do AdventureWorks construído e mantido pelo ETL incremental, e o professor autorizou esse uso, assim como os mesmos 10 KPIs nos dois trabalhos. O dashboard é a camada de apresentação da mesma arquitetura: origem, ETL, DW e visualização.
+- **O arquivo funciona sem o banco?** Sim. O modelo usa o modo Importação: os dados ficam dentro do `.pbix`. O banco só é necessário para atualizar os dados.

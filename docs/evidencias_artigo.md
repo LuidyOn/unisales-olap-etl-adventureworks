@@ -6,8 +6,8 @@ Este documento registra evidências produzidas em execuções reais do projeto, 
 
 ## 1. Star Schema
 
-- Fonte: `docs/star_schema.puml` (PlantUML).
-- Imagem renderizada a partir desse arquivo no servidor plantuml.com em 09/10/2026: `docs/prints/00_star_schema.png` (fato ao centro, quatro dimensões ligadas por chave estrangeira, nota de granularidade).
+- Fonte: `docs/star_schema.dbml`, no formato do dbdiagram.io, recomendado pelo professor. Foi conferida contra o catálogo do PostgreSQL em 04/11/2026, sem divergência (seção 11.5).
+- Imagem: `docs/prints/00_star_schema.png`, gerada em 09/10/2026 com PlantUML a partir do mesmo modelo (fato ao centro, quatro dimensões ligadas por chave estrangeira, nota de granularidade). Para o artigo, exporte a figura do dbdiagram.io e salve-a com o mesmo nome.
 
 ## 2. DAG no Airflow
 
@@ -216,7 +216,7 @@ Conferência adicional: a soma de `net_amount` (109.846.381,39) reproduz a soma 
 ## 8. Repositório GitHub
 
 - Remote configurado no clone local: `https://github.com/LuidyOn/unisales-olap-etl-adventureworks.git`.
-- Em 09/10/2026 a página `https://github.com/LuidyOn/unisales-olap-etl-adventureworks` respondeu 404 sem autenticação, ou seja, o repositório ainda não está público. Em 26/10/2026 a página continuava respondendo 404 sem autenticação. Pendência: tornar o repositório público (ou confirmar a URL definitiva) antes de citar o endereço nos artigos.
+- Em 09/10/2026 a página `https://github.com/LuidyOn/unisales-olap-etl-adventureworks` respondeu 404 sem autenticação, ou seja, o repositório ainda não está público. Em 26/10/2026 e em 04/11/2026 a página continuava respondendo 404 sem autenticação. Pendência: tornar o repositório público e conferir o endereço antes de citá-lo no artigo.
 
 ## 9. Padrões observados nos indicadores
 
@@ -229,7 +229,8 @@ Observações factuais extraídas dos resultados acima (KPIs 07 a 10), para disc
 
 ## 10. Pendências desta seção
 
-- Tornar o repositório público e confirmar a URL antes de incluí-la nos artigos.
+- Tornar o repositório público e conferir o endereço antes de incluí-lo no artigo.
+- Exportar a figura do Star Schema no dbdiagram.io.
 
 ## 11. Revalidação de 26/10/2026
 
@@ -334,3 +335,58 @@ Os totais anuais da seção 5 diferem destes em um ou dois centavos porque foram
 - **Conferência.** As 16 medidas do modelo semântico foram conferidas contra o SQL no motor do Power BI Desktop 2.157: 66 comparações sem divergência (`docs/indicadores.md`, seção 5).
 - **Capturas.** As quatro páginas foram exibidas no Desktop com os dados do DW e capturadas em `docs/prints/dashboard_1_visao_executiva.png`, `dashboard_2_evolucao_vendas.png`, `dashboard_3_produtos_categorias.png` e `dashboard_4_territorios_clientes.png`.
 - **Como foi feito.** As capturas vêm de uma cópia de validação do projeto em que as consultas ao PostgreSQL foram trocadas pelos mesmos dados do DW incorporados ao arquivo, porque o Desktop só se conecta ao PostgreSQL depois que usuário e senha são digitados na interface. Relatório, medidas e dados são os mesmos do projeto. Procedimento completo em `powerbi/README.md`, seção 6.
+
+### 11.5 Conferência de 04/11/2026
+
+Somente leitura: nesta data não houve carga nova nem alteração na origem.
+
+- **Ambiente.** Os containers voltaram a subir com o Docker Desktop. O PostgreSQL ficou em `127.0.0.1:5433`, que passou a ser a porta padrão do projeto, porque a 5432 do computador é usada por outro PostgreSQL. A conexão a partir do Windows com o usuário do `.env` funcionou, e o servidor informa SSL desligado.
+- **DW.** `sql/04_validation.sql` repetiu os resultados da seção 11.2:
+  - 121.317 itens na fato e na origem;
+  - 0 linhas órfãs, nenhuma duplicidade e 0 cálculos incoerentes;
+  - watermark em 2026-10-26 18:17:53.057646 e última execução em 2026-10-26 18:19:54 (UTC).
+- **KPIs.** `sql/03_kpis.sql` repetiu exatamente os valores da seção 11.3.
+- **Airflow.** Sem erros de importação; a DAG `adventureworks_sales_dw` com as seis tasks; nenhuma execução de DAG depois de 26/10/2026.
+- **Diagrama.** `docs/star_schema.dbml` foi lido pelo parser de DBML e comparado ao catálogo do PostgreSQL. Tabelas, colunas, tipos, obrigatoriedade, chaves primárias, chaves únicas e as quatro chaves estrangeiras coincidiram, sem divergência.
+
+## 12. Material para o artigo de OLAP e ETL
+
+O artigo é a entrega do Trabalho A: cerca de dez páginas no template da UniSales, com o link do repositório ao final. A tabela indica onde está o conteúdo de cada parte, para redigir sem retrabalho:
+
+| Parte do artigo | O que dizer | Onde está |
+|-----------------|-------------|-----------|
+| Introdução | Bancos transacionais (OLTP) são feitos para registrar operações, não para análise. Objetivo: construir um DW de vendas em Star Schema, com carga incremental orquestrada pelo Airflow, e 10 indicadores em SQL | `docs/documentacao_tecnica.md`, seções 1 a 3 |
+| Dados de origem | AdventureWorks OLTP com os dados originais da Microsoft, carregado em PostgreSQL; 9 tabelas de vendas; 31.465 pedidos e 121.317 itens, de 30/05/2022 a 29/06/2025 | `docs/documentacao_tecnica.md`, seção 1; `sql/00_validate_source.sql` |
+| Modelo dimensional | Star Schema com `fact_sales` e quatro dimensões; granularidade de um item de pedido por linha; medidas calculadas na carga | figura do dbdiagram.io gerada de `docs/star_schema.dbml`; `docs/documentacao_tecnica.md`, seções 4 a 7; `docs/dicionario_dados.md` |
+| ETL incremental | `modifieddate` das 9 tabelas reunido por `GREATEST`, comparado ao watermark; staging transitória; UPSERT; validação antes de avançar o watermark | `docs/documentacao_tecnica.md`, seções 8 a 15 |
+| Orquestração | DAG com seis tasks lineares e o papel de cada uma | `docs/documentacao_tecnica.md`, seções 12 a 14; `docs/prints/03_dag_grafo.png` |
+| Resultados da ETL | execuções 1 a 8: 121.317 itens na carga inicial, 0 sem alterações, 4 e 1 itens após alterações, sem duplicatas | seções 4 e 11 deste documento; prints 05 a 10 |
+| Indicadores | os 10 KPIs, com fórmula e resultado; padrões observados | `docs/indicadores.md`; seções 9 e 11.3 deste documento |
+| Considerações finais | o que foi demonstrado e as limitações | itens abaixo |
+| Link | `https://github.com/LuidyOn/unisales-olap-etl-adventureworks` | o repositório precisa estar público |
+
+**O que os resultados permitem afirmar:**
+
+- **Carga inicial completa.** Ela levou à fato os 121.317 itens da origem, sem linhas órfãs nem duplicatas.
+- **Incrementalidade.** As execuções sem alteração na origem processaram 0 itens. As execuções após alterações processaram apenas os itens afetados (4 e 1), atualizando linhas existentes em vez de duplicá-las.
+- **Watermark seguro.** O watermark só avança depois da validação da carga, então uma falha não perde registros.
+- **Indicadores.** Os 10 KPIs mostram crescimento de 38,18% da receita em 2024, concentração em bicicletas (86,17% da receita) e na linha Mountain-200 (17,28% em cinco produtos), e 72,24% da receita na América do Norte.
+
+**Limitações para declarar:**
+
+- exclusões na origem não são detectadas;
+- as dimensões não guardam histórico de versões;
+- a base é fictícia, com 2022 e 2025 incompletos;
+- OLTP e DW ficam no mesmo banco, por simplicidade.
+
+**Figuras disponíveis.** Star Schema (exportar do dbdiagram.io), grafo da DAG (`03_dag_grafo.png`) e logs das execuções 1 a 3 (`06` a `10`). Para caber em cerca de dez páginas, duas ou três figuras bastam.
+
+**Fontes técnicas efetivamente usadas no projeto:**
+
+- repositório `microsoft/sql-server-samples` (dados do AdventureWorks);
+- projeto `lorint/AdventureWorks-for-Postgres` (estrutura no PostgreSQL);
+- documentação do Apache Airflow 3.3.1;
+- documentação do PostgreSQL 16 (`INSERT ... ON CONFLICT`);
+- dbdiagram.io.
+
+As referências bibliográficas do artigo devem ser escolhidas entre o material efetivamente consultado (por exemplo, o da disciplina) e formatadas no padrão da UniSales.

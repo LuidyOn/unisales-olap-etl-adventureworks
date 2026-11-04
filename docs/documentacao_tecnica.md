@@ -4,13 +4,15 @@
 **Autor:** Luiz Gabriel de Oliveira Ferreira — Matrícula 6924106557
 **Repositório:** `unisales-olap-etl-adventureworks`
 
-Este documento reúne as decisões técnicas do projeto e serve de base para o artigo e para a apresentação. Os artefatos citados estão em `sql/`, `dags/` e `docs/`.
+Este documento reúne as decisões técnicas do projeto e serve de base para o artigo do Trabalho A e para a apresentação. Os artefatos citados estão em `sql/`, `dags/` e `docs/`.
 
 ## 1. Contexto: o AdventureWorks OLTP
 
 AdventureWorks é a base de exemplo da Microsoft que simula uma fabricante de bicicletas e acessórios. É um banco **OLTP** (*On-Line Transaction Processing*): normalizado, com dezenas de tabelas distribuídas em schemas (`sales`, `production`, `person`, `humanresources`, `purchasing`) e otimizado para registrar transações (pedidos, produtos, clientes), não para consultas analíticas agregadas.
 
-Neste projeto a base é usada na versão para PostgreSQL ("AdventureWorks-for-Postgres"), na qual schemas, tabelas e colunas ficam em letras minúsculas (`sales.salesorderheader`, `modifieddate`). Uma característica essencial para o ETL: **todas as tabelas possuem a coluna `modifieddate`**, que registra a última alteração de cada linha.
+Neste projeto os **dados são os originais da Microsoft**: os CSVs do pacote `AdventureWorks-oltp-install-script.zip`, publicado no repositório `sql-server-samples`. A estrutura das tabelas vem do `install.sql` do projeto AdventureWorks-for-Postgres, que adapta o banco ao PostgreSQL. Nessa versão, schemas, tabelas e colunas ficam em letras minúsculas (`sales.salesorderheader`, `modifieddate`).
+
+O script `scripts/prepare_adventureworks.py` baixa os dois arquivos e extrai os CSVs. Em seguida, ajusta apenas o formato de alguns deles para o `COPY` do PostgreSQL, sem alterar os dados: troca separadores e terminadores de registro, duplica aspas, remove a marca BOM e caracteres nulos e prefixa valores binários em hexadecimal. É o mesmo ajuste feito pelo `update_csvs.rb` do projeto original, reescrito em Python para não exigir Ruby. A origem é, portanto, o AdventureWorks OLTP da Microsoft carregado em PostgreSQL, e não uma cópia do arquivo de banco do SQL Server. Uma característica essencial para o ETL: **todas as tabelas possuem a coluna `modifieddate`**, que registra a última alteração de cada linha.
 
 Análise das tabelas do domínio de vendas usadas pelo ETL:
 
@@ -57,7 +59,7 @@ Por simplicidade, o DW é criado **no mesmo banco PostgreSQL** do AdventureWorks
 
 ## 4. Star Schema utilizado
 
-O diagrama está em `docs/star_schema.puml` (PlantUML). Estrutura:
+O diagrama está em `docs/star_schema.dbml`, no formato do dbdiagram.io recomendado pelo professor. Para gerar a figura, abra https://dbdiagram.io, cole o arquivo no editor e exporte em PNG. A figura `docs/prints/00_star_schema.png` mostra o mesmo modelo. Estrutura:
 
 ```
         dim_date                 dim_product
@@ -308,7 +310,7 @@ Os serviços do Airflow usam a imagem oficial `apache/airflow:3.3.1`, a mesma da
 | Variável `AIRFLOW_CONN_ADVENTUREWORKS_DB` montada a partir de `POSTGRES_USER`/`POSTGRES_PASSWORD` | Conexão `adventureworks_db` sem senha no código nem cadastro manual |
 | `AIRFLOW__LOGGING__LOGGING_LEVEL=INFO` (padrão da disciplina: WARNING) | As mensagens de quantidade extraída, linhas afetadas, validações e watermark são emitidas em nível INFO |
 | `AIRFLOW__CORE__DEFAULT_TIMEZONE=America/Sao_Paulo` | Horários da interface no fuso local; os logs das tasks continuam em UTC |
-| Portas publicadas somente em `127.0.0.1` | PostgreSQL e interface do Airflow acessíveis apenas no próprio computador; a porta do PostgreSQL pode ser trocada por `POSTGRES_PORT` no `.env` quando 5432 já estiver em uso |
+| PostgreSQL publicado em `127.0.0.1:5433` e Airflow em `127.0.0.1:8080` | Acesso apenas pelo próprio computador. A porta 5433 evita conflito com um PostgreSQL local na porta padrão 5432 e pode ser trocada por `POSTGRES_PORT` no `.env` |
 | Montagem de `./data` em `/data` (PostgreSQL) | Permite carregar os CSVs do AdventureWorks com `\copy` dentro do container |
 
 O `PostgresHook` é instanciado com `log_sql=False` para que o log das tasks não repita o texto completo de cada comando SQL.
@@ -334,4 +336,56 @@ O dashboard do Trabalho B lê este mesmo DW:
 - **Medidas.** As dez medidas DAX dos KPIs reproduzem as consultas de `sql/03_kpis.sql`. A conferência das medidas no motor do Power BI Desktop não encontrou divergência em relação ao SQL (`docs/indicadores.md`, seção 5).
 - **Atualização.** O Power BI usa o modo Importação: uma carga nova feita pelo Airflow aparece no dashboard depois de uma atualização no Desktop.
 
-Detalhes do modelo, das páginas e das validações estão em `powerbi/README.md`. A discussão sobre o requisito "AdventureWorks Data Warehouse" do Trabalho B está em `docs/conformidade_academica.md`, seção 3.
+O professor autorizou o uso deste mesmo DW e dos mesmos 10 KPIs no Trabalho B (`docs/conformidade_academica.md`). O dashboard é entregue como arquivo `.pbix` com os dados já importados, que abre sem conexão com o banco. Detalhes do modelo, das páginas e das validações estão em `powerbi/README.md`.
+
+## 22. Como reproduzir os testes de incrementalidade
+
+Os testes abaixo foram executados em 09/10/2026 (execuções 1 a 4) e estão registrados em `docs/evidencias_artigo.md`. Para repeti-los, abra o `psql` do container (`docker compose exec postgres psql -U airflow -d Adventureworks`) e dispare a DAG entre um passo e outro (`docker compose exec airflow-scheduler airflow dags trigger adventureworks_sales_dw`).
+
+1. **Carga inicial.** Com `dw.etl_control.last_successful_modified_at` vazio, a DAG carrega todos os itens (121.317 no pacote atual) e grava como watermark o maior `source_modified_at` processado.
+2. **Sem alterações.** A execução seguinte registra `0 itens extraídos` no log de `extract_incremental` e mantém o watermark.
+3. **Com alterações.** Depois dos comandos abaixo, a DAG processa somente os itens impactados: 1 item alterado, 1 item novo e os 2 itens do produto renomeado, ou seja, **4 itens**. A fato passa a ter 121.318 linhas.
+
+```sql
+-- (a) alterar um item existente
+UPDATE sales.salesorderdetail
+SET orderqty = orderqty + 1, modifieddate = NOW()
+WHERE salesorderdetailid = 1;
+
+-- (b) inserir um item novo em um pedido existente (id explícito: a sequência
+--     não é ajustada pelo script de carga do AdventureWorks)
+INSERT INTO sales.salesorderdetail
+    (salesorderid, salesorderdetailid, orderqty, productid, specialofferid,
+     unitprice, unitpricediscount, modifieddate)
+SELECT 43659, MAX(salesorderdetailid) + 1, 2, 776, 1, 2024.994, 0, NOW()
+FROM sales.salesorderdetail;
+
+-- (c) alterar um atributo de dimensão (produto com apenas 2 itens vendidos)
+UPDATE production.product
+SET name = name || ' (teste)', modifieddate = NOW()
+WHERE productid = 897;
+```
+
+4. **De novo sem alterações.** A execução seguinte volta a processar 0 itens.
+
+Consultas para conferir cada passo: `SELECT * FROM dw.etl_control;`, `SELECT COUNT(*) FROM dw.fact_sales;` e `SELECT * FROM stg.sales_incremental;`.
+
+**Teste sem efeito nos números.** Atualizar só a data de modificação de um item (`UPDATE sales.salesorderdetail SET modifieddate = NOW() WHERE salesorderdetailid = 1;`) faz a execução seguinte processar 1 item sem mudar quantidades, valores ou KPIs. Esse teste foi feito em 26/10/2026 (execução 7) e já avançou o watermark. Não é preciso repeti-lo.
+
+**Reset da demonstração.** Para voltar ao estado do pacote original do AdventureWorks e refazer a carga inicial do zero:
+
+```sql
+DELETE FROM sales.salesorderdetail WHERE salesorderdetailid > 121317;
+UPDATE sales.salesorderdetail SET orderqty = 1, modifieddate = '2022-05-30 00:00:00' WHERE salesorderdetailid = 1;
+UPDATE production.product SET name = 'LL Touring Frame - Blue, 58', modifieddate = '2025-02-07 10:01:36.827' WHERE productid = 897;
+DROP SCHEMA dw CASCADE;
+DROP SCHEMA stg CASCADE;
+```
+
+A próxima execução da DAG recria o DW e faz a carga inicial. Como o watermark não detecta exclusões na origem, o reset recria o DW em vez de apenas voltar o watermark.
+
+**Sem Docker.** A DAG também roda em uma instalação local do Airflow 3.3.1 (Linux, macOS ou WSL2):
+
+- instale `requirements.txt` com o arquivo de constraints oficial do Airflow;
+- aponte `AIRFLOW__CORE__DAGS_FOLDER` para a pasta `dags/`, deixando `sql/` ao lado dela;
+- defina `AIRFLOW_CONN_ADVENTUREWORKS_DB` com a URI do PostgreSQL.

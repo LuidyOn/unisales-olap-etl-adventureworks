@@ -1,6 +1,6 @@
 # Indicadores (KPIs) — rastreabilidade entre SQL e Power BI
 
-Os dez indicadores do projeto são calculados de duas formas sobre o mesmo Data Warehouse (schema `dw` do banco `Adventureworks`): em SQL, no arquivo `sql/03_kpis.sql` (Trabalho A), e em DAX, nas medidas do modelo semântico do Power BI (Trabalho B). Cada indicador mede uma dimensão diferente do negócio de vendas. Os valores abaixo correspondem ao DW no estado da carga inicial (121.317 itens de pedido, de 30/05/2022 a 29/06/2025) e foram conferidos em 26/10/2026 nas duas linguagens.
+Os dez indicadores do projeto são calculados de duas formas sobre o mesmo Data Warehouse (schema `dw` do banco `Adventureworks`): em SQL, no arquivo `sql/03_kpis.sql` (Trabalho A), e em DAX, nas medidas do modelo semântico do Power BI (Trabalho B). O professor autorizou usar os mesmos dez KPIs nos dois trabalhos. Cada indicador mede uma dimensão diferente do negócio de vendas. Os valores abaixo correspondem ao DW no estado da carga inicial (121.317 itens de pedido, de 30/05/2022 a 29/06/2025) e foram conferidos em 26/10/2026 nas duas linguagens.
 
 Moeda: dólar (valores do AdventureWorks). Percentuais em %. A AdventureWorks é uma empresa fictícia criada pela Microsoft para demonstração; os resultados servem para exercitar a análise, não descrevem uma empresa real.
 
