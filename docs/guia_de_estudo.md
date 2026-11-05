@@ -32,9 +32,10 @@ Roteiro para entender e defender os dois trabalhos. Ordem sugerida de estudo:
 | `sql/03_kpis.sql` | as 10 consultas dos KPIs | seção 5 |
 | `sql/04_validation.sql` | conferências depois da carga: contagens, órfãos, duplicidade, cálculos, watermark e origem × DW | complementa as 5 verificações automáticas da task `validate_load` |
 | `docs/star_schema.dbml` | diagrama do Star Schema para o dbdiagram.io | as 4 setas são as chaves estrangeiras da fato |
-| `powerbi/gerar_projeto_pbip.py` | escreve o projeto Power BI a partir de listas: tabelas, relacionamentos, medidas e páginas | seção 3.3 |
-| `powerbi/dashboard_adventureworks.pbip` e as pastas `.SemanticModel` e `.Report` | o projeto Power BI gerado (modelo em TMDL, relatório em PBIR) | o `.pbix` de entrega é salvo a partir dele |
-| `powerbi/dashboard_adventureworks.pbix` | o dashboard de entrega, com os dados do DW já importados | abre sem o banco; o `.pbix` e o projeto PBIP não se sincronizam |
+| `powerbi/gerar_projeto_pbip.py` | escreve o projeto Power BI a partir de listas: tabelas, relacionamentos, medidas e páginas; desenha também os fundos das páginas | seção 3.3 |
+| `powerbi/dashboard_adventureworks.pbip` e as pastas `.SemanticModel` e `.Report` | o projeto Power BI gerado (modelo em TMDL, relatório em PBIR, tema, logotipo e fundos) | o `.pbix` de entrega tem o mesmo relatório |
+| `powerbi/dashboard_adventureworks.pbix` | o dashboard de entrega, com os dados do DW já importados e a identidade Salesiano | abre sem o banco; o `.pbix` e o projeto PBIP não se sincronizam sozinhos |
+| `docs/artigo_olap_etl_adventureworks.docx` | o artigo do Trabalho A, no template do Salesiano | seção 8 deste guia |
 | `powerbi/medidas_adventureworks.dax` | as 16 medidas em texto | para ler e citar as fórmulas |
 | `powerbi/conferencia_adventureworks.sql` | o valor esperado de cada visual, em SQL | prova de que o dashboard bate com o banco |
 | `docs/*.md` | documentação técnica, dicionário, KPIs, evidências, storytelling e requisitos | ver a tabela "Documentação" do README |
@@ -71,7 +72,8 @@ Ele existe para que o dashboard seja reproduzível e revisável em texto. Não �
 
 - **Listas de definição:** `TABELAS` (colunas e tipos), `RELACIONAMENTOS`, `MEDIDAS` (as fórmulas DAX) e `PARAMETROS` (servidor e banco).
 - **`gerar_modelo()`:** escreve o modelo semântico (TMDL).
-- **`gerar_relatorio()`:** escreve o tema e as 4 páginas. Cada página é uma função, como `pagina_visao_executiva()`, que posiciona cartões, gráficos e segmentadores.
+- **`gerar_relatorio()`:** escreve o tema e as 4 páginas. Cada página é uma função, como `pagina_visao_executiva()`, que posiciona cartões e gráficos. A barra lateral, igual em todas as páginas, vem de `estrutura_comum()`: logotipo, navegação, filtros e botão de limpar. A coluna "O que os dados mostram" vem de `coluna_leitura()`.
+- **`desenhar_fundo()`:** desenha o PNG de fundo de cada página com os painéis exatamente nas posições dos visuais. Usa a biblioteca Pillow.
 - **`gravar()`:** compara com os arquivos existentes e se recusa a sobrescrever edições feitas no Desktop sem a opção `--sobrescrever`.
 
 ## 4. Conceitos que a banca pode pedir
@@ -134,3 +136,21 @@ Os KPIs 01 a 06 medem "quanto"; os KPIs 07 a 10 medem "como" e "onde". Todos vê
 13. **Como os dados do Power BI ficam atualizados?** O Airflow atualiza o DW; no Desktop, Atualizar relê o DW e o arquivo é salvo de novo.
 14. **Qual a principal limitação do seu ETL?** Não detecta exclusões na origem e não guarda o histórico das dimensões.
 15. **O que você faria com mais tempo?** Histórico nas dimensões (SCD tipo 2), detecção de exclusões e o DW em um servidor separado.
+16. **Onde está cada KPI no dashboard?** Página 1: KPIs 01, 02, 03 e 06. Página 2: 07 e 04. Página 3: 10, 05 e 08. Página 4: 09. O número do KPI está no título de cada visual.
+17. **Por que o cartão do KPI 07 não muda com o filtro de ano?** Porque o crescimento só é válido entre dois anos completos. O cartão fixa 2024 × 2023, e a tabela ao lado mostra os outros anos sem comparação.
+
+## 8. Defesa em cinco minutos
+
+Não é preciso decorar o artigo. Basta saber contar esta sequência com as próprias palavras.
+
+1. **Arquitetura.** AdventureWorks OLTP no PostgreSQL → DAG `adventureworks_sales_dw` no Airflow → DW em Star Schema (schema `dw`) → dez KPIs em SQL → dashboard no Power BI lendo o mesmo DW.
+2. **Tasks.** Preparar a staging; extrair só o que mudou desde o watermark; gravar as dimensões; gravar a fato; validar com cinco conferências; avançar o watermark. Se algo falha, o watermark fica onde estava.
+3. **Modelo.** Uma fato com um item de pedido por linha e quatro dimensões: data, produto, cliente e território. As medidas (bruto, desconto e líquido) são calculadas na carga e conferidas pela validação.
+4. **Prova da incrementalidade.** Carga inicial com 121.317 itens. Execuções sem mudança processaram 0 itens. Depois de alterar a origem, a carga processou só 4 itens e, em outro teste, só 1, sem duplicar nada.
+5. **Indicadores.** Seis dizem "quanto": receita, pedidos, itens, ticket médio, desconto e clientes. Quatro dizem "como" e "onde": crescimento anual, mix de categorias, territórios e concentração nos cinco maiores produtos.
+
+Três insights centrais, conferidos em SQL:
+
+- **Crescimento por volume.** A receita cresceu 38,18% em 2024 porque os pedidos subiram de 3.830 para 14.244, enquanto o ticket médio caiu de 8.251,94 para 3.065,98: mais pedidos, de menor valor.
+- **Concentração em produto.** Bicicletas geram 86,17% da receita, e os cinco maiores produtos, todos da linha Mountain-200, respondem por 17,28%.
+- **Concentração em clientes e região.** 635 lojas (3,32% dos clientes) geram 73,27% da receita, e a América do Norte concentra 72,24% do faturamento. Em 2024, porém, Europa e Pacífico cresceram muito mais.

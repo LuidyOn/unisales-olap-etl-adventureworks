@@ -333,7 +333,7 @@ Os totais anuais da seção 5 diferem destes em um ou dois centavos porque foram
 ### 11.4 Dashboard Power BI
 
 - **Conferência.** As 16 medidas do modelo semântico foram conferidas contra o SQL no motor do Power BI Desktop 2.157: 66 comparações sem divergência (`docs/indicadores.md`, seção 5).
-- **Capturas.** As quatro páginas foram exibidas no Desktop com os dados do DW e capturadas em `docs/prints/dashboard_1_visao_executiva.png`, `dashboard_2_evolucao_vendas.png`, `dashboard_3_produtos_categorias.png` e `dashboard_4_territorios_clientes.png`.
+- **Capturas.** As quatro páginas foram exibidas no Desktop com os dados do DW e capturadas em `docs/prints/dashboard_1_visao_executiva.png`, `dashboard_2_evolucao_vendas.png`, `dashboard_3_produtos_categorias.png` e `dashboard_4_territorios_clientes.png`. Em 05/11/2026 as capturas foram refeitas com o layout novo, com identidade Salesiano (seção 11.6).
 - **Como foi feito.** As capturas vêm de uma cópia de validação do projeto em que as consultas ao PostgreSQL foram trocadas pelos mesmos dados do DW incorporados ao arquivo, porque o Desktop só se conecta ao PostgreSQL depois que usuário e senha são digitados na interface. Relatório, medidas e dados são os mesmos do projeto. Procedimento completo em `powerbi/README.md`, seção 6.
 
 ### 11.5 Conferência de 04/11/2026
@@ -349,9 +349,26 @@ Somente leitura: nesta data não houve carga nova nem alteração na origem.
 - **Airflow.** Sem erros de importação; a DAG `adventureworks_sales_dw` com as seis tasks; nenhuma execução de DAG depois de 26/10/2026.
 - **Diagrama.** `docs/star_schema.dbml` foi lido pelo parser de DBML e comparado ao catálogo do PostgreSQL. Tabelas, colunas, tipos, obrigatoriedade, chaves primárias, chaves únicas e as quatro chaves estrangeiras coincidiram, sem divergência.
 
+### 11.6 Conferência de 05/11/2026
+
+Somente leitura: só o PostgreSQL do projeto foi ligado (em `127.0.0.1:5433`), sem o Airflow e sem carga nova. Depois, o PostgreSQL foi parado de novo.
+
+- **KPIs.** `sql/03_kpis.sql` repetiu exatamente os valores da seção 11.3.
+- **Validação.** `sql/04_validation.sql` repetiu a seção 11.2:
+  - 121.317 itens na fato e na origem;
+  - 0 linhas órfãs, nenhuma duplicidade e 0 cálculos incoerentes;
+  - watermark em 2026-10-26 18:17:53.057646.
+- **Insights.** Consultas auxiliares conferiram os números usados no artigo e na coluna "O que os dados mostram" do dashboard:
+  - pedidos e ticket médio por ano;
+  - crescimento de 2024 por grupo de territórios;
+  - lojas e pessoas físicas;
+  - descontos;
+  - pedidos de junho de 2025: 905 pedidos, só de pessoas físicas e só de acessórios e vestuário.
+- **Dashboard.** O `.pbix` com o layout novo foi aberto com o PostgreSQL desligado. Os 10 KPIs consultados no motor do Power BI saíram iguais ao SQL. As quatro capturas `docs/prints/dashboard_*.png` foram refeitas (detalhes em `powerbi/README.md`, seção 6).
+
 ## 12. Material para o artigo de OLAP e ETL
 
-O artigo é a entrega do Trabalho A: cerca de dez páginas no template da UniSales, com o link do repositório ao final. A tabela indica onde está o conteúdo de cada parte, para redigir sem retrabalho:
+O artigo é a entrega do Trabalho A: `docs/artigo_olap_etl_adventureworks.docx`, montado sobre o template oficial do Salesiano (`templateArtigodocx.docx`). Tem 9 páginas na contagem do Word e o link do repositório ao final. A tabela indica de onde veio o conteúdo de cada parte:
 
 | Parte do artigo | O que dizer | Onde está |
 |-----------------|-------------|-----------|
@@ -389,4 +406,13 @@ O artigo é a entrega do Trabalho A: cerca de dez páginas no template da UniSal
 - documentação do PostgreSQL 16 (`INSERT ... ON CONFLICT`);
 - dbdiagram.io.
 
-As referências bibliográficas do artigo devem ser escolhidas entre o material efetivamente consultado (por exemplo, o da disciplina) e formatadas no padrão da UniSales.
+As referências do artigo seguem o Guia de Elaboração e Normalização do Centro Universitário Salesiano (6. ed., 2024) e o sistema autor-data.
+
+- **Livros e artigo.** Inmon (2005), Kimball e Ross (2013), Kimball e Caserta (2004) e Chaudhuri e Dayal (1997).
+- **Documentação técnica.** Airflow, PostgreSQL e Microsoft Learn, com endereço e data de acesso.
+- **Projeto AdventureWorks for Postgres.** Entra pelo título, porque o repositório não mostra o nome completo do autor.
+
+No artigo:
+
+- **Figura 1.** É a imagem do Star Schema desenhada com PlantUML a partir do mesmo modelo do DBML. Fica até ser substituída pela exportação do dbdiagram.io.
+- **Figuras 2 e 3.** São recortes das capturas reais `03_dag_grafo.png` e `08_execucao3_log_extract.png`.

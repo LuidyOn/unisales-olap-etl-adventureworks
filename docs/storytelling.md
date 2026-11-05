@@ -16,10 +16,10 @@ A AdventureWorks cresceu 38,18% em 2024, puxada pela Europa e pelo Pacífico e p
 
 ## 1. Qual é o tamanho do negócio? (página 1)
 
-- **Indicadores:** KPIs 01 a 06 (cartões da página 1).
+- **Indicadores:** KPIs 01, 02, 03 e 06 (cartões da página 1), KPI 04 (página 2) e KPI 05 (página 3).
 - **O que os dados mostram:** receita líquida de 109.846.381,39 em 31.465 pedidos, 274.914 itens vendidos, ticket médio de 3.491,07 por pedido, 527.507,93 de desconto concedido e 19.119 clientes compradores.
 - **Interpretação:** um pedido médio tem quase nove itens (274.914 ÷ 31.465) e vale cerca de 3,5 mil dólares, mas essa média mistura dois públicos muito diferentes (seção 6).
-- **Decisão possível:** usar os seis cartões como painel de acompanhamento mensal, sempre lidos junto com os filtros de tipo de cliente e território.
+- **Decisão possível:** usar os cartões como painel de acompanhamento mensal, sempre lidos junto com os filtros de tipo de cliente e território.
 - **Limitação:** médias gerais escondem a diferença entre lojas e pessoas físicas.
 
 ## 2. Como as vendas evoluíram? (páginas 1 e 2)
@@ -78,7 +78,7 @@ A AdventureWorks cresceu 38,18% em 2024, puxada pela Europa e pelo Pacífico e p
 - **Decisão possível:** criar um programa de relacionamento e retenção para as lojas, em que a perda de poucos clientes teria grande impacto, e ações de recompra para pessoas físicas.
 - **Limitação:** o DW não guarda dados demográficos nem o histórico de atendimento dos clientes.
 
-## 7. Como os descontos se relacionam com o faturamento? (páginas 1 e 3)
+## 7. Como os descontos se relacionam com o faturamento? (página 3)
 
 - **Indicadores:** KPI 05 (desconto total) e taxa de desconto (desconto ÷ receita bruta).
 - **O que os dados mostram:**
@@ -105,18 +105,25 @@ Antes de começar, abra o `.pbix`: ele já traz os dados e não precisa do banco
 
 | Visual | Onde | Motivo |
 |--------|------|--------|
-| Cartões | página 1, KPI 10 e taxa de desconto na página 3 | um número por indicador, lido de relance |
+| Cartões (no máximo quatro por página) | KPIs 01, 02, 03 e 06 na página 1; 07 e 04 na página 2; 10, 05 e a taxa de desconto na página 3 | um número por indicador, lido de relance, com o número do KPI no título |
 | Linha | receita mensal (página 1) e sazonalidade (página 2) | evolução no tempo; na sazonalidade, uma linha por ano permite comparar os mesmos meses |
-| Tabela | crescimento anual (página 2) e detalhes da página 4 | mostra junto o valor e a regra (meses com venda), e números exatos |
-| Colunas e linha combinadas | pedidos e ticket por ano | duas grandezas de escalas diferentes que se movem em direções opostas |
-| Barras horizontais | KPIs 08, 09 e 10 | ranking com nomes longos legíveis, ordenado do maior para o menor |
-| Matriz | categorias e subcategorias | permite expandir da categoria para a subcategoria |
-| Pizza | tipo de cliente | composição de apenas duas partes (lojas e pessoas físicas) |
+| Colunas | receita por ano (página 1), com drill-down para trimestre e mês | totais anuais comparáveis, com detalhe sob demanda |
+| Tabela | crescimento anual (página 2) e tabelas da página 4 | mostra junto o valor e a regra (meses com venda), e números exatos |
+| Colunas e linha combinadas | pedidos e ticket por ano (página 2) | duas grandezas de escalas diferentes que se movem em direções opostas |
+| Barras horizontais | KPIs 08 e 09 (com drill-down), os 5 produtos de maior receita e a receita por tipo de cliente | ranking com nomes longos legíveis, ordenado do maior para o menor |
+| Matriz | categorias e subcategorias (página 3) | permite expandir da categoria para a subcategoria |
+
+Não há gráfico de pizza nem de rosca: a disciplina não os aceita, e comparar comprimentos de barras é mais preciso que comparar ângulos. A antiga pizza de tipo de cliente virou barras horizontais.
 
 ### 8.3 Interatividade
 
-- Os segmentadores de ano, grupo de territórios e tipo de cliente ficam na mesma posição em todas as páginas e são sincronizados: a seleção feita em uma página vale para as outras.
-- Clicar em uma barra filtra ou destaca os demais visuais da página (comportamento padrão do Power BI). Por exemplo, ao clicar em "Bikes" no KPI 08, os cartões e a matriz passam a considerar só bicicletas.
+- **Filtros globais.** Ano, grupo de territórios e tipo de cliente ficam na barra lateral, na mesma posição em todas as páginas, e são sincronizados: a seleção feita numa página vale para as outras.
+- **Filtro local.** A categoria aparece só na página 3, sob o rótulo "Filtro só desta página".
+- **Limpar e navegar.** O botão "Limpar todos os filtros" volta tudo para "Todos". A navegação da barra lateral troca de página, e a página atual fica em azul. No modo de edição do Desktop, botões pedem Ctrl+clique.
+- **Drill-down e drill-up.** Use as setas do cabeçalho do visual: ano → trimestre → mês (páginas 1 e 2), categoria → subcategoria → produto (KPI 08) e grupo → território (KPI 09).
+- **Filtragem cruzada.** Clicar numa barra filtra ou destaca os demais visuais da página. Por exemplo, ao clicar em "Bikes" no KPI 08, os cartões e a matriz passam a considerar só bicicletas.
+- **Cartão do KPI 07.** Ele sempre mostra 2024 × 2023, o único par de anos completos, e por isso ignora o filtro de ano. Os filtros de grupo e de tipo de cliente valem para ele.
+- **Coluna "O que os dados mostram".** Em cada página ela resume três leituras do período completo, uma decisão possível, o limite da análise e como interagir. É um roteiro pronto para a fala.
 - A matriz da página 3 expande cada categoria em subcategorias.
 
 ### 8.4 Perguntas prováveis e respostas curtas
@@ -129,3 +136,6 @@ Antes de começar, abra o `.pbix`: ele já traz os dados e não precisa do banco
 - **Receita maior significa lucro maior?** Não necessariamente; o DW não tem custo dos produtos.
 - **Por que usar o DW do Trabalho A?** Porque ele é o Data Warehouse do AdventureWorks construído e mantido pelo ETL incremental, e o professor autorizou esse uso, assim como os mesmos 10 KPIs nos dois trabalhos. O dashboard é a camada de apresentação da mesma arquitetura: origem, ETL, DW e visualização.
 - **O arquivo funciona sem o banco?** Sim. O modelo usa o modo Importação: os dados ficam dentro do `.pbix`. O banco só é necessário para atualizar os dados.
+- **Onde está o KPI 10?** Na página 3, no primeiro cartão ("KPI 10 · 5 maiores produtos", 17,28%), ao lado das barras dos cinco produtos que o compõem.
+- **Por que não há pizza?** A disciplina não aceita pizza e rosca, e barras permitem comparar valores com mais precisão. A comparação entre lojas e pessoas físicas está em barras na página 4.
+- **De onde vêm as cores e o logotipo?** Da marca Salesiano Dom Bosco: azul e vermelho amostrados do logotipo fornecido. O azul é usado nos dados e o vermelho só como acento.

@@ -2,13 +2,13 @@
 
 **Autor:** Luiz Gabriel de Oliveira Ferreira
 **RA:** 6924106557
-**Instituição:** UniSales
+**Instituição:** Centro Universitário Salesiano
 
 Este repositório reúne dois trabalhos individuais que usam a mesma base. O professor autorizou o uso do mesmo Data Warehouse e dos mesmos 10 indicadores nos dois.
 
 | Trabalho | O que é entregue no AVA | Prazo |
 |----------|-------------------------|-------|
-| **A — OLAP e ETL** | artigo acadêmico de cerca de 10 páginas, com o link deste repositório ao final | 01/12/2026, 18h |
+| **A — OLAP e ETL** | artigo acadêmico `docs/artigo_olap_etl_adventureworks.docx`, no template do Salesiano (9 páginas), com o link deste repositório ao final | 01/12/2026, 18h |
 | **B — Dashboard Analítico** | arquivo `powerbi/dashboard_adventureworks.pbix`, com os dados já importados, e apresentação individual | 25/11/2026, 18h |
 
 ## Como o projeto funciona
@@ -98,7 +98,9 @@ No Git Bash, prefixe os comandos `docker compose exec` com `MSYS_NO_PATHCONV=1`,
 
 ## Dashboard Power BI
 
-O arquivo de entrega é `powerbi/dashboard_adventureworks.pbix`. Ele guarda os dados importados e abre sem o banco: basta o Power BI Desktop. Para gerá-lo de novo, com o ambiente no ar, abra `powerbi/dashboard_adventureworks.pbip` no Power BI Desktop e clique em Atualizar. Informe o usuário e a senha do PostgreSQL e confirme a conexão sem criptografia, porque o PostgreSQL local não usa SSL. Depois, salve como `powerbi/dashboard_adventureworks.pbix`, com o tipo `.pbix`. O passo a passo, com o teste sem conexão, está em `powerbi/README.md`.
+O arquivo de entrega é `powerbi/dashboard_adventureworks.pbix`. Ele guarda os dados importados e abre sem o banco: basta o Power BI Desktop. Desde 05/11/2026 ele traz a identidade visual do Salesiano: logotipo, barra lateral com navegação e filtros, fundos de página desenhados sob os gráficos, no máximo quatro cartões por página e nenhum gráfico de pizza. O `.pbix` e o projeto `powerbi/dashboard_adventureworks.pbip` têm o mesmo relatório e o mesmo modelo.
+
+Para gerá-lo de novo, com o ambiente no ar, abra o `.pbip` no Power BI Desktop e clique em Atualizar. Informe o usuário e a senha do PostgreSQL e confirme a conexão sem criptografia, porque o PostgreSQL local não usa SSL. Depois, salve como `powerbi/dashboard_adventureworks.pbix`, com o tipo `.pbix`. O passo a passo, com o teste sem conexão, está em `powerbi/README.md`.
 
 ## Situação e limitações
 
@@ -109,13 +111,15 @@ O arquivo de entrega é `powerbi/dashboard_adventureworks.pbix`. Ele guarda os d
 - os 10 KPIs em SQL;
 - as medidas do Power BI, iguais ao SQL;
 - as quatro páginas do dashboard exibidas com dados no Power BI Desktop;
-- o `.pbix` de entrega, salvo em 05/11/2026 com os dados importados, aberto com o PostgreSQL desligado.
+- o `.pbix` de entrega com o novo layout (05/11/2026), aberto com o PostgreSQL desligado: dados importados, 10 KPIs iguais ao SQL e as quatro páginas exibidas;
+- o artigo do Trabalho A no template do Salesiano, com 9 páginas na contagem do Word.
 
 **Falta:**
 
-- exportar a figura do Star Schema no dbdiagram.io;
-- tornar o repositório público;
-- escrever o artigo no template da UniSales.
+- revisar o artigo e conferir o e-mail da nota de rodapé;
+- exportar a figura do Star Schema no dbdiagram.io e trocar a Figura 1 do artigo, hoje desenhada com PlantUML a partir do mesmo modelo;
+- testar no Power BI Desktop os cliques: drill-down, filtros, navegação e o botão de limpar filtros;
+- tornar o repositório público.
 
 **Limitações conhecidas:**
 
@@ -130,6 +134,7 @@ O arquivo de entrega é `powerbi/dashboard_adventureworks.pbix`. Ele guarda os d
 | Documento | Conteúdo |
 |-----------|----------|
 | `docs/guia_de_estudo.md` | **comece por aqui**: o projeto explicado arquivo por arquivo, conceitos e perguntas da arguição |
+| `docs/artigo_olap_etl_adventureworks.docx` | o artigo do Trabalho A, editável, montado sobre o template oficial do Salesiano |
 | `docs/conformidade_academica.md` | requisitos dos dois trabalhos, decisões do professor e o que falta |
 | `docs/documentacao_tecnica.md` | decisões técnicas, estratégia incremental, tasks, testes e infraestrutura |
 | `docs/dicionario_dados.md` | todas as tabelas e colunas do DW e da staging |

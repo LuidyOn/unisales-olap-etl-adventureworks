@@ -1,6 +1,6 @@
 # Documentação Técnica — Data Warehouse de Vendas AdventureWorks (OLAP e ETL)
 
-**Disciplina:** OLAP e ETL — UniSales
+**Disciplina:** OLAP e ETL — Centro Universitário Salesiano
 **Autor:** Luiz Gabriel de Oliveira Ferreira — Matrícula 6924106557
 **Repositório:** `unisales-olap-etl-adventureworks`
 
