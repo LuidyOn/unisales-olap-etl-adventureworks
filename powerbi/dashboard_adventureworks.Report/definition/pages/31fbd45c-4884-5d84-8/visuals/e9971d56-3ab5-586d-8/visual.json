@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "e9971d56-3ab5-586d-8",
   "position": {
-    "x": 1024,
-    "y": 82,
+    "x": 24,
+    "y": 594,
     "z": 0,
-    "height": 68,
-    "width": 240
+    "height": 62,
+    "width": 200
   },
   "visual": {
     "visualType": "card",
@@ -32,7 +32,6 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "labels": [
         {
@@ -40,7 +39,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "12D"
                 }
               }
             }
@@ -65,10 +64,18 @@
                   "Value": "'Última carga do DW (UTC)'"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -2,14 +2,15 @@
 
 **Entrega no AVA:** o arquivo `dashboard_adventureworks.pbix`, com os dados já importados, mais a apresentação individual, até 25/11/2026, 18h. O `.pbix` precisa abrir com os dados mesmo sem acesso ao banco. Não há artigo nem link do GitHub no `.pbix`.
 
-Esta pasta contém o dashboard como **projeto Power BI (PBIP)**: o modelo semântico em TMDL e o relatório em PBIR, formatos oficiais que o Power BI Desktop abre diretamente. O `.pbix` de entrega, nesta mesma pasta, foi gerado a partir dele no Desktop (seção 4).
+Esta pasta contém o dashboard como **projeto Power BI (PBIP)**: o modelo semântico em TMDL e o relatório em PBIR, formatos oficiais que o Power BI Desktop abre diretamente. O `.pbix` de entrega fica nesta mesma pasta.
 
-**Situação em 05/11/2026:**
+**Situação em 05/11/2026 (revisão visual com a identidade Salesiano):**
 
-- O modelo carrega no Power BI Desktop 2.157 sem erros.
-- As medidas batem com o SQL: 66 comparações, nenhuma divergência.
-- As quatro páginas já foram exibidas com os dados do DW (seção 6).
-- **`.pbix` salvo em 05/11/2026**, com as 6 tabelas importadas. Com o PostgreSQL do projeto desligado, ele abre com os dados e os 10 KPIs iguais ao SQL (seção 6).
+- O relatório foi refeito: logotipo do Salesiano, barra lateral com navegação e filtros, fundos de página, no máximo quatro cartões por página, KPI 10 em destaque na página 3 e barras no lugar da pizza (seção 3).
+- O modelo não mudou: as mesmas 6 tabelas, 4 relacionamentos e 16 medidas.
+- **O `.pbix` e o projeto PBIP estão sincronizados**: o `.pbix` traz o mesmo relatório do projeto e os dados importados em 05/11/2026 (seção 4).
+- Com o PostgreSQL do projeto desligado, o `.pbix` abre com os dados, os 10 KPIs iguais ao SQL e as quatro páginas exibidas (seção 6).
+- Os cliques ainda não foram testados: drill-down, filtros, navegação e o botão "Limpar todos os filtros".
 
 ## 1. Estrutura
 
@@ -22,10 +23,11 @@ powerbi/
 |   `-- definition/ database, model, expressions, relationships, cultures/, tables/*.tmdl
 |-- dashboard_adventureworks.Report/             # relatório (PBIR)
 |   |-- definition.pbir
-|   |-- definition/ report.json, version.json, pages/ (4 páginas, 37 visuais)
-|   `-- StaticResources/ RegisteredResources/TemaAdventureWorks.json (tema próprio)
+|   |-- definition/ report.json, version.json, pages/ (4 páginas, 67 visuais)
+|   `-- StaticResources/ RegisteredResources/   TemaSalesiano.json (tema), logo_salesiano_dom_bosco.png,
+|                                               fundo_1 a fundo_4 (fundos das páginas, PNG)
 |                        SharedResources/BaseThemes/CY26SU08.json (tema base do Power BI)
-|-- gerar_projeto_pbip.py                        # gerador do projeto
+|-- gerar_projeto_pbip.py                        # gerador do projeto (usa a biblioteca Pillow para os fundos)
 |-- medidas_adventureworks.dax                   # medidas em texto (gerado pelo mesmo script)
 `-- conferencia_adventureworks.sql               # valores esperados de cada visual, em SQL
 ```
@@ -47,22 +49,43 @@ As fórmulas e a correspondência com o SQL estão em `docs/indicadores.md`. Cha
 
 ## 3. Relatório
 
-Tela de 1280 × 720. Todas as páginas seguem o mesmo layout:
+Tela de 1280 × 720 (16:9). Todas as páginas têm a mesma grade:
 
-- título e uma linha de contexto no topo;
-- os segmentadores **Ano**, **Grupo de territórios** e **Tipo de cliente** na mesma posição, sincronizados entre as páginas;
-- conteúdo abaixo, com o número do KPI no título de cada visual.
+- **barra lateral à esquerda:** logotipo, navegação entre as páginas (a página atual fica em azul com um acento vermelho), filtros que valem para todas as páginas (**Ano**, **Grupo de territórios** e **Tipo de cliente**, sincronizados), o botão **Limpar todos os filtros**, a data da última carga do DW e a fonte dos dados;
+- **topo:** título da página e a pergunta que ela responde;
+- **centro:** no máximo quatro cartões de KPI e os gráficos, com o número do KPI no título de cada visual;
+- **coluna da direita, "O que os dados mostram":** três leituras com o período completo e sem filtros, uma decisão possível, o limite da análise e como interagir.
 
-| Página | Pergunta | Visuais |
-|--------|----------|---------|
-| 1. Visão executiva | Qual é o tamanho do negócio e como ele evoluiu? | cartões dos KPIs 01 a 06, receita líquida por mês, última carga do DW |
-| 2. Evolução das vendas | Quanto e como as vendas cresceram? | tabela do KPI 07, colunas de pedidos com linha de ticket médio por ano, sazonalidade |
-| 3. Produtos e categorias | Onde está a receita? | barras do KPI 08, cartão do KPI 10, taxa de desconto, os 5 produtos de maior receita, matriz de categorias e subcategorias, segmentador de categoria |
-| 4. Territórios e clientes | Onde e para quem a empresa vende? | barras do KPI 09, tabela de territórios, pizza e tabela por tipo de cliente |
+| Página | Pergunta | Cartões (KPI) | Gráficos e tabelas |
+|--------|----------|---------------|--------------------|
+| 1. Visão executiva | Qual é o tamanho do negócio e como a receita evoluiu? | 01 receita, 02 pedidos, 03 itens, 06 clientes | receita líquida por mês; receita por ano com drill-down ano → trimestre → mês |
+| 2. Evolução das vendas | Como as vendas evoluíram e o que mudou em 2024? | 07 crescimento 2024 × 2023, 04 ticket médio | tabela ano a ano do KPI 07; pedidos e ticket médio por ano (drill-down); sazonalidade por mês em cada ano |
+| 3. Produtos e categorias | Quais produtos e categorias concentram a receita? | 10 cinco maiores produtos, 05 desconto total, taxa de desconto | barras do KPI 08 com drill-down categoria → subcategoria → produto; os 5 produtos de maior receita; matriz de categorias e subcategorias; filtro de categoria só desta página |
+| 4. Territórios e clientes | Onde e para quem a empresa vende? | — | barras do KPI 09 com drill-down grupo → território; barras de receita por tipo de cliente (no lugar da pizza); tabela de lojas e pessoas físicas; tabela dos dez territórios |
 
-**Identidade visual.** O tema próprio usa azul-marinho como cor principal e laranja como destaque, fonte Segoe UI, fundo cinza-claro e visuais brancos com borda arredondada. Os rótulos dos campos aparecem em português sem alterar os nomes do modelo.
+**Decisões de layout.**
+
+- **KPI 10.** Ele já existia, mas ficava num cartão pequeno. Agora é o primeiro cartão da página 3, com o título "KPI 10 · 5 maiores produtos", ao lado das barras dos cinco produtos.
+- **Pizza.** O gráfico de pizza por tipo de cliente virou barras horizontais com o valor em milhões. A disciplina não aceita pizza e rosca, e comparar comprimentos é mais preciso que comparar ângulos.
+- **Cartão do KPI 07.** O crescimento só existe entre dois anos completos. Por isso o cartão fixa 2024 × 2023 com um filtro do próprio visual e ignora o filtro de ano da barra lateral (interação "sem filtro"). Os filtros de grupo e de tipo de cliente continuam valendo: com Grupo = Europe, o cartão mostra +172,10%.
+- **Tabelas.** As colunas crescem até ocupar a largura do visual, sem tabelas pequenas isoladas em áreas grandes.
+- **Estado inicial.** O arquivo abre na página 1, com todos os filtros em "Todos".
+
+**Identidade visual Salesiano.** O tema `TemaSalesiano.json` usa o azul `#2857A4` e o vermelho `#ED3239`, amostrados do logotipo fornecido pelo aluno. O azul é a cor dos dados. O vermelho aparece só como acento (linhas finas e a página atual na navegação), para não ser lido como "resultado ruim".
+
+O logotipo (`logo_salesiano_dom_bosco.png`) é o arquivo original, recortado só nas margens transparentes, sem redimensionar. Ele entra num visual de imagem com dimensionamento "Ajustar", que não distorce.
+
+**Fundos das páginas.** Cada página tem um fundo PNG de 2560 × 1440 com os painéis brancos, a barra lateral e a coluna de leitura. O gerador desenha esses painéis a partir das mesmas coordenadas dos visuais, então o fundo sempre coincide com os gráficos.
+
+O fundo entra na propriedade **plano de fundo da página (canvas)**, não no papel de parede externo. Ele vai junto com a cor de fundo e é esticado para ocupar a página inteira. Como a imagem tem a mesma proporção 16:9 da página, nada é distorcido. Os visuais ficam com fundo transparente e sem borda.
 
 ## 4. Como gerar o `.pbix` de entrega
+
+**Como o `.pbix` atual foi feito (05/11/2026).** A revisão visual não mudou o modelo nem os dados, só o relatório. Por isso o `.pbix` atual foi montado a partir do `.pbix` validado anterior, que o aluno salvou no Desktop: trocou-se apenas a parte `Report/` pelo relatório deste projeto. O modelo com os dados (`DataModel`) foi copiado byte a byte.
+
+A parte `SecurityBindings`, criptografada pelo Windows para o usuário que salvou o arquivo, ficou de fora. Ela está atrelada ao conteúdo anterior, e com ela o Desktop recusava o arquivo. Sem ela, o arquivo abre normalmente e o Desktop a recria no próximo salvamento.
+
+O resultado foi aberto sem o banco e conferido (seção 6). O caminho padrão para gerar o `.pbix` do zero continua sendo o do Desktop, descrito abaixo.
 
 Conexão conferida neste computador em 05/11/2026:
 
@@ -92,16 +115,20 @@ Se aparecer "Nenhuma conexão pôde ser feita porque a máquina de destino as re
 
 **Conferir**
 
-7. Página 1, sem filtros: 109,85 Mi; 31.465; 274.914; 3.491,07; 527,51 Mil; 19.119.
+7. Página 1, sem filtros: 109,85 Mi; 31.465; 274.914; 19.119. Página 2: 38,18% e 3.491,07. Página 3: 17,28%, 527,51 Mil e 0,48%.
 8. Percorra as 4 páginas e teste a interatividade com os valores esperados, todos calculados em SQL:
 
 | Ação | Resultado esperado |
 |------|--------------------|
-| Página 1, Ano = 2024 | receita 43,67 Mi, pedidos 14.244, itens 131.936, ticket 3.065,98, desconto 299,57 Mil, clientes 11.145 |
-| Página 2, mantendo Ano = 2024 (segmentador sincronizado) | tabela do KPI 07 só com 2024 e crescimento de 38,18% |
-| Página 2, Ano = 2024 e Grupo = Europe | crescimento de 172,10% |
-| Página 3, com os segmentadores em "Todos", clicar em "Bikes" no KPI 08 | matriz e taxa de desconto (0,52%) passam a considerar só bicicletas; cartão do KPI 10 = 20,05% |
-| Página 4, Grupo = Europe | KPI 09: United Kingdom 38,67%, France 36,55%, Germany 24,78% |
+| Página 1, Ano = 2024 | receita 43,67 Mi, pedidos 14.244, itens 131.936, clientes 11.145 |
+| Página 2, mantendo Ano = 2024 (filtro sincronizado) | tabela do KPI 07 só com 2024 e crescimento de 38,18%; ticket médio 3.065,98; o cartão do KPI 07 continua em 38,18% com qualquer ano |
+| Página 2, Ano = 2024 e Grupo = Europe | crescimento de 172,10% (cartão e tabela) |
+| Página 1, gráfico por ano, seta ↓ do cabeçalho e depois ↑ | desce de ano para trimestre e mês e volta (drill-down e drill-up) |
+| Página 3, com os filtros em "Todos", clicar em "Bikes" no KPI 08 | matriz e taxa de desconto (0,52%) passam a considerar só bicicletas; cartão do KPI 10 = 20,05% |
+| Página 3, desconto com Ano = 2024 | desconto total 299,57 Mil |
+| Página 4, Grupo = Europe | tabela dos territórios: United Kingdom 38,67%, France 36,55%, Germany 24,78%; o KPI 09 mostra o mesmo depois de descer ao nível território |
+| Qualquer página, **Limpar todos os filtros** (no modo de edição do Desktop, Ctrl+clique) | os filtros voltam a "Todos" em todas as páginas |
+| Navegação da barra lateral (Ctrl+clique no modo de edição) | abre a página escolhida, que fica destacada em azul |
 
 Volte todos os segmentadores para "Todos" antes de salvar.
 
@@ -143,12 +170,12 @@ O GitHub recusa arquivos acima de 100 MB e avisa acima de 50 MB. Se o arquivo pa
 
 Há dois caminhos; use um ou outro:
 
-- **Pelo gerador.** Altere tabelas, medidas ou visuais em `gerar_projeto_pbip.py` e execute `python powerbi/gerar_projeto_pbip.py`. O resultado é determinístico: gerar duas vezes produz os mesmos arquivos.
+- **Pelo gerador.** Altere tabelas, medidas ou visuais em `gerar_projeto_pbip.py` e execute `python powerbi/gerar_projeto_pbip.py`. O resultado é determinístico: gerar duas vezes produz os mesmos arquivos. Os fundos das páginas são desenhados pelo próprio gerador com a biblioteca Pillow (`python -m pip install pillow`), a partir das posições dos visuais. Ao mudar um visual de lugar, o fundo acompanha.
 - **Pelo Desktop.** Edite no Power BI Desktop e salve. O Desktop regrava os arquivos do projeto.
 
-O gerador protege as edições feitas no Desktop. Antes de gravar, ele compara os arquivos existentes com o que produziria. Se encontrar diferenças, lista os arquivos "alterados" e "extras" e termina sem mudar nada. Para substituir mesmo assim, descartando as edições, use `--sobrescrever`. O cache local do Desktop (pastas `.pbi`, ignoradas pelo Git) e o tema base nunca são alterados pelo gerador.
+O gerador protege as edições feitas no Desktop. Antes de gravar, ele compara os arquivos existentes com o que produziria. Se encontrar diferenças, lista os arquivos "alterados" e "extras" e termina sem mudar nada. Para substituir mesmo assim, descartando as edições, use `--sobrescrever`. O cache local do Desktop (pastas `.pbi`, ignoradas pelo Git), o tema base e o logotipo nunca são alterados pelo gerador.
 
-**O `.pbix` e o projeto PBIP não se sincronizam.** Salvar o `.pbix` (passo 9) não altera os arquivos do projeto, e uma edição feita depois no `.pbix` também não. Se você editar o projeto no Desktop, salve de novo como `.pbix` para que a entrega reflita a edição.
+**O `.pbix` e o projeto PBIP não se sincronizam sozinhos.** Em 05/11/2026 eles têm o mesmo relatório e o mesmo modelo. Mas salvar o `.pbix` não altera os arquivos do projeto, e uma edição feita depois no `.pbix` também não. Se você editar o projeto, gere de novo o `.pbix` (passos 1 a 9) para que a entrega reflita a edição.
 
 ## 6. Validações realizadas
 
@@ -171,7 +198,17 @@ Desktop com o projeto real (05/11/2026): o Docker estava desligado quando o alun
 
 `.pbix` de entrega (05/11/2026): `dashboard_adventureworks.pbix`, com 2.876.712 bytes, é um pacote PBIX íntegro, com o relatório em PBIR e o modelo com os dados. Uma cópia foi aberta no Desktop com o PostgreSQL do projeto desligado e a porta 5433 fechada. As 6 tabelas estavam em modo Importação com dados (121.317 itens na fato) e as 16 medidas estavam sem erro. Os 10 KPIs saíram iguais ao SQL, e a página aberta exibiu os dados. Nenhuma senha do `.env` aparece no arquivo. O aluno também abriu o `.pbix` sem o banco e viu os dados.
 
-Não validado no `.pbix`: os cliques de interação do passo 8 da seção 4.
+Revisão visual (05/11/2026):
+
+- **Esquemas.** Os 79 arquivos JSON do projeto passaram, com 0 erros, nos esquemas oficiais da Microsoft. Os arquivos do relatório também passaram nos esquemas que o próprio Power BI Desktop 2.157 traz embutidos (`visualContainer` 2.12.0, `report` 3.3.0). O tema passou no esquema de temas do Desktop, também com 0 erros.
+- **Modelo.** O gerador produziu o modelo (TMDL) e as medidas sem nenhuma diferença em relação à versão anterior.
+- **`.pbix` final** (2.932.339 bytes). Foi aberto no Desktop com o PostgreSQL do projeto parado e a porta 5433 fechada. As 6 tabelas estavam em Importação, com as mesmas contagens do DW (121.317 itens na fato) e as 16 medidas sem erro. Pela ADOMD.NET, os 10 KPIs saíram iguais ao SQL: 109.846.381,39; 31.465; 274.914; 3.491,07; 527.507,93; 19.119; 38,18% (2024); Bikes 86,17%; Southwest 22,02%; 17,28%.
+- **Páginas.** As quatro páginas foram exibidas com os dados e capturadas em `docs/prints/dashboard_1_visao_executiva.png` a `dashboard_4_territorios_clientes.png`. A página 1 veio do `.pbix` final; as outras, de cópias de teste com o mesmo relatório e os mesmos dados, abertas na página correspondente.
+- **Segredos.** Nenhum dos segredos do `.env` aparece no `.pbix`, no relatório nem no gerador.
+
+Com a janela do Desktop pequena (a página a cerca de 77% do tamanho), a receita mensal e a tabela dos dez territórios mostram barra de rolagem. Na tela inteira, cabem sem rolagem.
+
+Não validado: os cliques do passo 8 da seção 4. Isso inclui drill-down e drill-up, os filtros cruzados, a navegação, o botão de limpar filtros e o cartão do KPI 07 ignorando o filtro de ano. Eles estão definidos no relatório, mas não foram acionados, porque não há automação de interface.
 
 ## 7. Conferência SQL × DAX no arquivo final
 

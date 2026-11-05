@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "095433d5-4ef1-57ee-b",
   "position": {
-    "x": 628,
-    "y": 160,
+    "x": 248,
+    "y": 404,
     "z": 0,
-    "height": 320,
-    "width": 636
+    "height": 304,
+    "width": 752
   },
   "visual": {
     "visualType": "tableEx",
@@ -54,7 +54,21 @@
                 }
               },
               "queryRef": "fact_sales.Receita Líquida",
-              "displayName": "Receita líquida"
+              "displayName": "Receita (US$)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sales"
+                    }
+                  },
+                  "Property": "Participação na Receita (Território)"
+                }
+              },
+              "queryRef": "fact_sales.Participação na Receita (Território)",
+              "displayName": "Participação (KPI 09)"
             },
             {
               "field": {
@@ -82,7 +96,7 @@
                 }
               },
               "queryRef": "fact_sales.Ticket Médio",
-              "displayName": "Ticket médio"
+              "displayName": "Ticket médio (US$)"
             },
             {
               "field": {
@@ -116,11 +130,50 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -135,13 +188,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Receita, pedidos, ticket médio e clientes por território'"
+                  "Value": "'Os dez territórios: receita, participação, pedidos, ticket médio e clientes'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

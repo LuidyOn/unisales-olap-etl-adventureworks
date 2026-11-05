@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "4643dda8-a3b9-5866-8",
   "position": {
-    "x": 16,
-    "y": 160,
+    "x": 248,
+    "y": 84,
     "z": 0,
-    "height": 320,
-    "width": 600
+    "height": 308,
+    "width": 370
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -22,11 +22,27 @@
                       "Entity": "dim_territory"
                     }
                   },
+                  "Property": "territory_group"
+                }
+              },
+              "queryRef": "dim_territory.territory_group",
+              "displayName": "Grupo de territórios",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_territory"
+                    }
+                  },
                   "Property": "territory_name"
                 }
               },
               "queryRef": "dim_territory.territory_name",
-              "displayName": "Território"
+              "displayName": "Território",
+              "active": false
             }
           ]
         },
@@ -64,11 +80,9 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "labels": [
         {
@@ -98,13 +112,34 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Participação de cada território na receita (KPI 09)'"
+                  "Value": "'KPI 09 · Participação na receita: grupo → território'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Use ↓ para ver os territórios; a tabela abaixo mostra os dez'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "ca578e3f-f30d-5368-b",
   "position": {
-    "x": 440,
-    "y": 82,
+    "x": 24,
+    "y": 400,
     "z": 0,
-    "height": 68,
+    "height": 56,
     "width": 200
   },
   "visual": {
@@ -26,13 +26,13 @@
                 }
               },
               "queryRef": "dim_customer.customer_type",
-              "displayName": "Tipo de cliente"
+              "displayName": "Tipo de cliente",
+              "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "data": [
         {
@@ -46,12 +46,18 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
       ]
     },
     "syncGroup": {
       "groupName": "tipo_cliente",
       "fieldChanges": true,
       "filterChanges": true
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

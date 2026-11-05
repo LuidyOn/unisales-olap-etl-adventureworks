@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "32d7b685-c013-5cb0-b",
   "position": {
-    "x": 16,
-    "y": 160,
+    "x": 248,
+    "y": 188,
     "z": 0,
-    "height": 230,
-    "width": 600
+    "height": 196,
+    "width": 752
   },
   "visual": {
     "visualType": "tableEx",
@@ -54,7 +54,7 @@
                 }
               },
               "queryRef": "fact_sales.Receita Líquida",
-              "displayName": "Receita líquida"
+              "displayName": "Receita (US$)"
             },
             {
               "field": {
@@ -68,7 +68,7 @@
                 }
               },
               "queryRef": "fact_sales.Receita Ano Anterior",
-              "displayName": "Receita do ano anterior"
+              "displayName": "Ano anterior (US$)"
             },
             {
               "field": {
@@ -82,7 +82,7 @@
                 }
               },
               "queryRef": "fact_sales.Crescimento Anual da Receita",
-              "displayName": "Crescimento anual"
+              "displayName": "Crescimento (KPI 07)"
             }
           ]
         }
@@ -102,11 +102,9 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "total": [
         {
@@ -136,7 +134,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Crescimento anual da receita (KPI 07)'"
+                  "Value": "'KPI 07 · Crescimento anual da receita, ano a ano'"
                 }
               }
             }
@@ -156,13 +154,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Calculado só entre anos completos; 2022 e 2025 são parciais'"
+                  "Value": "'Só há comparação válida entre dois anos completos (12 meses com venda): 2024 × 2023'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "5ed62b61-d536-5559-a",
   "position": {
-    "x": 208,
-    "y": 82,
+    "x": 24,
+    "y": 340,
     "z": 0,
-    "height": 68,
-    "width": 220
+    "height": 56,
+    "width": 200
   },
   "visual": {
     "visualType": "slicer",
@@ -26,13 +26,13 @@
                 }
               },
               "queryRef": "dim_territory.territory_group",
-              "displayName": "Grupo de territórios"
+              "displayName": "Grupo de territórios",
+              "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "data": [
         {
@@ -46,12 +46,18 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
       ]
     },
     "syncGroup": {
       "groupName": "grupo",
       "fieldChanges": true,
       "filterChanges": true
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

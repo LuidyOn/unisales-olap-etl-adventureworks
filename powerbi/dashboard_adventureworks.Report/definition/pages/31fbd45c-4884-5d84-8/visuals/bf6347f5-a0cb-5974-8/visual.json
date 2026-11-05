@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "bf6347f5-a0cb-5974-8",
   "position": {
-    "x": 16,
-    "y": 268,
+    "x": 248,
+    "y": 188,
     "z": 0,
-    "height": 440,
-    "width": 1248
+    "height": 318,
+    "width": 752
   },
   "visual": {
     "visualType": "lineChart",
@@ -26,7 +26,8 @@
                 }
               },
               "queryRef": "dim_date.AnoMes",
-              "displayName": "Mês"
+              "displayName": "Mês",
+              "active": true
             }
           ]
         },
@@ -64,11 +65,31 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -83,7 +104,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Receita líquida por mês'"
+                  "Value": "'Receita líquida por mês (US$)'"
                 }
               }
             }
@@ -103,13 +124,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'2022 começa em 30/05 e junho de 2025 é o último mês da base (parcial)'"
+                  "Value": "'Maio de 2022 começa em 30/05; junho de 2025, último mês da base, tem só pedidos pequenos'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

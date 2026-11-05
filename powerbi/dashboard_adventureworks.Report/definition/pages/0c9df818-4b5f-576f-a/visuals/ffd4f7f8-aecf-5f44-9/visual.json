@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "ffd4f7f8-aecf-5f44-9",
   "position": {
-    "x": 16,
-    "y": 4,
+    "x": 262,
+    "y": 12,
     "z": 0,
-    "height": 72,
-    "width": 1248
+    "height": 66,
+    "width": 1006
   },
   "visual": {
     "visualType": "textbox",
@@ -18,11 +18,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Produtos e categorias",
+                    "value": "3. Produtos e categorias",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "18pt",
-                      "color": "#1F4E79"
+                      "color": "#1b3c73"
                     }
                   }
                 ]
@@ -30,16 +30,31 @@
               {
                 "textRuns": [
                   {
-                    "value": "Composição da receita, concentração em produtos e descontos",
+                    "value": "Pergunta: quais produtos e categorias concentram a receita?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#52606D"
+                      "fontSize": "11pt",
+                      "color": "#5b6675"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

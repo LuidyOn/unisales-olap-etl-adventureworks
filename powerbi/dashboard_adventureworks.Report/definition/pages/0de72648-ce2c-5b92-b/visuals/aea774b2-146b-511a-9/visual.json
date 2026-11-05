@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "aea774b2-146b-511a-9",
   "position": {
-    "x": 448,
-    "y": 492,
+    "x": 630,
+    "y": 242,
     "z": 0,
-    "height": 216,
-    "width": 816
+    "height": 150,
+    "width": 370
   },
   "visual": {
     "visualType": "tableEx",
@@ -26,7 +26,7 @@
                 }
               },
               "queryRef": "dim_customer.customer_type",
-              "displayName": "Tipo de cliente"
+              "displayName": "Tipo"
             },
             {
               "field": {
@@ -50,25 +50,11 @@
                       "Entity": "fact_sales"
                     }
                   },
-                  "Property": "Total de Pedidos"
-                }
-              },
-              "queryRef": "fact_sales.Total de Pedidos",
-              "displayName": "Pedidos"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_sales"
-                    }
-                  },
                   "Property": "Ticket Médio"
                 }
               },
               "queryRef": "fact_sales.Ticket Médio",
-              "displayName": "Ticket médio"
+              "displayName": "Ticket (US$)"
             },
             {
               "field": {
@@ -82,7 +68,7 @@
                 }
               },
               "queryRef": "fact_sales.Receita Líquida",
-              "displayName": "Receita líquida"
+              "displayName": "Receita (US$)"
             }
           ]
         }
@@ -102,11 +88,50 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -128,6 +153,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

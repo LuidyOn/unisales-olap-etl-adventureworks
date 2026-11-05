@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "ad9c987e-cc8b-5e43-8",
   "position": {
-    "x": 448,
-    "y": 291,
+    "x": 756,
+    "y": 84,
     "z": 0,
-    "height": 119,
-    "width": 236
+    "height": 92,
+    "width": 244
   },
   "visual": {
     "visualType": "card",
@@ -26,13 +26,12 @@
                 }
               },
               "queryRef": "fact_sales.Taxa de Desconto",
-              "displayName": "Taxa de desconto"
+              "displayName": "Taxa de desconto (apoio ao KPI 05)"
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -47,13 +46,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Taxa de desconto'"
+                  "Value": "'Taxa de desconto (apoio ao KPI 05)'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

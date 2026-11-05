@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "8dc2e292-7167-5b44-9",
   "position": {
-    "x": 16,
-    "y": 160,
+    "x": 248,
+    "y": 188,
     "z": 0,
-    "height": 250,
-    "width": 420
+    "height": 262,
+    "width": 370
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -26,7 +26,38 @@
                 }
               },
               "queryRef": "dim_product.category_name",
-              "displayName": "Categoria"
+              "displayName": "Categoria",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_product"
+                    }
+                  },
+                  "Property": "subcategory_name"
+                }
+              },
+              "queryRef": "dim_product.subcategory_name",
+              "displayName": "Subcategoria",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_product"
+                    }
+                  },
+                  "Property": "product_name"
+                }
+              },
+              "queryRef": "dim_product.product_name",
+              "displayName": "Produto",
+              "active": false
             }
           ]
         },
@@ -64,11 +95,9 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "labels": [
         {
@@ -98,13 +127,34 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Participação de cada categoria na receita (KPI 08)'"
+                  "Value": "'KPI 08 · Participação na receita: categoria → subcategoria → produto'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Use ↓ para detalhar; clique numa barra para filtrar a página'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

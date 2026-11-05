@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "3b7456fa-2ca6-5a73-b",
   "position": {
-    "x": 628,
-    "y": 160,
+    "x": 248,
+    "y": 396,
     "z": 0,
-    "height": 230,
-    "width": 636
+    "height": 312,
+    "width": 370
   },
   "visual": {
     "visualType": "lineClusteredColumnComboChart",
@@ -26,7 +26,38 @@
                 }
               },
               "queryRef": "dim_date.year",
-              "displayName": "Ano"
+              "displayName": "Ano",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "quarter"
+                }
+              },
+              "queryRef": "dim_date.quarter",
+              "displayName": "Trimestre",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "NomeMes"
+                }
+              },
+              "queryRef": "dim_date.NomeMes",
+              "displayName": "Mês",
+              "active": false
             }
           ]
         },
@@ -62,7 +93,7 @@
                 }
               },
               "queryRef": "fact_sales.Ticket Médio",
-              "displayName": "Ticket médio"
+              "displayName": "Ticket médio (US$)"
             }
           ]
         }
@@ -82,11 +113,44 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ED3239'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_sales.Ticket Médio"
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -101,13 +165,34 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pedidos (colunas) e ticket médio (linha) por ano'"
+                  "Value": "'Pedidos (colunas) e ticket médio (linha, US$)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Use ↓ no cabeçalho para ver trimestres e meses'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

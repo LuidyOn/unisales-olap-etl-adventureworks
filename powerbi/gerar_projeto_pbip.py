@@ -3,25 +3,34 @@ Gera o projeto Power BI (PBIP) do dashboard de vendas AdventureWorks:
 
     powerbi/dashboard_adventureworks.pbip
     powerbi/dashboard_adventureworks.SemanticModel/   modelo semântico (TMDL)
-    powerbi/dashboard_adventureworks.Report/          relatório (PBIR)
+    powerbi/dashboard_adventureworks.Report/          relatório (PBIR), tema e fundos das páginas
     powerbi/medidas_adventureworks.dax                lista legível das medidas
 
 Formatos oficiais da Microsoft: PBIP (Power BI Project), TMDL (Tabular Model
 Definition Language) e PBIR (formato de relatório em pastas). Os identificadores
-são determinísticos (uuid5): gerar de novo produz exatamente os mesmos arquivos.
+são determinísticos (uuid5): gerar de novo produz os mesmos arquivos.
+
+Identidade visual Salesiano: azul #2857A4 e vermelho #ED3239, amostrados do
+logotipo fornecido pelo aluno. O logotipo fica em
+StaticResources/RegisteredResources/logo_salesiano_dom_bosco.png, recortado só nas
+margens transparentes, sem redimensionar. Os fundos das páginas (PNG) são desenhados
+por este gerador a partir das MESMAS coordenadas dos visuais; por isso os painéis
+do fundo coincidem com os gráficos. Para desenhá-los o gerador usa a biblioteca
+Pillow:  python -m pip install pillow
 
 Proteção contra sobrescrita: o Power BI Desktop reescreve estes arquivos quando o
 projeto é salvo. Se algum arquivo existente for diferente do que o gerador
 produziria (por exemplo, depois de um ajuste feito no Desktop), o gerador lista as
 diferenças e termina sem alterar nada. Para substituir mesmo assim, descartando
-essas edições, use --sobrescrever. O tema base em StaticResources/SharedResources
-é um recurso do Power BI Desktop: o gerador não o cria nem o altera.
+essas edições, use --sobrescrever. O tema base (StaticResources/SharedResources) e
+o logotipo são entradas: o gerador não os cria nem os altera.
 
 Uso:  python powerbi/gerar_projeto_pbip.py [--sobrescrever]
 """
 
 from __future__ import annotations
 
+import io
 import json
 import sys
 import uuid
@@ -33,10 +42,10 @@ PASTA_MODELO = RAIZ / f"{NOME}.SemanticModel"
 PASTA_RELATORIO = RAIZ / f"{NOME}.Report"
 ARQUIVO_DAX = RAIZ / "medidas_adventureworks.dax"
 TEMA_BASE = "CY26SU08"
-TEMA_PROPRIO = "TemaAdventureWorks.json"
+TEMA_PROPRIO = "TemaSalesiano.json"
 NAMESPACE = uuid.UUID("6f2c1d2e-3a4b-4c5d-8e9f-0a1b2c3d4e5f")
 
-ARQUIVOS: dict[Path, str] = {}
+ARQUIVOS: dict[Path, str | bytes] = {}
 
 
 def tag(*partes: str) -> str:
@@ -44,7 +53,7 @@ def tag(*partes: str) -> str:
     return str(uuid.uuid5(NAMESPACE, "|".join(partes)))
 
 
-def adicionar(caminho: Path, conteudo: str) -> None:
+def adicionar(caminho: Path, conteudo: str | bytes) -> None:
     ARQUIVOS[caminho] = conteudo
 
 
@@ -351,59 +360,127 @@ def gerar_dax() -> None:
     adicionar(ARQUIVO_DAX, "\n".join(linhas))
 
 
+
 # =============================================================================
 # 2. Relatório (PBIR)
 # =============================================================================
 
 S = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/"
+# Versões dos esquemas que o Power BI Desktop 2.157 (agosto de 2026) grava e traz embutidas.
+# Com versões mais antigas o projeto PBIP até abre, mas um .pbix montado com elas é recusado.
 SCHEMA_PAGE = S + "page/2.1.0/schema.json"
-SCHEMA_VISUAL = S + "visualContainer/2.5.0/schema.json"
-SCHEMA_REPORT = S + "report/3.1.0/schema.json"
-VERSOES = {"visual": "2.5.0", "page": "2.1.0", "report": "3.1.0"}
+SCHEMA_VISUAL = S + "visualContainer/2.12.0/schema.json"
+SCHEMA_REPORT = S + "report/3.3.0/schema.json"
+SCHEMA_PAGINAS = S + "pagesMetadata/1.1.0/schema.json"
+VERSOES = {"visual": "2.12.0", "report": "3.4.0", "page": "2.3.1"}
 LARGURA, ALTURA = 1280, 720
+RECURSOS = PASTA_RELATORIO / "StaticResources" / "RegisteredResources"
+LOGO = "logo_salesiano_dom_bosco.png"
+ESCALA_FUNDO = 2  # fundos em 2560 x 1440 pixels: nítidos também em telas de alta resolução
 
-# Identidade visual: azul-marinho como cor principal, laranja como destaque.
-AZUL, AZUL_CLARO, LARANJA, CINZA = "#1F4E79", "#2E86C1", "#E67E22", "#7F8C8D"
-TEXTO, TEXTO_SECUNDARIO, FUNDO_PAGINA, BORDA = "#1F2933", "#52606D", "#F3F6F9", "#D9E2EC"
+# Identidade visual Salesiano. O azul é a cor principal dos dados; o vermelho é só
+# acento (linhas finas e o item ativo da navegação), para não ser lido como "ruim".
+AZUL, VERMELHO = "#2857A4", "#ED3239"
+AZUL_ESCURO, AZUL_MEDIO, AZUL_SUAVE = "#1B3C73", "#7E9CCF", "#EAF0F9"
+TEXTO, TEXTO_SECUNDARIO, CINZA = "#1F2933", "#5B6675", "#9AA5B1"
+FUNDO_PAGINA, PAINEL, BORDA = "#F2F4F8", "#FFFFFF", "#DCE3EC"
+
+# Grade comum às quatro páginas (pixels da tela de 1280 x 720):
+#   barra lateral (logotipo, navegação, filtros) | área dos visuais | coluna de leitura
+BARRA = (12, 12, 224, 696)
+AREA_X, AREA_L = 248, 752          # área dos visuais: x de 248 a 1000
+LEITURA = (1012, 84, 256, 624)     # coluna "O que os dados mostram"
+KPI_Y, KPI_A = 84, 92              # linha dos cartões (no máximo quatro por página)
+GRAF_Y, FIM_Y = 188, 708           # área dos gráficos, abaixo dos cartões
+ESPACO = 12
 
 TEMA = {
-    "name": "Tema AdventureWorks",
-    "dataColors": [AZUL, AZUL_CLARO, LARANJA, CINZA, "#16A085", "#8E44AD", "#C0392B", "#D4AC0D"],
+    "name": "Tema Salesiano",
+    "dataColors": [AZUL, AZUL_MEDIO, AZUL_ESCURO, CINZA, VERMELHO, "#4E8C74", "#C9892B", "#7A5FA6"],
     "foreground": TEXTO,
     "foregroundNeutralSecondary": TEXTO_SECUNDARIO,
-    "background": "#FFFFFF",
+    "background": PAINEL,
     "backgroundLight": FUNDO_PAGINA,
     "tableAccent": AZUL,
     "textClasses": {
-        "callout": {"fontSize": 22, "fontFace": "Segoe UI Semibold", "color": AZUL},
-        "title": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": TEXTO},
+        "callout": {"fontSize": 24, "fontFace": "Segoe UI Semibold", "color": AZUL},
+        "title": {"fontSize": 11, "fontFace": "Segoe UI Semibold", "color": TEXTO},
         "header": {"fontSize": 11, "fontFace": "Segoe UI Semibold", "color": TEXTO},
         "label": {"fontSize": 10, "fontFace": "Segoe UI", "color": TEXTO_SECUNDARIO},
     },
     "visualStyles": {
         "*": {"*": {
-            "title": [{"show": True, "fontSize": 12, "fontFamily": "Segoe UI Semibold", "fontColor": {"solid": {"color": TEXTO}}}],
-            "subTitle": [{"fontSize": 9, "fontFamily": "Segoe UI", "fontColor": {"solid": {"color": TEXTO_SECUNDARIO}}}],
-            "background": [{"show": True, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
-            "border": [{"show": True, "color": {"solid": {"color": BORDA}}, "radius": 6}],
+            "title": [{"show": True, "fontSize": 11, "fontFamily": "Segoe UI Semibold",
+                       "fontColor": {"solid": {"color": TEXTO}}, "titleWrap": True}],
+            "subTitle": [{"fontSize": 9, "fontFamily": "Segoe UI",
+                          "fontColor": {"solid": {"color": TEXTO_SECUNDARIO}}, "titleWrap": True}],
+            # Os painéis brancos estão desenhados no fundo da página; o visual fica transparente.
+            "background": [{"show": False}],
+            "border": [{"show": False}],
             "dropShadow": [{"show": False}],
+            "padding": [{"top": 8, "bottom": 8, "left": 12, "right": 12}],
         }},
         "page": {"*": {
             "background": [{"color": {"solid": {"color": FUNDO_PAGINA}}, "transparency": 0}],
             "outspace": [{"color": {"solid": {"color": FUNDO_PAGINA}}}],
         }},
         "card": {"*": {
-            "labels": [{"color": {"solid": {"color": AZUL}}, "fontSize": 22}],
+            "title": [{"show": True, "fontSize": 10, "fontFamily": "Segoe UI Semibold",
+                       "fontColor": {"solid": {"color": TEXTO}}, "titleWrap": True}],
+            "labels": [{"color": {"solid": {"color": AZUL}}, "fontSize": 24, "fontFamily": "Segoe UI Semibold"}],
             "categoryLabels": [{"show": False}],
         }},
-        "textbox": {"*": {
-            "title": [{"show": False}],
-            "background": [{"show": False}],
-            "border": [{"show": False}],
+        "slicer": {"*": {
+            "header": [{"textSize": 10, "fontColor": {"solid": {"color": TEXTO}}}],
+            "items": [{"textSize": 10}],
+        }},
+        # Tabelas: colunas que crescem até ocupar a largura do visual (sem tabela pequena isolada).
+        "tableEx": {"*": {
+            "columnHeaders": [{"fontSize": 10, "bold": True, "columnAdjustment": "growToFit",
+                               "backColor": {"solid": {"color": AZUL_SUAVE}},
+                               "fontColor": {"solid": {"color": AZUL_ESCURO}}}],
+            "values": [{"fontSize": 10}],
+            "total": [{"fontSize": 10, "bold": True}],
+            "grid": [{"rowPadding": 2, "gridHorizontal": True, "gridHorizontalColor": {"solid": {"color": BORDA}}}],
+        }},
+        "pivotTable": {"*": {
+            "columnHeaders": [{"fontSize": 10, "bold": True, "columnAdjustment": "growToFit",
+                               "backColor": {"solid": {"color": AZUL_SUAVE}},
+                               "fontColor": {"solid": {"color": AZUL_ESCURO}}}],
+            "rowHeaders": [{"fontSize": 10}],
+            "values": [{"fontSize": 10}],
+            "total": [{"fontSize": 10, "bold": True}],
+            "grid": [{"rowPadding": 2, "gridHorizontal": True, "gridHorizontalColor": {"solid": {"color": BORDA}}}],
+        }},
+        "textbox": {"*": {"padding": [{"top": 0, "bottom": 0, "left": 0, "right": 0}]}},
+        "image": {"*": {"padding": [{"top": 0, "bottom": 0, "left": 0, "right": 0}]}},
+        "actionButton": {"*": {"padding": [{"top": 0, "bottom": 0, "left": 0, "right": 0}]}},
+        "pageNavigator": {"*": {"padding": [{"top": 0, "bottom": 0, "left": 0, "right": 0}]}},
+        "clusteredBarChart": {"*": {
+            "labels": [{"show": True, "fontSize": 10, "color": {"solid": {"color": TEXTO}}}],
+            "categoryAxis": [{"fontSize": 10, "showAxisTitle": False}],
+            "valueAxis": [{"show": False, "showAxisTitle": False}],
+        }},
+        "clusteredColumnChart": {"*": {
+            "labels": [{"show": True, "fontSize": 10, "color": {"solid": {"color": TEXTO}}}],
+            "categoryAxis": [{"fontSize": 10, "showAxisTitle": False}],
+            "valueAxis": [{"show": False, "showAxisTitle": False}],
+        }},
+        "lineChart": {"*": {
+            "categoryAxis": [{"fontSize": 9, "showAxisTitle": False}],
+            "valueAxis": [{"fontSize": 9, "showAxisTitle": False}],
+            "legend": [{"position": "Top", "fontSize": 9}],
+        }},
+        "lineClusteredColumnComboChart": {"*": {
+            "categoryAxis": [{"fontSize": 10, "showAxisTitle": False}],
+            "valueAxis": [{"fontSize": 9}],
+            "legend": [{"position": "Top", "fontSize": 9}],
         }},
     },
 }
 
+
+# ---- Expressões e campos -----------------------------------------------------
 
 def col(tabela: str, coluna: str) -> dict:
     return {"Column": {"Expression": {"SourceRef": {"Entity": tabela}}, "Property": coluna}}
@@ -413,9 +490,13 @@ def med(medida: str, tabela: str = "fact_sales") -> dict:
     return {"Measure": {"Expression": {"SourceRef": {"Entity": tabela}}, "Property": medida}}
 
 
-def projecao(campo: dict, rotulo: str | None = None) -> dict:
+def ref(campo: dict) -> str:
     tipo = "Column" if "Column" in campo else "Measure"
-    p = {"field": campo, "queryRef": f"{campo[tipo]['Expression']['SourceRef']['Entity']}.{campo[tipo]['Property']}"}
+    return f"{campo[tipo]['Expression']['SourceRef']['Entity']}.{campo[tipo]['Property']}"
+
+
+def projecao(campo: dict, rotulo: str | None = None) -> dict:
+    p = {"field": campo, "queryRef": ref(campo)}
     if rotulo:
         p["displayName"] = rotulo
     return p
@@ -429,81 +510,33 @@ def texto(valor: str) -> dict:
     return literal("'" + valor.replace("'", "''") + "'")
 
 
-def visual(pagina: str, nome: str, tipo: str, pos: tuple[int, int, int, int], papeis: dict,
-           titulo: str | None = None, subtitulo: str | None = None, objects: dict | None = None,
-           ordenar: tuple[dict, str] | None = None, sincronizar: str | None = None) -> dict:
-    """Monta um visual PBIR. papeis = {"Category": [(campo, rótulo), ...], "Y": [...], ...}."""
-    x, y, w, h = pos
-    v = {
-        "$schema": SCHEMA_VISUAL,
-        "name": tag("visual", pagina, nome)[:20],
-        "position": {"x": x, "y": y, "z": 0, "height": h, "width": w},
-        "visual": {
-            "visualType": tipo,
-            "query": {"queryState": {
-                papel: {"projections": [projecao(c, r) for c, r in campos]} for papel, campos in papeis.items()
-            }},
-            "drillFilterOtherVisuals": True,
-        },
-    }
-    if ordenar:
-        v["visual"]["query"]["sortDefinition"] = {"sort": [{"field": ordenar[0], "direction": ordenar[1]}], "isDefaultSort": False}
-    if objects:
-        v["visual"]["objects"] = objects
-    conteiner = {}
-    if titulo:
-        conteiner["title"] = [{"properties": {"show": literal("true"), "text": texto(titulo)}}]
-    if subtitulo:
-        conteiner["subTitle"] = [{"properties": {"show": literal("true"), "text": texto(subtitulo)}}]
-    if conteiner:
-        v["visual"]["visualContainerObjects"] = conteiner
-    if sincronizar:
-        v["visual"]["syncGroup"] = {"groupName": sincronizar, "fieldChanges": True, "filterChanges": True}
-    return v
+def num(valor: float) -> dict:
+    return literal(f"{valor}D")
 
 
-def cabecalho(pagina: str, titulo: str, subtitulo: str) -> dict:
-    """Caixa de texto com o título da página e uma linha de contexto (largura total da página)."""
-    return {
-        "$schema": SCHEMA_VISUAL,
-        "name": tag("visual", pagina, "cabecalho")[:20],
-        "position": {"x": 16, "y": 4, "z": 0, "height": 72, "width": 1248},
-        "visual": {
-            "visualType": "textbox",
-            "objects": {"general": [{"properties": {"paragraphs": [
-                {"textRuns": [{"value": titulo, "textStyle": {"fontFamily": "Segoe UI Semibold", "fontSize": "18pt", "color": AZUL}}]},
-                {"textRuns": [{"value": subtitulo, "textStyle": {"fontFamily": "Segoe UI", "fontSize": "10pt", "color": TEXTO_SECUNDARIO}}]},
-            ]}}]},
-            "drillFilterOtherVisuals": True,
-        },
-    }
+def sim(valor: bool = True) -> dict:
+    return literal("true" if valor else "false")
 
 
-def cartao(pagina: str, nome: str, pos: tuple[int, int, int, int], medida: dict, titulo: str,
-           unidades: str | None = None, casas: int | None = None, fonte: int | None = None) -> dict:
-    """Cartão de um valor. unidades='1D' mostra o número completo (sem 'Mil'/'Mi'); casas = decimais."""
-    rotulos = {}
-    if unidades:
-        rotulos["labelDisplayUnits"] = literal(unidades)
-    if casas is not None:
-        rotulos["labelPrecision"] = literal(f"{casas}L")
-    if fonte:
-        rotulos["fontSize"] = literal(f"{fonte}D")
-    objs = {"labels": [{"properties": rotulos}]} if rotulos else None
-    return visual(pagina, nome, "card", pos, {"Values": [(medida, titulo)]}, titulo, objects=objs)
+def solido(cor: str) -> dict:
+    return {"solid": {"color": texto(cor)}}
 
 
-def segmentador(pagina: str, nome: str, pos: tuple[int, int, int, int], campo: dict, rotulo: str, grupo: str) -> dict:
-    objs = {"data": [{"properties": {"mode": texto("Dropdown")}}]}
-    return visual(pagina, nome, "slicer", pos, {"Values": [(campo, rotulo)]}, objects=objs, sincronizar=grupo)
+def recurso(arquivo: str) -> dict:
+    """Imagem registrada no relatório (StaticResources/RegisteredResources)."""
+    return {"expr": {"ResourcePackageItem": {"PackageName": "RegisteredResources", "PackageType": 1, "ItemName": arquivo}}}
 
 
-def rotulos_dados() -> dict:
-    return {"labels": [{"properties": {"show": literal("true")}}]}
+def estado(propriedades: dict, ident: str | None = None) -> dict:
+    """Propriedades de formatação; ident = estado do botão (default, hover, selected)."""
+    d = {"properties": propriedades}
+    if ident:
+        d["selector"] = {"id": ident}
+    return d
 
 
-# ---- Campos usados nos visuais (tabela, coluna) e rótulos em português -------
 ANO = col("dim_date", "year")
+TRIMESTRE = col("dim_date", "quarter")
 ANO_MES = col("dim_date", "AnoMes")
 NOME_MES = col("dim_date", "NomeMes")
 CATEGORIA = col("dim_product", "category_name")
@@ -514,125 +547,526 @@ GRUPO = col("dim_territory", "territory_group")
 TIPO_CLIENTE = col("dim_customer", "customer_type")
 
 
-def segmentadores_comuns(p: str) -> list[dict]:
-    """Os mesmos três segmentadores, na mesma posição e sincronizados em todas as páginas."""
-    return [
-        segmentador(p, "sl_ano", (16, 82, 180, 68), ANO, "Ano", "ano"),
-        segmentador(p, "sl_grupo", (208, 82, 220, 68), GRUPO, "Grupo de territórios", "grupo"),
-        segmentador(p, "sl_tipo", (440, 82, 200, 68), TIPO_CLIENTE, "Tipo de cliente", "tipo_cliente"),
+# ---- Visuais -----------------------------------------------------------------
+
+def visual(pagina: str, nome: str, tipo: str, pos: tuple[int, int, int, int], papeis: dict | None = None,
+           titulo: str | None = None, subtitulo: str | None = None, objects: dict | None = None,
+           ordenar: tuple[dict, str] | None = None, sincronizar: str | None = None,
+           conteiner: dict | None = None, filtros: list | None = None, cabecalho: bool = True) -> dict:
+    """Monta um visual PBIR. papeis = {"Category": [(campo, rótulo), ...], "Y": [...], ...}.
+    Vários campos em Category formam níveis de drill-down (ex.: ano → trimestre → mês)."""
+    x, y, w, h = pos
+    corpo: dict = {"visualType": tipo}
+    if papeis:
+        estado_consulta = {}
+        for papel, campos in papeis.items():
+            projs = [projecao(c, r) for c, r in campos]
+            # Como o Desktop grava: nos papéis de agrupamento (eixo, linhas da matriz e o campo do
+            # segmentador), o primeiro campo é o nível ativo e os seguintes ficam inativos (drill-down).
+            if papel in ("Category", "Rows") or (tipo == "slicer" and papel == "Values"):
+                for i, proj in enumerate(projs):
+                    proj["active"] = i == 0
+            estado_consulta[papel] = {"projections": projs}
+        corpo["query"] = {"queryState": estado_consulta}
+        if ordenar:
+            corpo["query"]["sortDefinition"] = {"sort": [{"field": ordenar[0], "direction": ordenar[1]}]}
+    if objects:
+        corpo["objects"] = objects
+    vco = {}
+    if titulo:
+        vco["title"] = [estado({"show": sim(), "text": texto(titulo)})]
+    if subtitulo:
+        vco["subTitle"] = [estado({"show": sim(), "text": texto(subtitulo)})]
+    if not cabecalho:
+        vco["visualHeader"] = [estado({"show": sim(False)})]
+    if conteiner:
+        vco.update(conteiner)
+    if vco:
+        corpo["visualContainerObjects"] = vco
+    if sincronizar:
+        corpo["syncGroup"] = {"groupName": sincronizar, "fieldChanges": True, "filterChanges": True}
+    corpo["drillFilterOtherVisuals"] = True
+    v = {"$schema": SCHEMA_VISUAL, "name": tag("visual", pagina, nome)[:20],
+         "position": {"x": x, "y": y, "z": 0, "height": h, "width": w}, "visual": corpo}
+    if filtros:
+        v["filterConfig"] = {"filters": filtros}
+    return v
+
+
+def caixa_texto(pagina: str, nome: str, pos: tuple[int, int, int, int], paragrafos: list) -> dict:
+    """paragrafos = [[(texto, tamanho, cor, estilo), ...], ...]; estilo: 'negrito', 'italico' ou None."""
+    ps = []
+    for trechos in paragrafos:
+        runs = []
+        for valor, tamanho, cor, estilo in trechos:
+            st = {"fontFamily": "Segoe UI Semibold" if estilo == "negrito" else "Segoe UI",
+                  "fontSize": f"{tamanho}pt", "color": cor.lower()}
+            if estilo == "italico":
+                st["fontStyle"] = "italic"
+            runs.append({"value": valor, "textStyle": st})
+        ps.append({"textRuns": runs})
+    return visual(pagina, nome, "textbox", pos, objects={"general": [{"properties": {"paragraphs": ps}}]}, cabecalho=False)
+
+
+def cartao(pagina: str, nome: str, pos: tuple[int, int, int, int], medida: dict, titulo: str,
+           unidades: str | None = None, casas: int | None = None, fonte: int | None = None,
+           subtitulo: str | None = None, filtros: list | None = None, tamanho_titulo: int | None = None) -> dict:
+    """Cartão de um valor. unidades='1D' mostra o número completo (sem 'Mil'/'Mi'); casas = decimais."""
+    rotulos = {}
+    if unidades:
+        rotulos["labelDisplayUnits"] = literal(unidades)
+    if casas is not None:
+        rotulos["labelPrecision"] = literal(f"{casas}L")
+    if fonte:
+        rotulos["fontSize"] = num(fonte)
+    objs = {"labels": [estado(rotulos)]} if rotulos else None
+    conteiner = None
+    if tamanho_titulo:
+        conteiner = {"title": [estado({"show": sim(), "text": texto(titulo), "fontSize": num(tamanho_titulo)})]}
+    return visual(pagina, nome, "card", pos, {"Values": [(medida, titulo)]}, titulo, subtitulo,
+                  objects=objs, conteiner=conteiner, filtros=filtros)
+
+
+def segmentador(pagina: str, nome: str, pos: tuple[int, int, int, int], campo: dict, rotulo: str,
+                grupo: str | None) -> dict:
+    objs = {"data": [estado({"mode": texto("Dropdown")})], "general": [estado({})]}
+    return visual(pagina, nome, "slicer", pos, {"Values": [(campo, rotulo)]}, objects=objs, sincronizar=grupo)
+
+
+def imagem(pagina: str, nome: str, pos: tuple[int, int, int, int], arquivo: str) -> dict:
+    """Imagem registrada; 'Normal' ajusta sem distorcer (no Desktop: Dimensionamento = Ajustar)."""
+    objs = {"general": [estado({"imageUrl": recurso(arquivo)})],
+            "imageScaling": [estado({"imageScalingType": texto("Normal")})]}
+    return visual(pagina, nome, "image", pos, objects=objs, cabecalho=False)
+
+
+def navegador(pagina: str, pos: tuple[int, int, int, int]) -> dict:
+    """Navegador de páginas vertical; a página atual aparece em azul com acento vermelho."""
+    objs = {
+        "layout": [estado({"orientation": num(1)})],
+        "fill": [estado({"show": sim()}),
+                 estado({"fillColor": solido(PAINEL), "transparency": num(0)}, "default"),
+                 estado({"fillColor": solido(AZUL_SUAVE)}, "hover"),
+                 estado({"fillColor": solido(AZUL)}, "selected")],
+        "text": [estado({"show": sim()}),
+                 estado({"fontSize": num(10), "fontColor": solido(TEXTO), "horizontalAlignment": texto("left"),
+                         "leftMargin": num(14)}, "default"),
+                 estado({"fontColor": solido(PAINEL), "bold": sim()}, "selected")],
+        "outline": [estado({"show": sim(False)})],
+        "accentBar": [estado({"show": sim(False)}, "default"),
+                      estado({"show": sim(), "color": solido(VERMELHO), "position": texto("Left"), "width": num(4)},
+                             "selected")],
+    }
+    return visual(pagina, "navegacao", "pageNavigator", pos, objects=objs, cabecalho=False)
+
+
+def botao_limpar(pagina: str, pos: tuple[int, int, int, int]) -> dict:
+    """Botão que limpa todos os segmentadores (ação nativa 'Limpar todas as segmentações')."""
+    objs = {
+        "icon": [estado({"show": sim(False)})],
+        "text": [estado({"show": sim()}),
+                 estado({"text": texto("Limpar todos os filtros"), "fontColor": solido(AZUL_ESCURO),
+                         "fontSize": num(10), "bold": sim(), "horizontalAlignment": texto("center")}, "default")],
+        "fill": [estado({"show": sim()}),
+                 estado({"fillColor": solido(AZUL_SUAVE), "transparency": num(0)}, "default"),
+                 estado({"fillColor": solido("#D5E0F2")}, "hover")],
+        "outline": [estado({"show": sim()}),
+                    estado({"lineColor": solido(AZUL), "weight": num(1), "transparency": num(0)}, "default")],
+        "shape": [estado({"tileShape": texto("rectangleRounded")})],
+    }
+    acao = {"visualLink": [estado({"show": sim(), "type": texto("ClearAllSlicers")})]}
+    return visual(pagina, "bt_limpar", "actionButton", pos, objects=objs, conteiner=acao, cabecalho=False)
+
+
+def rotulos_dados(unidades: str | None = None, casas: int | None = None) -> dict:
+    """Rótulos de dados visíveis; unidades='1000000D' mostra em milhões (Mi)."""
+    props = {"show": sim()}
+    if unidades:
+        props["labelDisplayUnits"] = literal(unidades)
+    if casas is not None:
+        props["labelPrecision"] = literal(f"{casas}L")
+    return {"labels": [estado(props)]}
+
+
+def fonte_tabela(tamanho: int) -> dict:
+    """Fonte menor numa tabela específica (cabeçalho, valores e total), para caber sem rolagem."""
+    return {nome: [estado({"fontSize": num(tamanho)})] for nome in ("columnHeaders", "values", "total")}
+
+
+def eixo_categorico() -> dict:
+    """O ano é um número: sem isto o eixo vira contínuo e pula rótulos (2022, 2024)."""
+    return {"categoryAxis": [estado({"axisType": texto("Categorical")})]}
+
+
+def cor_por_valor(campo: dict, valor: str, cor: str) -> dict:
+    """Cor de uma série definida pelo valor de uma coluna (ex.: ano = 2024L)."""
+    return {"properties": {"fill": solido(cor)},
+            "selector": {"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": campo,
+                                                              "Right": {"Literal": {"Value": valor}}}}}]}}
+
+
+def cor_da_medida(medida: dict, cor: str) -> dict:
+    return {"properties": {"fill": solido(cor)}, "selector": {"metadata": ref(medida)}}
+
+
+def filtro_ano(ano: int) -> dict:
+    """Filtro do próprio visual: somente o ano indicado."""
+    return {
+        "name": tag("filtro", "ano", str(ano))[:20],
+        "field": ANO,
+        "type": "Categorical",
+        "filter": {
+            "Version": 2,
+            "From": [{"Name": "d", "Entity": "dim_date", "Type": 0}],
+            "Where": [{"Condition": {"In": {
+                "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "d"}}, "Property": "year"}}],
+                "Values": [[{"Literal": {"Value": f"{ano}L"}}]],
+            }}}],
+        },
+    }
+
+
+# ---- Páginas -------------------------------------------------------------------
+
+class Pagina:
+    """Uma página: visuais, painéis desenhados no fundo e interações entre visuais."""
+
+    def __init__(self, numero: int, slug: str, titulo: str, pergunta: str):
+        self.numero, self.slug, self.titulo, self.pergunta = numero, slug, titulo, pergunta
+        self.nome = tag("page", slug)[:20]
+        self.fundo = f"fundo_{numero}_{slug}.png"
+        self.visuais: list[dict] = []
+        self.formas: list[list] = []   # [x, y, largura, altura, preenchimento, borda, raio]
+        self.interacoes: list[dict] = []
+
+    def add(self, v: dict, painel: str | None = None) -> dict:
+        """Acrescenta o visual; painel = 'grafico' ou 'cartao' desenha um painel atrás dele."""
+        self.visuais.append(v)
+        if painel:
+            p = v["position"]
+            x, y, w, h = p["x"], p["y"], p["width"], p["height"]
+            self.formas.append([x, y, w, h, PAINEL, BORDA, 10])
+            if painel == "cartao":
+                self.formas.append([x + 1, y + 16, 4, h - 32, AZUL, None, 2])
+        return v
+
+    def sem_filtro(self, origem: dict, alvo: dict) -> None:
+        """O visual de origem (ex.: segmentador de ano) não filtra o visual alvo."""
+        self.interacoes.append({"source": origem["name"], "target": alvo["name"], "type": "NoFilter"})
+
+
+def linha_cartoes(n: int) -> list[tuple[int, int, int, int]]:
+    """Posições de n cartões lado a lado na linha dos KPIs, ocupando a largura da área."""
+    base = (AREA_L - (n - 1) * ESPACO) // n
+    larguras = [base] * n
+    larguras[-1] += AREA_L - (n - 1) * ESPACO - base * n
+    x, posicoes = AREA_X, []
+    for w in larguras:
+        posicoes.append((x, KPI_Y, w, KPI_A))
+        x += w + ESPACO
+    return posicoes
+
+
+def estrutura_comum(pg: Pagina, filtro_local: tuple[dict, str] | None = None) -> dict:
+    """Barra lateral (igual em todas as páginas) e título com a pergunta da página.
+    Devolve o segmentador de ano, usado em interações específicas."""
+    p = pg.slug
+    pg.formas += [
+        [*BARRA, PAINEL, BORDA, 12],
+        [28, 84, 192, 3, VERMELHO, None, 1],        # linha sob o logotipo
+        [24, 250, 200, 1, BORDA, None, 0],          # separa navegação e filtros
+        [24, 548, 200, 1, BORDA, None, 0],          # separa filtros e rodapé
+        [AREA_X, 22, 5, 42, VERMELHO, None, 2],     # acento do título
     ]
+    pg.add(imagem(p, "logo", (28, 22, 192, 54), LOGO))
+    pg.add(navegador(p, (24, 96, 200, 148)))
+    pg.add(caixa_texto(p, "rotulo_filtros", (24, 256, 200, 22),
+                       [[("FILTROS DE TODAS AS PÁGINAS", 8, TEXTO_SECUNDARIO, "negrito")]]))
+    sl_ano = pg.add(segmentador(p, "sl_ano", (24, 280, 200, 56), ANO, "Ano", "ano"))
+    pg.add(segmentador(p, "sl_grupo", (24, 340, 200, 56), GRUPO, "Grupo de territórios", "grupo"))
+    pg.add(segmentador(p, "sl_tipo", (24, 400, 200, 56), TIPO_CLIENTE, "Tipo de cliente", "tipo_cliente"))
+    if filtro_local:
+        campo, rotulo = filtro_local
+        pg.add(caixa_texto(p, "rotulo_filtro_local", (24, 462, 200, 22),
+                           [[("FILTRO SÓ DESTA PÁGINA", 8, TEXTO_SECUNDARIO, "negrito")]]))
+        pg.add(segmentador(p, "sl_categoria", (24, 486, 200, 56), campo, rotulo, None))
+    pg.add(botao_limpar(p, (24, 552, 200, 34)))
+    pg.add(cartao(p, "card_carga", (24, 594, 200, 62), med("Última Carga do DW", "etl_control"),
+                  "Última carga do DW (UTC)", fonte=12, tamanho_titulo=9))
+    pg.add(caixa_texto(p, "fonte_dados", (24, 662, 200, 40), [
+        [("Fonte: Data Warehouse PostgreSQL (dw)", 8, TEXTO_SECUNDARIO, None)],
+        [("Valores em US$ · empresa fictícia", 8, TEXTO_SECUNDARIO, None)]]))
+    pg.add(caixa_texto(p, "cabecalho", (262, 12, 1006, 66), [
+        [(pg.titulo, 18, AZUL_ESCURO, "negrito")],
+        [("Pergunta: " + pg.pergunta, 11, TEXTO_SECUNDARIO, None)],
+    ]))
+    return sl_ano
 
 
-def pagina_visao_executiva():
-    p = "visao_executiva"
-    vs = [cabecalho(p, "Visão executiva",
-                    "AdventureWorks, empresa fictícia de demonstração da Microsoft | valores em dólares | "
-                    "fonte: Data Warehouse PostgreSQL (schema dw) carregado pela DAG adventureworks_sales_dw")]
-    vs += segmentadores_comuns(p)
-    vs.append(cartao(p, "card_carga", (1024, 82, 240, 68), med("Última Carga do DW", "etl_control"),
-                     "Última carga do DW (UTC)", fonte=14))
-    kpis = [("Receita Líquida", "Receita líquida (KPI 01)", None, None),
-            ("Total de Pedidos", "Pedidos (KPI 02)", "1D", 0),
-            ("Itens Vendidos", "Itens vendidos (KPI 03)", "1D", 0),
-            ("Ticket Médio", "Ticket médio (KPI 04)", "1D", 2),
-            ("Desconto Total", "Desconto total (KPI 05)", None, None),
-            ("Clientes Distintos", "Clientes (KPI 06)", "1D", 0)]
-    for i, (m, t, unidades, casas) in enumerate(kpis):
-        vs.append(cartao(p, f"card_kpi{i + 1}", (16 + i * 210, 160, 198, 96), med(m), t, unidades, casas))
-    vs.append(visual(p, "linha_receita", "lineChart", (16, 268, 1248, 440),
-                     {"Category": [(ANO_MES, "Mês")], "Y": [(med("Receita Líquida"), "Receita líquida")]},
-                     "Receita líquida por mês",
-                     "2022 começa em 30/05 e junho de 2025 é o último mês da base (parcial)",
-                     ordenar=(ANO_MES, "Ascending")))
-    return "1. Visão executiva", p, vs
+def coluna_leitura(pg: Pagina, achados: list[str], decisao: str, limite: str, interacao: str) -> None:
+    """Coluna da direita: o que os dados mostram (sem filtros), decisão, limite e como interagir."""
+    x, y, w, h = LEITURA
+    pg.formas += [[x, y, w, h, AZUL_SUAVE, None, 10], [x + 1, y + 16, 4, h - 32, AZUL, None, 2]]
+    pars = [[("O QUE OS DADOS MOSTRAM", 10, AZUL_ESCURO, "negrito")],
+            [("Período completo, sem filtros.", 9, TEXTO_SECUNDARIO, "italico")]]
+    for achado in achados:
+        pars += [[("", 4, TEXTO, None)], [("• " + achado, 9.5, TEXTO, None)]]
+    for rotulo, conteudo in (("DECISÃO POSSÍVEL", decisao), ("LIMITE", limite), ("COMO INTERAGIR", interacao)):
+        pars += [[("", 4, TEXTO, None)], [(rotulo, 9, AZUL_ESCURO, "negrito")], [(conteudo, 9, TEXTO, None)]]
+    pg.add(caixa_texto(pg.slug, "leitura", (x + 16, y + 10, w - 26, h - 20), pars))
 
 
-def pagina_evolucao():
-    p = "evolucao_vendas"
-    vs = [cabecalho(p, "Evolução das vendas", "Crescimento anual, pedidos, ticket médio e sazonalidade")]
-    vs += segmentadores_comuns(p)
-    vs.append(visual(p, "tabela_crescimento", "tableEx", (16, 160, 600, 230),
-                     {"Values": [(ANO, "Ano"), (med("Meses com Venda"), "Meses com venda"),
-                                 (med("Receita Líquida"), "Receita líquida"), (med("Receita Ano Anterior"), "Receita do ano anterior"),
-                                 (med("Crescimento Anual da Receita"), "Crescimento anual")]},
-                     "Crescimento anual da receita (KPI 07)",
-                     "Calculado só entre anos completos; 2022 e 2025 são parciais",
-                     objects={"total": [{"properties": {"totals": literal("false")}}]},
-                     ordenar=(ANO, "Ascending")))
-    vs.append(visual(p, "combo_pedidos_ticket", "lineClusteredColumnComboChart", (628, 160, 636, 230),
-                     {"Category": [(ANO, "Ano")], "Y": [(med("Total de Pedidos"), "Pedidos")],
-                      "Y2": [(med("Ticket Médio"), "Ticket médio")]},
-                     "Pedidos (colunas) e ticket médio (linha) por ano",
-                     ordenar=(ANO, "Ascending")))
-    vs.append(visual(p, "linha_sazonalidade", "lineChart", (16, 402, 1248, 306),
-                     {"Category": [(NOME_MES, "Mês")], "Series": [(ANO, "Ano")],
-                      "Y": [(med("Receita Líquida"), "Receita líquida")]},
-                     "Sazonalidade: receita líquida por mês em cada ano",
-                     ordenar=(NOME_MES, "Ascending")))
-    return "2. Evolução das vendas", p, vs
+def pagina_visao_executiva() -> Pagina:
+    pg = Pagina(1, "visao_executiva", "1. Visão executiva",
+                "qual é o tamanho do negócio e como a receita evoluiu?")
+    p = pg.slug
+    estrutura_comum(pg)
+    kpis = [("card_kpi01", "Receita Líquida", "KPI 01 · Receita líquida", None, None),
+            ("card_kpi02", "Total de Pedidos", "KPI 02 · Pedidos", "1D", 0),
+            ("card_kpi03", "Itens Vendidos", "KPI 03 · Itens vendidos", "1D", 0),
+            ("card_kpi06", "Clientes Distintos", "KPI 06 · Clientes", "1D", 0)]
+    for (nome, medida, titulo, unidades, casas), pos in zip(kpis, linha_cartoes(4)):
+        pg.add(cartao(p, nome, pos, med(medida), titulo, unidades, casas), "cartao")
+    pg.add(visual(p, "linha_receita", "lineChart", (AREA_X, GRAF_Y, AREA_L, 318),
+                  {"Category": [(ANO_MES, "Mês")], "Y": [(med("Receita Líquida"), "Receita líquida")]},
+                  "Receita líquida por mês (US$)",
+                  "Maio de 2022 começa em 30/05; junho de 2025, último mês da base, tem só pedidos pequenos",
+                  # largura por mês menor, para os 38 meses caberem sem barra de rolagem
+                  objects={"categoryAxis": [estado({"preferredCategoryWidth": num(10), "fontSize": num(8)})]},
+                  ordenar=(ANO_MES, "Ascending")), "grafico")
+    pg.add(visual(p, "colunas_ano", "clusteredColumnChart", (AREA_X, 518, AREA_L, FIM_Y - 518),
+                  {"Category": [(ANO, "Ano"), (TRIMESTRE, "Trimestre"), (NOME_MES, "Mês")],
+                   "Y": [(med("Receita Líquida"), "Receita líquida")]},
+                  "Receita líquida por ano (US$): use ↓ no cabeçalho para ver trimestres e meses",
+                  "2022 (desde 30/05) e 2025 (até 29/06) são anos parciais",
+                  objects={**rotulos_dados("1000000D", 2), **eixo_categorico()},
+                  ordenar=(ANO, "Ascending")), "grafico")
+    coluna_leitura(
+        pg,
+        ["De 30/05/2022 a 29/06/2025: US$ 109,85 milhões em 31.465 pedidos de 19.119 clientes.",
+         "Cada pedido tem, em média, 8,7 itens.",
+         "2024 é o maior ano completo: US$ 43,67 milhões, contra US$ 31,60 milhões em 2023.",
+         "Junho de 2025 não é queda: é o último mês da base, com 905 pedidos só de acessórios e vestuário."],
+        "Acompanhar receita, pedidos e clientes mês a mês, conferindo sempre os filtros ativos.",
+        "Receita não é lucro: o DW não tem custo. A AdventureWorks é fictícia.",
+        "Os filtros da barra lateral valem para todas as páginas. No gráfico por ano, ↓ desce a trimestres "
+        "e meses; ↑ volta.",
+    )
+    return pg
 
 
-def pagina_produtos():
-    p = "produtos_categorias"
-    vs = [cabecalho(p, "Produtos e categorias", "Composição da receita, concentração em produtos e descontos")]
-    vs += segmentadores_comuns(p)
-    vs.append(segmentador(p, "sl_categoria", (652, 82, 220, 68), CATEGORIA, "Categoria", "categoria"))
-    vs.append(visual(p, "barra_categoria", "clusteredBarChart", (16, 160, 420, 250),
-                     {"Category": [(CATEGORIA, "Categoria")], "Y": [(med("Participação na Receita (Categoria)"), "Participação na receita")]},
-                     "Participação de cada categoria na receita (KPI 08)", objects=rotulos_dados(),
-                     ordenar=(med("Participação na Receita (Categoria)"), "Descending")))
-    vs.append(cartao(p, "card_top5", (448, 160, 236, 119), med("Participação dos 5 Maiores Produtos"),
-                     "5 maiores produtos na receita (KPI 10)"))
-    vs.append(cartao(p, "card_desconto", (448, 291, 236, 119), med("Taxa de Desconto"), "Taxa de desconto"))
-    vs.append(visual(p, "barra_top5", "clusteredBarChart", (696, 160, 568, 250),
-                     {"Category": [(PRODUTO, "Produto")], "Y": [(med("Receita dos 5 Maiores Produtos"), "Receita líquida")]},
-                     "Os 5 produtos de maior receita", objects=rotulos_dados(),
-                     ordenar=(med("Receita dos 5 Maiores Produtos"), "Descending")))
-    vs.append(visual(p, "matriz_categorias", "pivotTable", (16, 422, 1248, 286),
-                     {"Rows": [(CATEGORIA, "Categoria"), (SUBCATEGORIA, "Subcategoria")],
-                      "Values": [(med("Receita Líquida"), "Receita líquida"),
-                                 (med("Participação na Receita (Categoria)"), "Participação"),
-                                 (med("Itens Vendidos"), "Itens vendidos"), (med("Desconto Total"), "Desconto total"),
-                                 (med("Taxa de Desconto"), "Taxa de desconto")]},
-                     "Categorias e subcategorias (expanda a categoria para ver as subcategorias)",
-                     ordenar=(med("Receita Líquida"), "Descending")))
-    return "3. Produtos e categorias", p, vs
+def pagina_evolucao() -> Pagina:
+    pg = Pagina(2, "evolucao_vendas", "2. Evolução das vendas",
+                "como as vendas evoluíram e o que mudou em 2024?")
+    p = pg.slug
+    sl_ano = estrutura_comum(pg)
+    pos07, pos04 = linha_cartoes(2)
+    # O KPI 07 só existe entre anos completos: o cartão fixa 2024 (× 2023) e ignora o filtro de ano.
+    kpi07 = pg.add(cartao(p, "card_kpi07", pos07, med("Crescimento Anual da Receita"),
+                          "KPI 07 · Crescimento da receita em 2024 (× 2023)", casas=2,
+                          filtros=[filtro_ano(2024)]), "cartao")
+    pg.sem_filtro(sl_ano, kpi07)
+    pg.add(cartao(p, "card_kpi04", pos04, med("Ticket Médio"), "KPI 04 · Ticket médio (US$ por pedido)", "1D", 2),
+           "cartao")
+    altura_tabela = 196
+    pg.add(visual(p, "tabela_crescimento", "tableEx", (AREA_X, GRAF_Y, AREA_L, altura_tabela),
+                  {"Values": [(ANO, "Ano"), (med("Meses com Venda"), "Meses com venda"),
+                              (med("Receita Líquida"), "Receita (US$)"),
+                              (med("Receita Ano Anterior"), "Ano anterior (US$)"),
+                              (med("Crescimento Anual da Receita"), "Crescimento (KPI 07)")]},
+                  "KPI 07 · Crescimento anual da receita, ano a ano",
+                  "Só há comparação válida entre dois anos completos (12 meses com venda): 2024 × 2023",
+                  objects={"total": [estado({"totals": sim(False)})]},
+                  ordenar=(ANO, "Ascending")), "grafico")
+    y = GRAF_Y + altura_tabela + ESPACO
+    meia = (AREA_L - ESPACO) // 2
+    pg.add(visual(p, "combo_pedidos_ticket", "lineClusteredColumnComboChart", (AREA_X, y, meia, FIM_Y - y),
+                  {"Category": [(ANO, "Ano"), (TRIMESTRE, "Trimestre"), (NOME_MES, "Mês")],
+                   "Y": [(med("Total de Pedidos"), "Pedidos")], "Y2": [(med("Ticket Médio"), "Ticket médio (US$)")]},
+                  "Pedidos (colunas) e ticket médio (linha, US$)",
+                  "Use ↓ no cabeçalho para ver trimestres e meses",
+                  objects={"dataPoint": [cor_da_medida(med("Ticket Médio"), VERMELHO)], **eixo_categorico()},
+                  ordenar=(ANO, "Ascending")), "grafico")
+    cores_ano = {"2022": "#B9C7DE", "2023": AZUL_MEDIO, "2024": AZUL, "2025": TEXTO_SECUNDARIO}
+    pg.add(visual(p, "linha_sazonalidade", "lineChart", (AREA_X + meia + ESPACO, y, AREA_L - meia - ESPACO, FIM_Y - y),
+                  {"Category": [(NOME_MES, "Mês")], "Series": [(ANO, "Ano")],
+                   "Y": [(med("Receita Líquida"), "Receita líquida")]},
+                  "Sazonalidade: receita líquida por mês em cada ano (US$)",
+                  "Anos completos: 2023 e 2024",
+                  objects={"dataPoint": [cor_por_valor(ANO, f"{a}L", c) for a, c in cores_ano.items()]},
+                  ordenar=(NOME_MES, "Ascending")), "grafico")
+    coluna_leitura(
+        pg,
+        ["Em 2024 a receita cresceu 38,18% (de US$ 31,60 para 43,67 milhões): a única comparação entre anos "
+         "completos.",
+         "O crescimento veio de volume: pedidos de 3.830 para 14.244; ticket médio de US$ 8.251,94 para 3.065,98.",
+         "Junho teve a maior receita nos dois anos completos; julho ficou entre os três maiores em ambos."],
+        "Reforçar estoque para junho e julho e acompanhar pedidos e ticket médio em separado.",
+        "A base não informa a causa do aumento de pedidos.",
+        "O cartão do KPI 07 ignora o filtro de ano. Com Grupo = Europe, ele mostra +172,10%; com Pacific, "
+        "+100,87%.",
+    )
+    return pg
 
 
-def pagina_territorios():
-    p = "territorios_clientes"
-    vs = [cabecalho(p, "Territórios e clientes", "Distribuição geográfica da receita e perfil dos clientes")]
-    vs += segmentadores_comuns(p)
-    vs.append(visual(p, "barra_territorio", "clusteredBarChart", (16, 160, 600, 320),
-                     {"Category": [(TERRITORIO, "Território")], "Y": [(med("Participação na Receita (Território)"), "Participação na receita")]},
-                     "Participação de cada território na receita (KPI 09)", objects=rotulos_dados(),
-                     ordenar=(med("Participação na Receita (Território)"), "Descending")))
-    vs.append(visual(p, "tabela_territorios", "tableEx", (628, 160, 636, 320),
-                     {"Values": [(TERRITORIO, "Território"), (GRUPO, "Grupo"), (med("Receita Líquida"), "Receita líquida"),
-                                 (med("Total de Pedidos"), "Pedidos"), (med("Ticket Médio"), "Ticket médio"),
-                                 (med("Clientes Distintos"), "Clientes")]},
-                     "Receita, pedidos, ticket médio e clientes por território",
-                     ordenar=(med("Receita Líquida"), "Descending")))
-    vs.append(visual(p, "pizza_tipo_cliente", "pieChart", (16, 492, 420, 216),
-                     {"Category": [(TIPO_CLIENTE, "Tipo de cliente")], "Y": [(med("Receita Líquida"), "Receita líquida")]},
-                     "Receita por tipo de cliente"))
-    vs.append(visual(p, "tabela_tipo_cliente", "tableEx", (448, 492, 816, 216),
-                     {"Values": [(TIPO_CLIENTE, "Tipo de cliente"), (med("Clientes Distintos"), "Clientes"),
-                                 (med("Total de Pedidos"), "Pedidos"), (med("Ticket Médio"), "Ticket médio"),
-                                 (med("Receita Líquida"), "Receita líquida")]},
-                     "Lojas (revendedores) e pessoas físicas",
-                     ordenar=(med("Receita Líquida"), "Descending")))
-    return "4. Territórios e clientes", p, vs
+def pagina_produtos() -> Pagina:
+    pg = Pagina(3, "produtos_categorias", "3. Produtos e categorias",
+                "quais produtos e categorias concentram a receita?")
+    p = pg.slug
+    estrutura_comum(pg, filtro_local=(CATEGORIA, "Categoria"))
+    pos10, pos05, pos_taxa = linha_cartoes(3)
+    # Títulos de cartão em uma linha: com duas linhas o Desktop formatou o número com ponto decimal.
+    pg.add(cartao(p, "card_top5", pos10, med("Participação dos 5 Maiores Produtos"),
+                  "KPI 10 · 5 maiores produtos"), "cartao")
+    pg.add(cartao(p, "card_kpi05", pos05, med("Desconto Total"), "KPI 05 · Desconto total (US$)"), "cartao")
+    pg.add(cartao(p, "card_desconto", pos_taxa, med("Taxa de Desconto"), "Taxa de desconto (apoio ao KPI 05)"),
+           "cartao")
+    meia = (AREA_L - ESPACO) // 2
+    altura = 262
+    pg.add(visual(p, "barra_categoria", "clusteredBarChart", (AREA_X, GRAF_Y, meia, altura),
+                  {"Category": [(CATEGORIA, "Categoria"), (SUBCATEGORIA, "Subcategoria"), (PRODUTO, "Produto")],
+                   "Y": [(med("Participação na Receita (Categoria)"), "Participação na receita")]},
+                  "KPI 08 · Participação na receita: categoria → subcategoria → produto",
+                  "Use ↓ para detalhar; clique numa barra para filtrar a página",
+                  objects=rotulos_dados(), ordenar=(med("Participação na Receita (Categoria)"), "Descending")),
+           "grafico")
+    pg.add(visual(p, "barra_top5", "clusteredBarChart", (AREA_X + meia + ESPACO, GRAF_Y, AREA_L - meia - ESPACO, altura),
+                  {"Category": [(PRODUTO, "Produto")], "Y": [(med("Receita dos 5 Maiores Produtos"), "Receita líquida")]},
+                  "Os 5 produtos de maior receita (base do KPI 10, US$)",
+                  "Todos são versões da bicicleta Mountain-200",
+                  # nomes de produto longos: o eixo pode ocupar até metade da largura do visual
+                  objects={**rotulos_dados("1000000D", 2),
+                           "categoryAxis": [estado({"maxMarginFactor": num(50)})]},
+                  ordenar=(med("Receita dos 5 Maiores Produtos"), "Descending")), "grafico")
+    y = GRAF_Y + altura + ESPACO
+    pg.add(visual(p, "matriz_categorias", "pivotTable", (AREA_X, y, AREA_L, FIM_Y - y),
+                  {"Rows": [(CATEGORIA, "Categoria"), (SUBCATEGORIA, "Subcategoria")],
+                   "Values": [(med("Receita Líquida"), "Receita (US$)"),
+                              (med("Participação na Receita (Categoria)"), "Participação (KPI 08)"),
+                              (med("Itens Vendidos"), "Itens"),
+                              (med("Desconto Total"), "Desconto (US$)"),
+                              (med("Taxa de Desconto"), "Taxa de desconto")]},
+                  "Categorias e subcategorias: clique em + para expandir",
+                  ordenar=(med("Receita Líquida"), "Descending")), "grafico")
+    coluna_leitura(
+        pg,
+        ["Bicicletas geram 86,17% da receita; vestuário e acessórios estão em 74,82% dos pedidos, mas somam 3,09%.",
+         "Os 5 maiores produtos, todos da linha Mountain-200, concentram 17,28% da receita (KPI 10); dentro de "
+         "Bikes, 20,05%.",
+         "Descontos são raros: 0,48% da receita bruta, em 2,71% dos itens; bicicletas recebem 93,77% do valor."],
+        "Proteger a disponibilidade da Mountain-200 e usar vestuário e acessórios como venda complementar.",
+        "Sem custo e margem, não se sabe se as bicicletas são as mais lucrativas.",
+        "O filtro de categoria vale só aqui. No KPI 08, ↓ desce a subcategoria e produto; clique em Bikes: o "
+        "KPI 10 vai a 20,05%.",
+    )
+    return pg
+
+
+def pagina_territorios() -> Pagina:
+    pg = Pagina(4, "territorios_clientes", "4. Territórios e clientes", "onde e para quem a empresa vende?")
+    p = pg.slug
+    estrutura_comum(pg)
+    meia = (AREA_L - ESPACO) // 2
+    direita, largura_direita = AREA_X + meia + ESPACO, AREA_L - meia - ESPACO
+    alto, alto_barra = 308, 146
+    pg.add(visual(p, "barra_territorio", "clusteredBarChart", (AREA_X, KPI_Y, meia, alto),
+                  {"Category": [(GRUPO, "Grupo de territórios"), (TERRITORIO, "Território")],
+                   "Y": [(med("Participação na Receita (Território)"), "Participação na receita")]},
+                  "KPI 09 · Participação na receita: grupo → território",
+                  "Use ↓ para ver os territórios; a tabela abaixo mostra os dez",
+                  objects=rotulos_dados(), ordenar=(med("Participação na Receita (Território)"), "Descending")),
+           "grafico")
+    # A pizza da versão anterior virou barras: comparar comprimentos é mais preciso que comparar ângulos.
+    pg.add(visual(p, "barra_tipo_cliente", "clusteredBarChart", (direita, KPI_Y, largura_direita, alto_barra),
+                  {"Category": [(TIPO_CLIENTE, "Tipo de cliente")], "Y": [(med("Receita Líquida"), "Receita líquida")]},
+                  "Receita líquida por tipo de cliente (US$)",
+                  objects=rotulos_dados("1000000D", 2), ordenar=(med("Receita Líquida"), "Descending")), "grafico")
+    y_tabela = KPI_Y + alto_barra + ESPACO
+    pg.add(visual(p, "tabela_tipo_cliente", "tableEx", (direita, y_tabela, largura_direita, KPI_Y + alto - y_tabela),
+                  {"Values": [(TIPO_CLIENTE, "Tipo"), (med("Clientes Distintos"), "Clientes"),
+                              (med("Ticket Médio"), "Ticket (US$)"), (med("Receita Líquida"), "Receita (US$)")]},
+                  "Lojas (revendedores) e pessoas físicas",
+                  objects=fonte_tabela(9), ordenar=(med("Receita Líquida"), "Descending")), "grafico")
+    y = KPI_Y + alto + ESPACO
+    pg.add(visual(p, "tabela_territorios", "tableEx", (AREA_X, y, AREA_L, FIM_Y - y),
+                  {"Values": [(TERRITORIO, "Território"), (GRUPO, "Grupo"),
+                              (med("Receita Líquida"), "Receita (US$)"),
+                              (med("Participação na Receita (Território)"), "Participação (KPI 09)"),
+                              (med("Total de Pedidos"), "Pedidos"), (med("Ticket Médio"), "Ticket médio (US$)"),
+                              (med("Clientes Distintos"), "Clientes")]},
+                  "Os dez territórios: receita, participação, pedidos, ticket médio e clientes",
+                  objects=fonte_tabela(9), ordenar=(med("Receita Líquida"), "Descending")), "grafico")
+    coluna_leitura(
+        pg,
+        ["A América do Norte concentra 72,24% da receita. Southwest lidera com 22,02% (KPI 09); Germany tem 4,47%.",
+         "635 lojas (3,32% dos clientes) geram 73,27% da receita, com ticket de US$ 21.147,58; pessoas físicas, "
+         "US$ 1.061,45.",
+         "Central, Northeast e Southeast vendem quase só para lojas; na Australia, 85% da receita vem de pessoas "
+         "físicas."],
+        "Retenção e gestão de contas para as lojas; volume e recompra onde predominam pessoas físicas.",
+        "A base não traz população, lojas ou investimento por território.",
+        "No KPI 09, ↓ vai do grupo aos territórios. Clique em Loja ou Pessoa para filtrar a página.",
+    )
+    return pg
+
+
+PAGINAS = (pagina_visao_executiva, pagina_evolucao, pagina_produtos, pagina_territorios)
+
+
+# ---- Fundos das páginas ----------------------------------------------------------
+
+def desenhar_fundo(pg: Pagina) -> bytes:
+    """Desenha o fundo da página (PNG) com os painéis nas posições dos visuais.
+    A especificação das formas vai gravada no próprio PNG (texto 'gerador'): é ela que o
+    gerador compara para saber se o fundo mudou, independentemente da versão do Pillow."""
+    try:
+        from PIL import Image, ImageDraw
+        from PIL.PngImagePlugin import PngInfo
+    except ImportError:
+        sys.exit("O gerador desenha os fundos das páginas com a biblioteca Pillow. "
+                 "Instale-a com:  python -m pip install pillow")
+    e = ESCALA_FUNDO
+    img = Image.new("RGB", (LARGURA * e, ALTURA * e), FUNDO_PAGINA)
+    d = ImageDraw.Draw(img)
+    for x, y, w, h, preenchimento, borda, raio in pg.formas:
+        d.rounded_rectangle((x * e, y * e, (x + w) * e - 1, (y + h) * e - 1), radius=raio * e,
+                            fill=preenchimento, outline=borda, width=e if borda else 0)
+    info = PngInfo()
+    info.add_text("gerador", especificacao_fundo(pg))
+    saida = io.BytesIO()
+    img.save(saida, "PNG", pnginfo=info, compress_level=9)
+    return saida.getvalue()
+
+
+def especificacao_fundo(pg: Pagina) -> str:
+    return json.dumps({"versao": 1, "escala": ESCALA_FUNDO, "tamanho": [LARGURA, ALTURA],
+                       "fundo": FUNDO_PAGINA, "formas": pg.formas}, ensure_ascii=True, separators=(",", ":"))
+
+
+def texto_png(dados: bytes, chave: bytes = b"gerador") -> str | None:
+    """Lê um bloco de texto (tEXt) de um PNG sem bibliotecas externas."""
+    pos = 8
+    while pos + 8 <= len(dados):
+        tamanho = int.from_bytes(dados[pos:pos + 4], "big")
+        tipo = dados[pos + 4:pos + 8]
+        if tipo == b"tEXt":
+            nome, _, valor = dados[pos + 8:pos + 8 + tamanho].partition(b"\0")
+            if nome == chave:
+                return valor.decode("latin-1")
+        pos += 12 + tamanho
+    return None
 
 
 def gerar_relatorio() -> None:
     d = PASTA_RELATORIO / "definition"
+    paginas = [f() for f in PAGINAS]
     adicionar(PASTA_RELATORIO / "definition.pbir", json_texto({
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/1.0.0/schema.json",
         "version": "4.0",
         "datasetReference": {"byPath": {"path": f"../{NOME}.SemanticModel"}},
     }))
     adicionar(d / "version.json", json_texto({"$schema": S + "versionMetadata/1.0.0/schema.json", "version": "2.0.0"}))
+    imagens = [LOGO] + [pg.fundo for pg in paginas]
     adicionar(d / "report.json", json_texto({
         "$schema": SCHEMA_REPORT,
         "themeCollection": {
@@ -643,23 +1077,33 @@ def gerar_relatorio() -> None:
             {"name": "SharedResources", "type": "SharedResources",
              "items": [{"name": TEMA_BASE, "path": f"BaseThemes/{TEMA_BASE}.json", "type": "BaseTheme"}]},
             {"name": "RegisteredResources", "type": "RegisteredResources",
-             "items": [{"name": TEMA_PROPRIO, "path": TEMA_PROPRIO, "type": "CustomTheme"}]},
+             "items": [{"name": TEMA_PROPRIO, "path": TEMA_PROPRIO, "type": "CustomTheme"}]
+                      + [{"name": i, "path": i, "type": "Image"} for i in imagens]},
         ],
         "settings": {"useStylableVisualContainerHeader": True, "allowChangeFilterTypes": True, "useEnhancedTooltips": True},
     }))
-    adicionar(PASTA_RELATORIO / "StaticResources" / "RegisteredResources" / TEMA_PROPRIO, json_texto(TEMA))
-    nomes = []
-    for titulo, p, visuais in (pagina_visao_executiva(), pagina_evolucao(), pagina_produtos(), pagina_territorios()):
-        nome = tag("page", p)[:20]
-        nomes.append(nome)
-        adicionar(d / "pages" / nome / "page.json", json_texto({
-            "$schema": SCHEMA_PAGE, "name": nome, "displayName": titulo, "displayOption": "FitToPage",
+    adicionar(RECURSOS / TEMA_PROPRIO, json_texto(TEMA))
+    for pg in paginas:
+        # Fundo da página: cor + imagem. A imagem tem a mesma proporção da tela (16:9), então
+        # 'Fit' a ajusta exatamente ao canvas, sem distorcer. Sem a cor, o Desktop não aplicou a imagem.
+        fundo = {"color": solido(FUNDO_PAGINA),
+                 "image": {"image": {"name": texto(pg.fundo), "url": recurso(pg.fundo), "scaling": texto("Fit")}},
+                 "transparency": num(0)}
+        dados = {
+            "$schema": SCHEMA_PAGE, "name": pg.nome, "displayName": pg.titulo, "displayOption": "FitToPage",
             "height": ALTURA, "width": LARGURA,
-        }))
-        for v in visuais:
-            adicionar(d / "pages" / nome / "visuals" / v["name"] / "visual.json", json_texto(v))
+            "objects": {"background": [estado(fundo)], "outspace": [estado({"color": solido(FUNDO_PAGINA)})]},
+        }
+        if pg.interacoes:
+            dados["visualInteractions"] = pg.interacoes
+        adicionar(d / "pages" / pg.nome / "page.json", json_texto(dados))
+        for v in pg.visuais:
+            adicionar(d / "pages" / pg.nome / "visuals" / v["name"] / "visual.json", json_texto(v))
+        adicionar(RECURSOS / pg.fundo, desenhar_fundo(pg))
+    # O arquivo abre na página executiva (página 1), sem filtros.
     adicionar(d / "pages" / "pages.json", json_texto({
-        "$schema": S + "pagesMetadata/1.0.0/schema.json", "pageOrder": nomes, "activePageName": nomes[0],
+        "$schema": SCHEMA_PAGINAS, "pageOrder": [pg.nome for pg in paginas],
+        "activePageName": paginas[0].nome,
     }))
 
 
@@ -677,20 +1121,26 @@ def gerar_pbip() -> None:
 # =============================================================================
 
 def preservado(caminho: Path) -> bool:
-    """Arquivos que o gerador não controla: cache local do Desktop e tema base do Power BI."""
+    """Arquivos que o gerador não controla: cache local do Desktop, tema base e logotipo."""
     partes = caminho.parts
-    return ".pbi" in partes or ("StaticResources" in partes and "SharedResources" in partes)
+    return (".pbi" in partes or ("StaticResources" in partes and "SharedResources" in partes)
+            or ("RegisteredResources" in partes and caminho.name == LOGO))
+
+
+def igual(caminho: Path, conteudo: str | bytes) -> bool:
+    if isinstance(conteudo, str):
+        return caminho.read_text(encoding="utf-8") == conteudo
+    atual = caminho.read_bytes()
+    if caminho.suffix == ".png":
+        return texto_png(atual) is not None and texto_png(atual) == texto_png(conteudo)
+    return atual == conteudo
 
 
 def gravar(sobrescrever: bool) -> None:
-    tema_base = PASTA_RELATORIO / "StaticResources" / "SharedResources" / "BaseThemes" / f"{TEMA_BASE}.json"
-    if not tema_base.exists():
-        sys.exit(f"Tema base ausente: {tema_base.relative_to(RAIZ)}. Restaure-o pelo Git "
-                 "(git checkout -- powerbi) ou copie-o da pasta BaseThemes da instalação do Power BI Desktop.")
+    alterados = sorted(p for p in ARQUIVOS if p.exists() and not igual(p, ARQUIVOS[p]))
     existentes = {p for pasta in (PASTA_MODELO, PASTA_RELATORIO) if pasta.exists()
                   for p in pasta.rglob("*") if p.is_file() and not preservado(p.relative_to(pasta))}
     existentes |= {p for p in (RAIZ / f"{NOME}.pbip", ARQUIVO_DAX) if p.exists()}
-    alterados = sorted(p for p in ARQUIVOS if p.exists() and p.read_text(encoding="utf-8") != ARQUIVOS[p])
     extras = sorted(existentes - set(ARQUIVOS))
     novos = [p for p in ARQUIVOS if not p.exists()]
     if not (alterados or extras or novos):
@@ -707,8 +1157,12 @@ def gravar(sobrescrever: bool) -> None:
     for p in extras:
         p.unlink()
     for p, conteudo in ARQUIVOS.items():
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(conteudo, encoding="utf-8", newline="\n")
+        if p in alterados or p in novos:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            if isinstance(conteudo, bytes):
+                p.write_bytes(conteudo)
+            else:
+                p.write_text(conteudo, encoding="utf-8", newline="\n")
     for pasta in (PASTA_MODELO, PASTA_RELATORIO):
         for sub in sorted((s for s in pasta.rglob("*") if s.is_dir()), key=lambda s: len(s.parts), reverse=True):
             if not any(sub.iterdir()):
@@ -716,7 +1170,18 @@ def gravar(sobrescrever: bool) -> None:
     print(f"Projeto gravado: {len(novos)} arquivos novos, {len(alterados)} substituídos, {len(extras)} removidos.")
 
 
+def conferir_entradas() -> None:
+    """O tema base e o logotipo são entradas do projeto: precisam existir antes de gerar."""
+    tema_base = PASTA_RELATORIO / "StaticResources" / "SharedResources" / "BaseThemes" / f"{TEMA_BASE}.json"
+    if not tema_base.exists():
+        sys.exit(f"Tema base ausente: {tema_base.relative_to(RAIZ)}. Restaure-o pelo Git "
+                 "(git checkout -- powerbi) ou copie-o da pasta BaseThemes da instalação do Power BI Desktop.")
+    if not (RECURSOS / LOGO).exists():
+        sys.exit(f"Logotipo ausente: {(RECURSOS / LOGO).relative_to(RAIZ)}. Restaure-o pelo Git (git checkout -- powerbi).")
+
+
 if __name__ == "__main__":
+    conferir_entradas()
     gerar_modelo()
     gerar_dax()
     gerar_relatorio()

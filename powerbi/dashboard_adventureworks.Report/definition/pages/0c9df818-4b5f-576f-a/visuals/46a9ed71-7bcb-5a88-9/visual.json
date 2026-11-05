@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "46a9ed71-7bcb-5a88-9",
   "position": {
-    "x": 652,
-    "y": 82,
+    "x": 24,
+    "y": 486,
     "z": 0,
-    "height": 68,
-    "width": 220
+    "height": 56,
+    "width": 200
   },
   "visual": {
     "visualType": "slicer",
@@ -26,13 +26,13 @@
                 }
               },
               "queryRef": "dim_product.category_name",
-              "displayName": "Categoria"
+              "displayName": "Categoria",
+              "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "data": [
         {
@@ -46,12 +46,13 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
       ]
     },
-    "syncGroup": {
-      "groupName": "categoria",
-      "fieldChanges": true,
-      "filterChanges": true
-    }
+    "drillFilterOtherVisuals": true
   }
 }
