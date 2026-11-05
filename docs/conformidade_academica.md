@@ -49,7 +49,7 @@ Legenda da coluna "Situação": **Atendido e validado** (executado ou conferido)
 | 3 | Dashboard no Power BI com identidade visual | projeto `powerbi/dashboard_adventureworks.pbip`: 4 páginas, 37 visuais, tema próprio | as 4 páginas exibidas com os dados do DW no Power BI Desktop (`docs/prints/dashboard_*.png`) | Atendido e validado |
 | 4 | Interatividade | segmentadores sincronizados entre páginas, filtragem cruzada, matriz expansível | definição validada; os cliques ainda não foram testados no Desktop | Implementado, não validado |
 | 5 | Insights, decisões e storytelling | `docs/storytelling.md` | números conferidos em SQL e DAX | Atendido |
-| 6 | Arquivo `.pbix` com os dados, que abre sem o banco | `powerbi/dashboard_adventureworks.pbix` | — | Pendente: salvar no Desktop e testar sem conexão (`powerbi/README.md`, seção 4) |
+| 6 | Arquivo `.pbix` com os dados, que abre sem o banco | `powerbi/dashboard_adventureworks.pbix` | salvo em 05/11/2026; aberto com o PostgreSQL desligado: 6 tabelas importadas, 121.317 itens, 10 KPIs iguais ao SQL (`powerbi/README.md`, seção 6) | Atendido e validado |
 | 7 | Apresentação e arguição individual | roteiro em `docs/storytelling.md`; estudo em `docs/guia_de_estudo.md` | — | Material pronto; a apresentação é feita pelo aluno |
 
 Não são exigidos no Trabalho B: artigo e link do GitHub dentro do `.pbix`.
@@ -66,8 +66,7 @@ Não são exigidos no Trabalho B: artigo e link do GitHub dentro do `.pbix`.
 
 ## 5. O que falta
 
-1. Gerar o `.pbix` com os dados e testá-lo sem conexão ao banco (`powerbi/README.md`, seção 4), antes de 25/11/2026.
-2. Testar segmentadores e filtros cruzados no Power BI Desktop.
-3. Exportar a figura do Star Schema no dbdiagram.io a partir de `docs/star_schema.dbml`, salvando-a como `docs/prints/00_star_schema.png`.
-4. Enviar os commits ao GitHub, tornar o repositório público e conferir o link.
-5. Escrever o artigo do Trabalho A no template da UniSales, antes de 01/12/2026.
+1. Testar segmentadores e filtros cruzados no `.pbix`, no Power BI Desktop.
+2. Exportar a figura do Star Schema no dbdiagram.io a partir de `docs/star_schema.dbml`, salvando-a como `docs/prints/00_star_schema.png`.
+3. Enviar os commits ao GitHub, tornar o repositório público e conferir o link.
+4. Escrever o artigo do Trabalho A no template da UniSales, antes de 01/12/2026.

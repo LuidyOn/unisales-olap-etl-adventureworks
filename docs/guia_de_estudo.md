@@ -34,6 +34,7 @@ Roteiro para entender e defender os dois trabalhos. Ordem sugerida de estudo:
 | `docs/star_schema.dbml` | diagrama do Star Schema para o dbdiagram.io | as 4 setas são as chaves estrangeiras da fato |
 | `powerbi/gerar_projeto_pbip.py` | escreve o projeto Power BI a partir de listas: tabelas, relacionamentos, medidas e páginas | seção 3.3 |
 | `powerbi/dashboard_adventureworks.pbip` e as pastas `.SemanticModel` e `.Report` | o projeto Power BI gerado (modelo em TMDL, relatório em PBIR) | o `.pbix` de entrega é salvo a partir dele |
+| `powerbi/dashboard_adventureworks.pbix` | o dashboard de entrega, com os dados do DW já importados | abre sem o banco; o `.pbix` e o projeto PBIP não se sincronizam |
 | `powerbi/medidas_adventureworks.dax` | as 16 medidas em texto | para ler e citar as fórmulas |
 | `powerbi/conferencia_adventureworks.sql` | o valor esperado de cada visual, em SQL | prova de que o dashboard bate com o banco |
 | `docs/*.md` | documentação técnica, dicionário, KPIs, evidências, storytelling e requisitos | ver a tabela "Documentação" do README |

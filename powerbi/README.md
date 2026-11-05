@@ -2,21 +2,21 @@
 
 **Entrega no AVA:** o arquivo `dashboard_adventureworks.pbix`, com os dados já importados, mais a apresentação individual, até 25/11/2026, 18h. O `.pbix` precisa abrir com os dados mesmo sem acesso ao banco. Não há artigo nem link do GitHub no `.pbix`.
 
-Esta pasta contém o dashboard como **projeto Power BI (PBIP)**: o modelo semântico em TMDL e o relatório em PBIR, formatos oficiais que o Power BI Desktop abre diretamente. O `.pbix` de entrega é gerado a partir dele no Desktop (seção 4).
+Esta pasta contém o dashboard como **projeto Power BI (PBIP)**: o modelo semântico em TMDL e o relatório em PBIR, formatos oficiais que o Power BI Desktop abre diretamente. O `.pbix` de entrega, nesta mesma pasta, foi gerado a partir dele no Desktop (seção 4).
 
 **Situação em 05/11/2026:**
 
 - O modelo carrega no Power BI Desktop 2.157 sem erros.
 - As medidas batem com o SQL: 66 comparações, nenhuma divergência.
 - As quatro páginas já foram exibidas com os dados do DW (seção 6).
-- **Conexão confirmada em 05/11/2026.** O Power BI Desktop, com o projeto real, alcançou o PostgreSQL em `localhost:5433` usando as credenciais guardadas e parou na janela "Suporte a Criptografia", que só o usuário pode confirmar.
-- **Falta gerar o `.pbix`.** É preciso clicar em OK nessa janela, terminar a atualização e salvar o arquivo (seção 4).
+- **`.pbix` salvo em 05/11/2026**, com as 6 tabelas importadas. Com o PostgreSQL do projeto desligado, ele abre com os dados e os 10 KPIs iguais ao SQL (seção 6).
 
 ## 1. Estrutura
 
 ```
 powerbi/
-|-- dashboard_adventureworks.pbip                # abrir este arquivo no Power BI Desktop
+|-- dashboard_adventureworks.pbix                # entrega: o dashboard com os dados importados (abre sem o banco)
+|-- dashboard_adventureworks.pbip                # projeto: abrir no Power BI Desktop para atualizar e gerar o .pbix
 |-- dashboard_adventureworks.SemanticModel/      # modelo semântico (TMDL)
 |   |-- definition.pbism
 |   `-- definition/ database, model, expressions, relationships, cultures/, tables/*.tmdl
@@ -107,7 +107,7 @@ Volte todos os segmentadores para "Todos" antes de salvar.
 
 **Salvar**
 
-9. Arquivo > **Salvar como** > tipo "Arquivos do Power BI (*.pbix)" > `powerbi/dashboard_adventureworks.pbix`.
+9. Arquivo > **Salvar como** > tipo "Arquivos do Power BI (*.pbix)" > `powerbi/dashboard_adventureworks.pbix`. Confira o tipo: salvo como projeto (`*.pbip`), o Desktop cria as pastas `dashboard_adventureworks.pbix.Report` e `dashboard_adventureworks.pbix.SemanticModel`, uma segunda cópia do projeto que não deve ir para o Git.
 
 **Testar sem conexão**
 
@@ -148,7 +148,7 @@ Há dois caminhos; use um ou outro:
 
 O gerador protege as edições feitas no Desktop. Antes de gravar, ele compara os arquivos existentes com o que produziria. Se encontrar diferenças, lista os arquivos "alterados" e "extras" e termina sem mudar nada. Para substituir mesmo assim, descartando as edições, use `--sobrescrever`. O cache local do Desktop (pastas `.pbi`, ignoradas pelo Git) e o tema base nunca são alterados pelo gerador.
 
-**Salvar o `.pbix` (passo 9) não altera os arquivos do projeto.** Se você editar algo no Desktop depois de gerar o `.pbix`, salve de novo como `.pbix` para que a entrega reflita a edição.
+**O `.pbix` e o projeto PBIP não se sincronizam.** Salvar o `.pbix` (passo 9) não altera os arquivos do projeto, e uma edição feita depois no `.pbix` também não. Se você editar o projeto no Desktop, salve de novo como `.pbix` para que a entrega reflita a edição.
 
 ## 6. Validações realizadas
 
@@ -169,7 +169,9 @@ Conexão (04/11/2026): o Windows conecta ao PostgreSQL acadêmico em `127.0.0.1:
 
 Desktop com o projeto real (05/11/2026): o Docker estava desligado quando o aluno recebeu "conexão recusada". Com o PostgreSQL de volta em `localhost:5433`, a importação de `dim_territory` disparada pelo motor do Desktop passou pelas credenciais e chegou ao servidor. Ela parou na janela "Suporte a Criptografia"; o Desktop foi fechado sem salvar.
 
-Não validado: a importação completa das 6 tabelas, o `.pbix` salvo, os cliques de interação e a abertura sem conexão. Esses testes correspondem aos passos 3 a 12 da seção 4.
+`.pbix` de entrega (05/11/2026): `dashboard_adventureworks.pbix`, com 2.876.712 bytes, é um pacote PBIX íntegro, com o relatório em PBIR e o modelo com os dados. Uma cópia foi aberta no Desktop com o PostgreSQL do projeto desligado e a porta 5433 fechada. As 6 tabelas estavam em modo Importação com dados (121.317 itens na fato) e as 16 medidas estavam sem erro. Os 10 KPIs saíram iguais ao SQL, e a página aberta exibiu os dados. Nenhuma senha do `.env` aparece no arquivo. O aluno também abriu o `.pbix` sem o banco e viu os dados.
+
+Não validado no `.pbix`: os cliques de interação do passo 8 da seção 4.
 
 ## 7. Conferência SQL × DAX no arquivo final
 

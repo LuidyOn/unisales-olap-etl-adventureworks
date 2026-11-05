@@ -98,7 +98,7 @@ No Git Bash, prefixe os comandos `docker compose exec` com `MSYS_NO_PATHCONV=1`,
 
 ## Dashboard Power BI
 
-Com o ambiente no ar, abra `powerbi/dashboard_adventureworks.pbip` no Power BI Desktop e clique em Atualizar. Informe o usuário e a senha do PostgreSQL e confirme a conexão sem criptografia, porque o PostgreSQL local não usa SSL. Depois, salve como `powerbi/dashboard_adventureworks.pbix`. O `.pbix` guarda os dados importados e abre sem o banco. O passo a passo, com o teste sem conexão, está em `powerbi/README.md`.
+O arquivo de entrega é `powerbi/dashboard_adventureworks.pbix`. Ele guarda os dados importados e abre sem o banco: basta o Power BI Desktop. Para gerá-lo de novo, com o ambiente no ar, abra `powerbi/dashboard_adventureworks.pbip` no Power BI Desktop e clique em Atualizar. Informe o usuário e a senha do PostgreSQL e confirme a conexão sem criptografia, porque o PostgreSQL local não usa SSL. Depois, salve como `powerbi/dashboard_adventureworks.pbix`, com o tipo `.pbix`. O passo a passo, com o teste sem conexão, está em `powerbi/README.md`.
 
 ## Situação e limitações
 
@@ -108,11 +108,11 @@ Com o ambiente no ar, abra `powerbi/dashboard_adventureworks.pbip` no Power BI D
 - DW com 121.317 itens, igual à origem, sem linhas órfãs ou duplicadas;
 - os 10 KPIs em SQL;
 - as medidas do Power BI, iguais ao SQL;
-- as quatro páginas do dashboard exibidas com dados no Power BI Desktop.
+- as quatro páginas do dashboard exibidas com dados no Power BI Desktop;
+- o `.pbix` de entrega, salvo em 05/11/2026 com os dados importados, aberto com o PostgreSQL desligado.
 
 **Falta:**
 
-- salvar o `.pbix` final no Power BI Desktop, que exige digitar a senha do banco;
 - exportar a figura do Star Schema no dbdiagram.io;
 - tornar o repositório público;
 - escrever o artigo no template da UniSales.
