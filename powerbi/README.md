@@ -4,12 +4,13 @@
 
 Esta pasta contém o dashboard como **projeto Power BI (PBIP)**: o modelo semântico em TMDL e o relatório em PBIR, formatos oficiais que o Power BI Desktop abre diretamente. O `.pbix` de entrega é gerado a partir dele no Desktop (seção 4).
 
-**Situação em 04/11/2026:**
+**Situação em 05/11/2026:**
 
 - O modelo carrega no Power BI Desktop 2.157 sem erros.
 - As medidas batem com o SQL: 66 comparações, nenhuma divergência.
 - As quatro páginas já foram exibidas com os dados do DW (seção 6).
-- **Falta gerar o `.pbix`.** O Desktop só importa os dados depois que alguém digita a senha do banco na janela de credenciais, e isso cabe ao aluno (seção 4).
+- **Conexão confirmada em 05/11/2026.** O Power BI Desktop, com o projeto real, alcançou o PostgreSQL em `localhost:5433` usando as credenciais guardadas e parou na janela "Suporte a Criptografia", que só o usuário pode confirmar.
+- **Falta gerar o `.pbix`.** É preciso clicar em OK nessa janela, terminar a atualização e salvar o arquivo (seção 4).
 
 ## 1. Estrutura
 
@@ -63,23 +64,36 @@ Tela de 1280 × 720. Todas as páginas seguem o mesmo layout:
 
 ## 4. Como gerar o `.pbix` de entrega
 
-São cerca de dez cliques, feitos uma única vez no computador onde o Docker roda.
+Conexão conferida neste computador em 05/11/2026:
+
+| Item | Valor |
+|------|-------|
+| Arquivo a abrir | `powerbi/dashboard_adventureworks.pbip` |
+| Servidor | `localhost:5433`; é a porta `POSTGRES_PORT` do `.env` e o PostgreSQL do Docker (o PostgreSQL na 5432 é de outro projeto) |
+| Banco | `Adventureworks` |
+| Autenticação | **Banco de dados**, com o usuário `POSTGRES_USER` e a senha `POSTGRES_PASSWORD` do arquivo `.env` |
+| Tabelas importadas | 6: `dim_date`, `dim_product`, `dim_customer`, `dim_territory`, `fact_sales`, `etl_control` |
 
 **Preparar**
 
-1. Suba o ambiente com `docker compose up -d` e espere o PostgreSQL ficar "healthy" em `docker compose ps`. O DW já está carregado.
-2. Dê dois cliques em `powerbi/dashboard_adventureworks.pbip`. Use o Power BI Desktop 2.157 ou superior; se PBIP, TMDL e PBIR aparecerem em "Recursos em versão prévia", habilite-os.
+1. Abra o Docker Desktop e, na pasta do projeto, execute `docker compose up -d`. Espere `docker compose ps` mostrar o `postgres` como "healthy" em `127.0.0.1:5433->5432/tcp`. O DW já está carregado no volume do Docker; não é preciso executar a DAG de novo.
+2. Dê dois cliques em `powerbi/dashboard_adventureworks.pbip`.
+
+Se o servidor do PostgreSQL mudar, ajuste em Página Inicial > Transformar dados > Editar parâmetros > `PostgresServidor`.
 
 **Importar os dados**
 
-3. Clique em **Página Inicial > Atualizar**.
-4. Na janela "Banco de dados PostgreSQL", escolha **Banco de dados** e informe o usuário e a senha do `.env` (`POSTGRES_USER` e `POSTGRES_PASSWORD`). Clique em **Conectar**. A senha fica só nas configurações do Power BI no computador; ela não vai para o `.pbix` nem para o repositório.
-5. O PostgreSQL do Docker não usa SSL. Se o Desktop avisar que não conseguiu uma conexão criptografada, clique em **OK** para conectar sem criptografia. Se não aparecer esse aviso e a conexão falhar, desmarque "Criptografar conexões" em Arquivo > Opções e configurações > Configurações da fonte de dados > Editar permissões.
+3. Página Inicial > **Atualizar**.
+4. Se o Desktop pedir credenciais, escolha **Banco de dados** e informe `POSTGRES_USER` e `POSTGRES_PASSWORD` do `.env`. A senha fica guardada só nas configurações do Power BI deste computador; ela não vai para o `.pbix` nem para o Git.
+5. Na janela **"Suporte a Criptografia"** ("Não foi possível conectar-se à fonte de dados usando uma conexão criptografada..."), clique em **OK**. O PostgreSQL local do Docker não tem SSL; essa confirmação vale só para a fonte `localhost:5433`. Não desative a criptografia de outras fontes.
+6. Espere a janela de atualização terminar as 6 tabelas.
+
+Se aparecer "Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente", o PostgreSQL não está rodando na porta 5433. Volte ao passo 1.
 
 **Conferir**
 
-6. Confira os cartões da página 1 sem filtros: 109,85 Mi; 31.465; 274.914; 3.491,07; 527,51 Mil; 19.119.
-7. Teste a interatividade com os valores esperados (todos calculados em SQL):
+7. Página 1, sem filtros: 109,85 Mi; 31.465; 274.914; 3.491,07; 527,51 Mil; 19.119.
+8. Percorra as 4 páginas e teste a interatividade com os valores esperados, todos calculados em SQL:
 
 | Ação | Resultado esperado |
 |------|--------------------|
@@ -89,27 +103,41 @@ São cerca de dez cliques, feitos uma única vez no computador onde o Docker rod
 | Página 3, com os segmentadores em "Todos", clicar em "Bikes" no KPI 08 | matriz e taxa de desconto (0,52%) passam a considerar só bicicletas; cartão do KPI 10 = 20,05% |
 | Página 4, Grupo = Europe | KPI 09: United Kingdom 38,67%, France 36,55%, Germany 24,78% |
 
-Limpe os segmentadores (todos em "Todos") antes de salvar.
+Volte todos os segmentadores para "Todos" antes de salvar.
 
 **Salvar**
 
-8. Arquivo > **Salvar como** > tipo "Arquivos do Power BI (*.pbix)" > `powerbi/dashboard_adventureworks.pbix`.
+9. Arquivo > **Salvar como** > tipo "Arquivos do Power BI (*.pbix)" > `powerbi/dashboard_adventureworks.pbix`.
 
 **Testar sem conexão**
 
-9. Feche o Desktop. Pare apenas o ambiente do projeto com `docker compose stop`, que não afeta outros bancos do computador.
-10. Abra o `.pbix`, sem clicar em Atualizar, e percorra as 4 páginas e os segmentadores. Os números devem aparecer normalmente.
-11. Volte o ambiente com `docker compose start`.
+10. Feche o Desktop. Pare o ambiente do projeto com `docker compose stop`; outros bancos do computador não são afetados.
+11. Abra o `.pbix` **sem clicar em Atualizar**. Percorra as 4 páginas e os segmentadores: números, gráficos e interações devem funcionar, porque os dados estão dentro do arquivo. Só uma nova atualização precisaria do PostgreSQL.
+12. Confira o arquivo no PowerShell. O tamanho deve ser maior que zero, na casa de poucos megabytes, e a data deve ser a do salvamento.
 
-**Versionar**
+    ```powershell
+    Get-Item powerbi\dashboard_adventureworks.pbix | Select-Object Name, Length, LastWriteTime
+    ```
 
-12. Faça o commit do `.pbix`. Ele contém os dados fictícios do AdventureWorks e o endereço `localhost:5433`, mas nenhuma senha.
+13. Volte o ambiente com `docker compose start`.
 
-**Cuidados:**
+**Enviar ao GitHub**
 
-- **Porta diferente.** Se o PostgreSQL estiver em outra porta, mude-a em Página Inicial > Transformar dados > Editar parâmetros > `PostgresServidor` antes do passo 3.
-- **Caminho curto.** O Windows limita caminhos a 260 caracteres. Neste repositório o caminho mais longo fica perto de 200 caracteres a partir de `C:\Users\<usuário>\Workspace\Códigos\Github\`; clones em pastas muito profundas podem passar do limite.
-- **Cargas novas.** O Airflow atualiza o PostgreSQL, não o `.pbix`. Uma carga nova só aparece depois de Atualizar no Desktop e salvar de novo.
+O `.pbix` não é enviado sozinho; ele não está no `.gitignore`.
+
+```bash
+git add powerbi/dashboard_adventureworks.pbix
+git commit -m "Adiciona o dashboard Power BI com os dados importados"
+git push
+```
+
+O GitHub recusa arquivos acima de 100 MB e avisa acima de 50 MB. Se o arquivo passar disso, use Git LFS ou entregue o `.pbix` só pelo AVA. O `.pbix` leva os dados importados (AdventureWorks, fictícios) e o endereço `localhost:5433`, mas nenhuma senha.
+
+**Em outro computador.** Para apresentar ou editar o `.pbix` basta o Power BI Desktop; não é preciso Docker. Para atualizar os dados, é preciso subir o PostgreSQL e o DW nesse computador (README principal, "Como executar") e informar as credenciais na primeira atualização.
+
+**Caminho curto.** O Windows limita caminhos a 260 caracteres. Neste repositório o caminho mais longo fica perto de 200 caracteres a partir de `C:\Users\<usuário>\Workspace\Códigos\Github\`.
+
+**Cargas novas.** O Airflow atualiza o PostgreSQL, não o `.pbix`. Uma carga nova só aparece depois de Atualizar no Desktop e salvar de novo.
 
 ## 5. Como alterar o dashboard
 
@@ -120,7 +148,7 @@ Há dois caminhos; use um ou outro:
 
 O gerador protege as edições feitas no Desktop. Antes de gravar, ele compara os arquivos existentes com o que produziria. Se encontrar diferenças, lista os arquivos "alterados" e "extras" e termina sem mudar nada. Para substituir mesmo assim, descartando as edições, use `--sobrescrever`. O cache local do Desktop (pastas `.pbi`, ignoradas pelo Git) e o tema base nunca são alterados pelo gerador.
 
-**Salvar o `.pbix` (passo 8) não altera os arquivos do projeto.** Se você editar algo no Desktop depois de gerar o `.pbix`, salve de novo como `.pbix` para que a entrega reflita a edição.
+**Salvar o `.pbix` (passo 9) não altera os arquivos do projeto.** Se você editar algo no Desktop depois de gerar o `.pbix`, salve de novo como `.pbix` para que a entrega reflita a edição.
 
 ## 6. Validações realizadas
 
@@ -139,7 +167,9 @@ Validação no Power BI Desktop 2.157 (26/10/2026):
 
 Conexão (04/11/2026): o Windows conecta ao PostgreSQL acadêmico em `127.0.0.1:5433` com o usuário do `.env`, e o servidor informa SSL desligado. Isso confirma o que a janela de credenciais do passo 4 vai precisar.
 
-Não validado: a importação pelo PostgreSQL dentro do Desktop, o `.pbix` salvo, os cliques de interação e a abertura sem conexão. Esses testes correspondem aos passos 3 a 10 da seção 4.
+Desktop com o projeto real (05/11/2026): o Docker estava desligado quando o aluno recebeu "conexão recusada". Com o PostgreSQL de volta em `localhost:5433`, a importação de `dim_territory` disparada pelo motor do Desktop passou pelas credenciais e chegou ao servidor. Ela parou na janela "Suporte a Criptografia"; o Desktop foi fechado sem salvar.
+
+Não validado: a importação completa das 6 tabelas, o `.pbix` salvo, os cliques de interação e a abertura sem conexão. Esses testes correspondem aos passos 3 a 12 da seção 4.
 
 ## 7. Conferência SQL × DAX no arquivo final
 

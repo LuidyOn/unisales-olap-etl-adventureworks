@@ -98,7 +98,7 @@ No Git Bash, prefixe os comandos `docker compose exec` com `MSYS_NO_PATHCONV=1`,
 
 ## Dashboard Power BI
 
-Abra `powerbi/dashboard_adventureworks.pbip` no Power BI Desktop, clique em Atualizar e informe o usuário e a senha do PostgreSQL. Depois, salve como `powerbi/dashboard_adventureworks.pbix`. O `.pbix` guarda os dados importados e abre sem o banco. O passo a passo, com o teste sem conexão, está em `powerbi/README.md`.
+Com o ambiente no ar, abra `powerbi/dashboard_adventureworks.pbip` no Power BI Desktop e clique em Atualizar. Informe o usuário e a senha do PostgreSQL e confirme a conexão sem criptografia, porque o PostgreSQL local não usa SSL. Depois, salve como `powerbi/dashboard_adventureworks.pbix`. O `.pbix` guarda os dados importados e abre sem o banco. O passo a passo, com o teste sem conexão, está em `powerbi/README.md`.
 
 ## Situação e limitações
 
