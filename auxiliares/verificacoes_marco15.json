@@ -1,0 +1,3470 @@
+{
+  "data": "2026-11-22",
+  "escopo": "Marco 15 — KPIs, storytelling, design e homologação PBIX; ETL e artigo preservados",
+  "head_inicial": "1f08aa813b06ee632f0cfaab908b1acbcbbdeaec",
+  "pbix_inicial_sha256": "8c5485f8923b35c928254469830630dcddb9c2a34c8ace6c94696492aa1c29dc",
+  "pbix_final": {
+    "bytes": 2948885,
+    "sha256": "8ecfc19d76e6f622ad1080a255ff1e3a9d0b9616bee5dafd1c3c1c9a3435f76b",
+    "datamodel_bytes": 2840491,
+    "zip_crc_ok": true,
+    "copia_identica": true,
+    "formato_relatorio": "PBIR incorporado pelo Desktop",
+    "definicoes_json": 75,
+    "divergencias_relatorio_pbip_pbix": []
+  },
+  "power_bi_desktop": "2.159.883.0",
+  "modelo": {
+    "tabelas_importacao": 6,
+    "relacionamentos_ativos_muitos_para_um_filtro_unidirecional": 4,
+    "medidas": 16,
+    "colunas_calculadas_erro": 0,
+    "estado_colunas": {
+      "1": 47
+    },
+    "linhas": {
+      "[fato]": 121317,
+      "[datas]": 1124,
+      "[produtos]": 266,
+      "[clientes]": 19119,
+      "[territorios]": 10,
+      "[controle]": 1,
+      "[min_data]": "2022-05-30T00:00:00",
+      "[max_data]": "2025-06-29T00:00:00",
+      "[meses]": 38,
+      "[erro_inicio_mes]": null
+    },
+    "nomes_produto_distintos": 266,
+    "nova_coluna": "dim_date.InicioMes = DATE(YEAR([full_date]),MONTH([full_date]),1)",
+    "caso_pacific_loja_2024_crescimento": null,
+    "compatibilityLevel_inicial": 1567,
+    "compatibilityLevel_final": 1606,
+    "definition_pbism_final": "4.2"
+  },
+  "paginas": [
+    {
+      "id": "094a4389-e13f-53b4-9",
+      "nome": "2. Evolução das vendas",
+      "largura": 1280,
+      "altura": 720,
+      "visuais": 17,
+      "cartoes_principais_inclui_apoio": 2,
+      "slicers": 3
+    },
+    {
+      "id": "0c9df818-4b5f-576f-a",
+      "nome": "3. Produtos e categorias",
+      "largura": 1280,
+      "altura": 720,
+      "visuais": 19,
+      "cartoes_principais_inclui_apoio": 3,
+      "slicers": 4
+    },
+    {
+      "id": "0de72648-ce2c-5b92-b",
+      "nome": "4. Territórios e clientes",
+      "largura": 1280,
+      "altura": 720,
+      "visuais": 15,
+      "cartoes_principais_inclui_apoio": 0,
+      "slicers": 3
+    },
+    {
+      "id": "31fbd45c-4884-5d84-8",
+      "nome": "1. Visão executiva",
+      "largura": 1280,
+      "altura": 720,
+      "visuais": 17,
+      "cartoes_principais_inclui_apoio": 4,
+      "slicers": 3
+    }
+  ],
+  "comparacoes": {
+    "total": 338,
+    "divergencias": 0,
+    "base": 312,
+    "extras": 26,
+    "tolerancia_valores_monetarios": 5e-05,
+    "tolerancia_razoes": 1e-08,
+    "limite": "Não é prova universal. Casos ADOMD anteriores foram complementados por TREATAS em SUMMARIZECOLUMNS e por interações reais no Desktop. As mesmas consultas DAX foram repetidas no PBIX offline com igualdade integral.",
+    "resultados": [
+      {
+        "contexto": "todos",
+        "kpi": "receita",
+        "sql": "109846381.3872",
+        "dax": 109846381.3872,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "kpi": "pedidos",
+        "sql": 31465,
+        "dax": 31465,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "kpi": "unidades",
+        "sql": 274914,
+        "dax": 274914,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "kpi": "ticket",
+        "sql": "3491.0656725631654219",
+        "dax": 3491.0657,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "kpi": "desconto",
+        "sql": "527507.9262",
+        "dax": 527507.9262,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "kpi": "clientes",
+        "sql": 19119,
+        "dax": 19119,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "kpi": "taxa_desconto",
+        "sql": "0.00477928185263249234",
+        "dax": 0.004779281852632492,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "kpi": "top5",
+        "sql": "0.17275490690411821621",
+        "dax": 0.1727549069041182,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Bikes",
+        "kpi": "categorias_receita",
+        "sql": "94651172.6987",
+        "dax": 94651172.6987,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Bikes",
+        "kpi": "categorias_participacao",
+        "sql": "0.86166855478890957350",
+        "dax": 0.8616685547889096,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Components",
+        "kpi": "categorias_receita",
+        "sql": "11802593.2861",
+        "dax": 11802593.2861,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Components",
+        "kpi": "categorias_participacao",
+        "sql": "0.10744635496454609058",
+        "dax": 0.10744635496454609,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Clothing",
+        "kpi": "categorias_receita",
+        "sql": "2120542.5192",
+        "dax": 2120542.5192,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Clothing",
+        "kpi": "categorias_participacao",
+        "sql": "0.01930461879964212568",
+        "dax": 0.019304618799642126,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Accessories",
+        "kpi": "categorias_receita",
+        "sql": "1272072.8832",
+        "dax": 1272072.8832,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Accessories",
+        "kpi": "categorias_participacao",
+        "sql": "0.01158047144690221024",
+        "dax": 0.01158047144690221,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Southwest",
+        "kpi": "territorios_receita",
+        "sql": "24184609.5974",
+        "dax": 24184609.5974,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Southwest",
+        "kpi": "territorios_participacao",
+        "sql": "0.22016755847560532156",
+        "dax": 0.22016755847560532,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Canada",
+        "kpi": "territorios_receita",
+        "sql": "16355770.4522",
+        "dax": 16355770.4522,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Canada",
+        "kpi": "territorios_participacao",
+        "sql": "0.14889676151048775966",
+        "dax": 0.14889676151048775,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Northwest",
+        "kpi": "territorios_receita",
+        "sql": "16084942.5453",
+        "dax": 16084942.5453,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Northwest",
+        "kpi": "territorios_participacao",
+        "sql": "0.14643124645682975547",
+        "dax": 0.14643124645682976,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Australia",
+        "kpi": "territorios_receita",
+        "sql": "10655335.9587",
+        "dax": 10655335.9587,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Australia",
+        "kpi": "territorios_participacao",
+        "sql": "0.09700215723211459028",
+        "dax": 0.0970021572321146,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Central",
+        "kpi": "territorios_receita",
+        "sql": "7909009.0053",
+        "dax": 7909009.0053,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Central",
+        "kpi": "territorios_participacao",
+        "sql": "0.07200063311527172532",
+        "dax": 0.07200063311527173,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Southeast",
+        "kpi": "territorios_receita",
+        "sql": "7879655.0714",
+        "dax": 7879655.0714,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Southeast",
+        "kpi": "territorios_participacao",
+        "sql": "0.07173340597925411129",
+        "dax": 0.07173340597925411,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_receita",
+        "sql": "7670721.0352",
+        "dax": 7670721.0352,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_participacao",
+        "sql": "0.06983134936563182291",
+        "dax": 0.06983134936563182,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "France",
+        "kpi": "territorios_receita",
+        "sql": "7251555.6463",
+        "dax": 7251555.6463,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "France",
+        "kpi": "territorios_participacao",
+        "sql": "0.06601542585857996639",
+        "dax": 0.06601542585857996,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Northeast",
+        "kpi": "territorios_receita",
+        "sql": "6939374.4806",
+        "dax": 6939374.4806,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Northeast",
+        "kpi": "territorios_participacao",
+        "sql": "0.06317344634357359097",
+        "dax": 0.0631734463435736,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Germany",
+        "kpi": "territorios_receita",
+        "sql": "4915407.5948",
+        "dax": 4915407.5948,
+        "igual": true
+      },
+      {
+        "contexto": "todos",
+        "grupo": "Germany",
+        "kpi": "territorios_participacao",
+        "sql": "0.04474801566265135613",
+        "dax": 0.04474801566265136,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "kpi": "receita",
+        "sql": "31604921.9438",
+        "dax": 31604921.9438,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "kpi": "pedidos",
+        "sql": 3830,
+        "dax": 3830,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "kpi": "unidades",
+        "sql": 66441,
+        "dax": 66441,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "kpi": "ticket",
+        "sql": "8251.9378443342036554",
+        "dax": 8251.9378,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "kpi": "desconto",
+        "sql": "186588.0060",
+        "dax": 186588.006,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "kpi": "clientes",
+        "sql": 3155,
+        "dax": 3155,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "kpi": "taxa_desconto",
+        "sql": "0.00586911431053855380",
+        "dax": 0.005869114310538554,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "kpi": "top5",
+        "sql": "0.16806295918860797399",
+        "dax": 0.16806295918860797,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Bikes",
+        "kpi": "categorias_receita",
+        "sql": "27152551.0707",
+        "dax": 27152551.0707,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Bikes",
+        "kpi": "categorias_participacao",
+        "sql": "0.85912413006375323785",
+        "dax": 0.8591241300637532,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Components",
+        "kpi": "categorias_receita",
+        "sql": "3802036.8580",
+        "dax": 3802036.858,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Components",
+        "kpi": "categorias_participacao",
+        "sql": "0.12029888460920097556",
+        "dax": 0.12029888460920098,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Clothing",
+        "kpi": "categorias_receita",
+        "sql": "550054.1494",
+        "dax": 550054.1494,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Clothing",
+        "kpi": "categorias_participacao",
+        "sql": "0.01740406606218197636",
+        "dax": 0.017404066062181978,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Accessories",
+        "kpi": "categorias_receita",
+        "sql": "100279.8657",
+        "dax": 100279.8657,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Accessories",
+        "kpi": "categorias_participacao",
+        "sql": "0.00317291926486381022",
+        "dax": 0.0031729192648638103,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Southwest",
+        "kpi": "territorios_receita",
+        "sql": "7786323.6066",
+        "dax": 7786323.6066,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Southwest",
+        "kpi": "territorios_participacao",
+        "sql": "0.24636427264226983767",
+        "dax": 0.24636427264226984,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Canada",
+        "kpi": "territorios_receita",
+        "sql": "5580848.0447",
+        "dax": 5580848.0447,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Canada",
+        "kpi": "territorios_participacao",
+        "sql": "0.17658161139027289990",
+        "dax": 0.1765816113902729,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Northwest",
+        "kpi": "territorios_receita",
+        "sql": "4254635.1890",
+        "dax": 4254635.189,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Northwest",
+        "kpi": "territorios_participacao",
+        "sql": "0.13461938607428328718",
+        "dax": 0.13461938607428328,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Northeast",
+        "kpi": "territorios_receita",
+        "sql": "2773503.8298",
+        "dax": 2773503.8298,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Northeast",
+        "kpi": "territorios_participacao",
+        "sql": "0.08775543995115240991",
+        "dax": 0.08775543995115241,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Central",
+        "kpi": "territorios_receita",
+        "sql": "2758256.6566",
+        "dax": 2758256.6566,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Central",
+        "kpi": "territorios_participacao",
+        "sql": "0.08727300961238705605",
+        "dax": 0.08727300961238706,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Southeast",
+        "kpi": "territorios_receita",
+        "sql": "2651805.1004",
+        "dax": 2651805.1004,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Southeast",
+        "kpi": "territorios_participacao",
+        "sql": "0.08390481410191268792",
+        "dax": 0.0839048141019127,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Australia",
+        "kpi": "territorios_receita",
+        "sql": "2114048.3731",
+        "dax": 2114048.3731,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Australia",
+        "kpi": "territorios_participacao",
+        "sql": "0.06688984636188025921",
+        "dax": 0.06688984636188026,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_receita",
+        "sql": "1578277.4700",
+        "dax": 1578277.47,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_participacao",
+        "sql": "0.04993771137313673418",
+        "dax": 0.04993771137313673,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "France",
+        "kpi": "territorios_receita",
+        "sql": "1557152.9369",
+        "dax": 1557152.9369,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "France",
+        "kpi": "territorios_participacao",
+        "sql": "0.04926931759771264897",
+        "dax": 0.04926931759771265,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Germany",
+        "kpi": "territorios_receita",
+        "sql": "550070.7367",
+        "dax": 550070.7367,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "grupo": "Germany",
+        "kpi": "territorios_participacao",
+        "sql": "0.01740459089499217901",
+        "dax": 0.01740459089499218,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "kpi": "receita",
+        "sql": "43671889.4910",
+        "dax": 43671889.491,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "kpi": "pedidos",
+        "sql": 14244,
+        "dax": 14244,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "kpi": "unidades",
+        "sql": 131936,
+        "dax": 131936,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "kpi": "ticket",
+        "sql": "3065.9849403959561921",
+        "dax": 3065.9849,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "kpi": "desconto",
+        "sql": "299571.6703",
+        "dax": 299571.6703,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "kpi": "clientes",
+        "sql": 11145,
+        "dax": 11145,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "kpi": "taxa_desconto",
+        "sql": "0.00681286594505205827",
+        "dax": 0.006812865945052058,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "kpi": "top5",
+        "sql": "0.21293233520881644054",
+        "dax": 0.21293233520881644,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Bikes",
+        "kpi": "categorias_receita",
+        "sql": "36313572.4768",
+        "dax": 36313572.4768,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Bikes",
+        "kpi": "categorias_participacao",
+        "sql": "0.83150907597628863033",
+        "dax": 0.8315090759762886,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Components",
+        "kpi": "categorias_receita",
+        "sql": "5612935.3405",
+        "dax": 5612935.3405,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Components",
+        "kpi": "categorias_participacao",
+        "sql": "0.12852513151867922233",
+        "dax": 0.12852513151867923,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Clothing",
+        "kpi": "categorias_receita",
+        "sql": "1068708.9247",
+        "dax": 1068708.9247,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Clothing",
+        "kpi": "categorias_participacao",
+        "sql": "0.02447132325062880344",
+        "dax": 0.024471323250628802,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Accessories",
+        "kpi": "categorias_receita",
+        "sql": "676672.7490",
+        "dax": 676672.749,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Accessories",
+        "kpi": "categorias_participacao",
+        "sql": "0.01549446925440334390",
+        "dax": 0.015494469254403344,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Southwest",
+        "kpi": "territorios_receita",
+        "sql": "9121931.6523",
+        "dax": 9121931.6523,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Southwest",
+        "kpi": "territorios_participacao",
+        "sql": "0.20887421539615014685",
+        "dax": 0.20887421539615014,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Canada",
+        "kpi": "territorios_receita",
+        "sql": "6231209.9614",
+        "dax": 6231209.9614,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Canada",
+        "kpi": "territorios_participacao",
+        "sql": "0.14268239899911226857",
+        "dax": 0.14268239899911228,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Northwest",
+        "kpi": "territorios_receita",
+        "sql": "6018432.5740",
+        "dax": 6018432.574,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Northwest",
+        "kpi": "territorios_participacao",
+        "sql": "0.13781021714758396140",
+        "dax": 0.13781021714758396,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Australia",
+        "kpi": "territorios_receita",
+        "sql": "4246450.5539",
+        "dax": 4246450.5539,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Australia",
+        "kpi": "territorios_participacao",
+        "sql": "0.09723532925625116274",
+        "dax": 0.09723532925625117,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "France",
+        "kpi": "territorios_receita",
+        "sql": "3816543.3268",
+        "dax": 3816543.3268,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "France",
+        "kpi": "territorios_participacao",
+        "sql": "0.08739130299334819774",
+        "dax": 0.0873913029933482,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_receita",
+        "sql": "3641619.7157",
+        "dax": 3641619.7157,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_participacao",
+        "sql": "0.08338589784283258641",
+        "dax": 0.08338589784283258,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Central",
+        "kpi": "territorios_receita",
+        "sql": "2994225.3829",
+        "dax": 2994225.3829,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Central",
+        "kpi": "territorios_participacao",
+        "sql": "0.06856184648289734792",
+        "dax": 0.06856184648289734,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Northeast",
+        "kpi": "territorios_receita",
+        "sql": "2631259.5984",
+        "dax": 2631259.5984,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Northeast",
+        "kpi": "territorios_participacao",
+        "sql": "0.06025064701957207103",
+        "dax": 0.06025064701957207,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Germany",
+        "kpi": "territorios_receita",
+        "sql": "2570269.3475",
+        "dax": 2570269.3475,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Germany",
+        "kpi": "territorios_participacao",
+        "sql": "0.05885409075395482526",
+        "dax": 0.05885409075395483,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Southeast",
+        "kpi": "territorios_receita",
+        "sql": "2399947.3781",
+        "dax": 2399947.3781,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "grupo": "Southeast",
+        "kpi": "territorios_participacao",
+        "sql": "0.05495405410829743208",
+        "dax": 0.05495405410829743,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "kpi": "receita",
+        "sql": "80487704.1665",
+        "dax": 80487704.1665,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "kpi": "pedidos",
+        "sql": 3806,
+        "dax": 3806,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "kpi": "unidades",
+        "sql": 214516,
+        "dax": 214516,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "kpi": "ticket",
+        "sql": "21147.583858775617",
+        "dax": 21147.5839,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "kpi": "desconto",
+        "sql": "527507.9262",
+        "dax": 527507.9262,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "kpi": "clientes",
+        "sql": 635,
+        "dax": 635,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "kpi": "taxa_desconto",
+        "sql": "0.00651122070255657469",
+        "dax": 0.006511220702556574,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "kpi": "top5",
+        "sql": "0.15431544262222312620",
+        "dax": 0.15431544262222313,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Bikes",
+        "kpi": "categorias_receita",
+        "sql": "66333028.0480",
+        "dax": 66333028.048,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Bikes",
+        "kpi": "categorias_participacao",
+        "sql": "0.82413865241802542128",
+        "dax": 0.8241386524180254,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Components",
+        "kpi": "categorias_receita",
+        "sql": "11802593.2861",
+        "dax": 11802593.2861,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Components",
+        "kpi": "categorias_participacao",
+        "sql": "0.14663846370477527590",
+        "dax": 0.14663846370477526,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Clothing",
+        "kpi": "categorias_receita",
+        "sql": "1780769.9092",
+        "dax": 1780769.9092,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Clothing",
+        "kpi": "categorias_participacao",
+        "sql": "0.02212474473760898933",
+        "dax": 0.02212474473760899,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Accessories",
+        "kpi": "categorias_receita",
+        "sql": "571312.9232",
+        "dax": 571312.9232,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Accessories",
+        "kpi": "categorias_participacao",
+        "sql": "0.00709813913959031349",
+        "dax": 0.007098139139590313,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Southwest",
+        "kpi": "territorios_receita",
+        "sql": "18466458.7852",
+        "dax": 18466458.7852,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Southwest",
+        "kpi": "territorios_participacao",
+        "sql": "0.22943204774482775718",
+        "dax": 0.22943204774482776,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Canada",
+        "kpi": "territorios_receita",
+        "sql": "14377925.5901",
+        "dax": 14377925.5901,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Canada",
+        "kpi": "territorios_participacao",
+        "sql": "0.17863505660886118797",
+        "dax": 0.1786350566088612,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Northwest",
+        "kpi": "territorios_receita",
+        "sql": "12435075.9941",
+        "dax": 12435075.9941,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Northwest",
+        "kpi": "territorios_participacao",
+        "sql": "0.15449659203070716773",
+        "dax": 0.15449659203070717,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Central",
+        "kpi": "territorios_receita",
+        "sql": "7906008.1757",
+        "dax": 7906008.1757,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Central",
+        "kpi": "territorios_participacao",
+        "sql": "0.09822628509002224157",
+        "dax": 0.09822628509002224,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Southeast",
+        "kpi": "territorios_receita",
+        "sql": "7867416.2218",
+        "dax": 7867416.2218,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Southeast",
+        "kpi": "territorios_participacao",
+        "sql": "0.09774680869919157281",
+        "dax": 0.09774680869919157,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Northeast",
+        "kpi": "territorios_receita",
+        "sql": "6932842.0124",
+        "dax": 6932842.0124,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Northeast",
+        "kpi": "territorios_participacao",
+        "sql": "0.08613541762923754124",
+        "dax": 0.08613541762923754,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "France",
+        "kpi": "territorios_receita",
+        "sql": "4607537.9320",
+        "dax": 4607537.932,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "France",
+        "kpi": "territorios_participacao",
+        "sql": "0.05724523987500833122",
+        "dax": 0.05724523987500833,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_receita",
+        "sql": "4279008.8243",
+        "dax": 4279008.8243,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_participacao",
+        "sql": "0.05316350949019834967",
+        "dax": 0.05316350949019835,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Germany",
+        "kpi": "territorios_receita",
+        "sql": "2021095.2566",
+        "dax": 2021095.2566,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Germany",
+        "kpi": "territorios_participacao",
+        "sql": "0.02511060885050322253",
+        "dax": 0.025110608850503223,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Australia",
+        "kpi": "territorios_receita",
+        "sql": "1594335.3743",
+        "dax": 1594335.3743,
+        "igual": true
+      },
+      {
+        "contexto": "loja",
+        "grupo": "Australia",
+        "kpi": "territorios_participacao",
+        "sql": "0.01980843398144262808",
+        "dax": 0.01980843398144263,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "kpi": "receita",
+        "sql": "29358677.2207",
+        "dax": 29358677.2207,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "kpi": "pedidos",
+        "sql": 27659,
+        "dax": 27659,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "kpi": "unidades",
+        "sql": 60398,
+        "dax": 60398,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "kpi": "ticket",
+        "sql": "1061.4511450413970136",
+        "dax": 1061.4511,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "kpi": "desconto",
+        "sql": "0.0000",
+        "dax": 0.0,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "kpi": "clientes",
+        "sql": 18484,
+        "dax": 18484,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "kpi": "taxa_desconto",
+        "sql": "0E-24",
+        "dax": 0.0,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "kpi": "top5",
+        "sql": "0.22725958058136647526",
+        "dax": 0.22725958058136647,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Bikes",
+        "kpi": "categorias_receita",
+        "sql": "28318144.6507",
+        "dax": 28318144.6507,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Bikes",
+        "kpi": "categorias_participacao",
+        "sql": "0.96455792057053752559",
+        "dax": 0.9645579205705376,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Accessories",
+        "kpi": "categorias_receita",
+        "sql": "700759.9600",
+        "dax": 700759.96,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Accessories",
+        "kpi": "categorias_participacao",
+        "sql": "0.02386892143444096747",
+        "dax": 0.023868921434440967,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Clothing",
+        "kpi": "categorias_receita",
+        "sql": "339772.6100",
+        "dax": 339772.61,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Clothing",
+        "kpi": "categorias_participacao",
+        "sql": "0.01157315799502150695",
+        "dax": 0.011573157995021507,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Australia",
+        "kpi": "territorios_receita",
+        "sql": "9061000.5844",
+        "dax": 9061000.5844,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Australia",
+        "kpi": "territorios_participacao",
+        "sql": "0.30863109111780201098",
+        "dax": 0.308631091117802,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Southwest",
+        "kpi": "territorios_receita",
+        "sql": "5718150.8122",
+        "dax": 5718150.8122,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Southwest",
+        "kpi": "territorios_participacao",
+        "sql": "0.19476868011506623063",
+        "dax": 0.19476868011506623,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Northwest",
+        "kpi": "territorios_receita",
+        "sql": "3649866.5512",
+        "dax": 3649866.5512,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Northwest",
+        "kpi": "territorios_participacao",
+        "sql": "0.12431985691189720775",
+        "dax": 0.1243198569118972,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_receita",
+        "sql": "3391712.2109",
+        "dax": 3391712.2109,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_participacao",
+        "sql": "0.11552673798629444121",
+        "dax": 0.11552673798629444,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Germany",
+        "kpi": "territorios_receita",
+        "sql": "2894312.3382",
+        "dax": 2894312.3382,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Germany",
+        "kpi": "territorios_participacao",
+        "sql": "0.09858456211914409973",
+        "dax": 0.0985845621191441,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "France",
+        "kpi": "territorios_receita",
+        "sql": "2644017.7143",
+        "dax": 2644017.7143,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "France",
+        "kpi": "territorios_participacao",
+        "sql": "0.09005915676731427991",
+        "dax": 0.09005915676731428,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Canada",
+        "kpi": "territorios_receita",
+        "sql": "1977844.8621",
+        "dax": 1977844.8621,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Canada",
+        "kpi": "territorios_participacao",
+        "sql": "0.06736832341701947339",
+        "dax": 0.06736832341701947,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Southeast",
+        "kpi": "territorios_receita",
+        "sql": "12238.8496",
+        "dax": 12238.8496,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Southeast",
+        "kpi": "territorios_participacao",
+        "sql": "0.00041687333213264534",
+        "dax": 0.00041687333213264534,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Northeast",
+        "kpi": "territorios_receita",
+        "sql": "6532.4682",
+        "dax": 6532.4682,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Northeast",
+        "kpi": "territorios_participacao",
+        "sql": "0.00022250553561705210",
+        "dax": 0.0002225055356170521,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Central",
+        "kpi": "territorios_receita",
+        "sql": "3000.8296",
+        "dax": 3000.8296,
+        "igual": true
+      },
+      {
+        "contexto": "pessoa",
+        "grupo": "Central",
+        "kpi": "territorios_participacao",
+        "sql": "0.00010221269771255897",
+        "dax": 0.00010221269771255897,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "kpi": "receita",
+        "sql": "19837684.2763",
+        "dax": 19837684.2763,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "kpi": "pedidos",
+        "sql": 8514,
+        "dax": 8514,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "kpi": "unidades",
+        "sql": 53148,
+        "dax": 53148,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "kpi": "ticket",
+        "sql": "2330.0075494832041344",
+        "dax": 2330.0075,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "kpi": "desconto",
+        "sql": "102486.8087",
+        "dax": 102486.8087,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "kpi": "clientes",
+        "sql": 5607,
+        "dax": 5607,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "kpi": "taxa_desconto",
+        "sql": "0.00513971561543399867",
+        "dax": 0.0051397156154339985,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "kpi": "top5",
+        "sql": "0.19536028093410270967",
+        "dax": 0.1953602809341027,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "grupo": "Bikes",
+        "kpi": "categorias_receita",
+        "sql": "17185007.7317",
+        "dax": 17185007.7317,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "grupo": "Bikes",
+        "kpi": "categorias_participacao",
+        "sql": "0.86628093744948134987",
+        "dax": 0.8662809374494813,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "grupo": "Components",
+        "kpi": "categorias_receita",
+        "sql": "1920374.6512",
+        "dax": 1920374.6512,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "grupo": "Components",
+        "kpi": "categorias_participacao",
+        "sql": "0.09680437617883977090",
+        "dax": 0.09680437617883977,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "grupo": "Clothing",
+        "kpi": "categorias_receita",
+        "sql": "404309.6637",
+        "dax": 404309.6637,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "grupo": "Clothing",
+        "kpi": "categorias_participacao",
+        "sql": "0.02038089013156778063",
+        "dax": 0.02038089013156778,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "grupo": "Accessories",
+        "kpi": "categorias_receita",
+        "sql": "327992.2297",
+        "dax": 327992.2297,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "grupo": "Accessories",
+        "kpi": "categorias_participacao",
+        "sql": "0.01653379624011109860",
+        "dax": 0.016533796240111098,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_receita",
+        "sql": "7670721.0352",
+        "dax": 7670721.0352,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_participacao",
+        "sql": "0.38667421702865686514",
+        "dax": 0.38667421702865684,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "grupo": "France",
+        "kpi": "territorios_receita",
+        "sql": "7251555.6463",
+        "dax": 7251555.6463,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "grupo": "France",
+        "kpi": "territorios_participacao",
+        "sql": "0.36554446301796443920",
+        "dax": 0.36554446301796445,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "grupo": "Germany",
+        "kpi": "territorios_receita",
+        "sql": "4915407.5948",
+        "dax": 4915407.5948,
+        "igual": true
+      },
+      {
+        "contexto": "europe",
+        "grupo": "Germany",
+        "kpi": "territorios_participacao",
+        "sql": "0.24778131995337869566",
+        "dax": 0.2477813199533787,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "kpi": "receita",
+        "sql": "10655335.9587",
+        "dax": 10655335.9587,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "kpi": "pedidos",
+        "sql": 6843,
+        "dax": 6843,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "kpi": "unidades",
+        "sql": 18293,
+        "dax": 18293,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "kpi": "ticket",
+        "sql": "1557.1147097325734327",
+        "dax": 1557.1147,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "kpi": "desconto",
+        "sql": "28534.0476",
+        "dax": 28534.0476,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "kpi": "clientes",
+        "sql": 3625,
+        "dax": 3625,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "kpi": "taxa_desconto",
+        "sql": "0.00267075952657363062",
+        "dax": 0.0026707595265736306,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "kpi": "top5",
+        "sql": "0.18382020227159184411",
+        "dax": 0.18382020227159185,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "grupo": "Bikes",
+        "kpi": "categorias_receita",
+        "sql": "10175870.7357",
+        "dax": 10175870.7357,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "grupo": "Bikes",
+        "kpi": "categorias_participacao",
+        "sql": "0.95500233640136702337",
+        "dax": 0.955002336401367,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "grupo": "Components",
+        "kpi": "categorias_receita",
+        "sql": "203651.3093",
+        "dax": 203651.3093,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "grupo": "Components",
+        "kpi": "categorias_participacao",
+        "sql": "0.01911261269371054130",
+        "dax": 0.01911261269371054,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "grupo": "Accessories",
+        "kpi": "categorias_receita",
+        "sql": "162638.1601",
+        "dax": 162638.1601,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "grupo": "Accessories",
+        "kpi": "categorias_participacao",
+        "sql": "0.01526354126518246391",
+        "dax": 0.015263541265182463,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "grupo": "Clothing",
+        "kpi": "categorias_receita",
+        "sql": "113175.7536",
+        "dax": 113175.7536,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "grupo": "Clothing",
+        "kpi": "categorias_participacao",
+        "sql": "0.01062150963973997142",
+        "dax": 0.010621509639739972,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "grupo": "Australia",
+        "kpi": "territorios_receita",
+        "sql": "10655335.9587",
+        "dax": 10655335.9587,
+        "igual": true
+      },
+      {
+        "contexto": "pacific",
+        "grupo": "Australia",
+        "kpi": "territorios_participacao",
+        "sql": "1.00000000000000000000",
+        "dax": 1.0,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "kpi": "receita",
+        "sql": "94651172.6987",
+        "dax": 94651172.6987,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "kpi": "pedidos",
+        "sql": 18368,
+        "dax": 18368,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "kpi": "unidades",
+        "sql": 90268,
+        "dax": 90268,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "kpi": "ticket",
+        "sql": "5153.0472941365418118",
+        "dax": 5153.0473,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "kpi": "desconto",
+        "sql": "494640.6532",
+        "dax": 494640.6532,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "kpi": "clientes",
+        "sql": 9719,
+        "dax": 9719,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "kpi": "taxa_desconto",
+        "sql": "0.00519876425219630904",
+        "dax": 0.005198764252196309,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "kpi": "top5",
+        "sql": "0.20048881434049718286",
+        "dax": 0.20048881434049717,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Bikes",
+        "kpi": "categorias_receita",
+        "sql": "94651172.6987",
+        "dax": 94651172.6987,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Bikes",
+        "kpi": "categorias_participacao",
+        "sql": "1.00000000000000000000",
+        "dax": 1.0,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Southwest",
+        "kpi": "territorios_receita",
+        "sql": "20803673.9356",
+        "dax": 20803673.9356,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Southwest",
+        "kpi": "territorios_participacao",
+        "sql": "0.21979309228237096126",
+        "dax": 0.21979309228237096,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Northwest",
+        "kpi": "territorios_receita",
+        "sql": "13882022.9818",
+        "dax": 13882022.9818,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Northwest",
+        "kpi": "territorios_participacao",
+        "sql": "0.14666509231734711112",
+        "dax": 0.14666509231734712,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Canada",
+        "kpi": "territorios_receita",
+        "sql": "13457682.9835",
+        "dax": 13457682.9835,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Canada",
+        "kpi": "territorios_participacao",
+        "sql": "0.14218189378740614866",
+        "dax": 0.14218189378740614,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Australia",
+        "kpi": "territorios_receita",
+        "sql": "10175870.7357",
+        "dax": 10175870.7357,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Australia",
+        "kpi": "territorios_participacao",
+        "sql": "0.10750918816497412445",
+        "dax": 0.10750918816497412,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Central",
+        "kpi": "territorios_receita",
+        "sql": "6761069.9477",
+        "dax": 6761069.9477,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Central",
+        "kpi": "territorios_participacao",
+        "sql": "0.07143144405851466938",
+        "dax": 0.07143144405851468,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Southeast",
+        "kpi": "territorios_receita",
+        "sql": "6710273.2195",
+        "dax": 6710273.2195,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Southeast",
+        "kpi": "territorios_participacao",
+        "sql": "0.07089477106491426706",
+        "dax": 0.07089477106491426,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_receita",
+        "sql": "6688589.8658",
+        "dax": 6688589.8658,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_participacao",
+        "sql": "0.07066568405963199851",
+        "dax": 0.070665684059632,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "France",
+        "kpi": "territorios_receita",
+        "sql": "6114241.3579",
+        "dax": 6114241.3579,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "France",
+        "kpi": "territorios_participacao",
+        "sql": "0.06459762920596098349",
+        "dax": 0.06459762920596099,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Northeast",
+        "kpi": "territorios_receita",
+        "sql": "5675571.1632",
+        "dax": 5675571.1632,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Northeast",
+        "kpi": "territorios_participacao",
+        "sql": "0.05996303058248270325",
+        "dax": 0.0599630305824827,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Germany",
+        "kpi": "territorios_receita",
+        "sql": "4382176.5080",
+        "dax": 4382176.508,
+        "igual": true
+      },
+      {
+        "contexto": "bikes",
+        "grupo": "Germany",
+        "kpi": "territorios_participacao",
+        "sql": "0.04629817447639703282",
+        "dax": 0.04629817447639703,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "kpi": "receita",
+        "sql": "6322513.1522",
+        "dax": 6322513.1522,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "kpi": "pedidos",
+        "sql": 295,
+        "dax": 295,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "kpi": "unidades",
+        "sql": 21180,
+        "dax": 21180,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "kpi": "ticket",
+        "sql": "21432.247973559322",
+        "dax": 21432.248,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "kpi": "desconto",
+        "sql": "88123.5930",
+        "dax": 88123.593,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "kpi": "clientes",
+        "sql": 104,
+        "dax": 104,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "kpi": "taxa_desconto",
+        "sql": "0.01374646489929148326",
+        "dax": 0.013746464899291483,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "kpi": "top5",
+        "sql": "0.19996169388118777949",
+        "dax": 0.19996169388118779,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "grupo": "Bikes",
+        "kpi": "categorias_receita",
+        "sql": "4879726.0248",
+        "dax": 4879726.0248,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "grupo": "Bikes",
+        "kpi": "categorias_participacao",
+        "sql": "0.77180164079248081758",
+        "dax": 0.7718016407924808,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "grupo": "Components",
+        "kpi": "categorias_receita",
+        "sql": "1170688.5196",
+        "dax": 1170688.5196,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "grupo": "Components",
+        "kpi": "categorias_participacao",
+        "sql": "0.18516189550236741380",
+        "dax": 0.18516189550236742,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "grupo": "Clothing",
+        "kpi": "categorias_receita",
+        "sql": "190263.1782",
+        "dax": 190263.1782,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "grupo": "Clothing",
+        "kpi": "categorias_participacao",
+        "sql": "0.03009296677125858933",
+        "dax": 0.03009296677125859,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "grupo": "Accessories",
+        "kpi": "categorias_receita",
+        "sql": "81835.4296",
+        "dax": 81835.4296,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "grupo": "Accessories",
+        "kpi": "categorias_participacao",
+        "sql": "0.01294349693389317929",
+        "dax": 0.012943496933893179,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "grupo": "France",
+        "kpi": "territorios_receita",
+        "sql": "2705288.5831",
+        "dax": 2705288.5831,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "grupo": "France",
+        "kpi": "territorios_participacao",
+        "sql": "0.42788184349741683721",
+        "dax": 0.4278818434974168,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_receita",
+        "sql": "2233702.6983",
+        "dax": 2233702.6983,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_participacao",
+        "sql": "0.35329348386135888630",
+        "dax": 0.3532934838613589,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "grupo": "Germany",
+        "kpi": "territorios_receita",
+        "sql": "1383521.8708",
+        "dax": 1383521.8708,
+        "igual": true
+      },
+      {
+        "contexto": "2024_europe_loja",
+        "grupo": "Germany",
+        "kpi": "territorios_participacao",
+        "sql": "0.21882467264122427649",
+        "dax": 0.21882467264122427,
+        "igual": true
+      },
+      {
+        "contexto": "2023_pacific_pessoa_bikes",
+        "kpi": "receita",
+        "sql": "2114048.3731",
+        "dax": 2114048.3731,
+        "igual": true
+      },
+      {
+        "contexto": "2023_pacific_pessoa_bikes",
+        "kpi": "pedidos",
+        "sql": 889,
+        "dax": 889,
+        "igual": true
+      },
+      {
+        "contexto": "2023_pacific_pessoa_bikes",
+        "kpi": "unidades",
+        "sql": 889,
+        "dax": 889,
+        "igual": true
+      },
+      {
+        "contexto": "2023_pacific_pessoa_bikes",
+        "kpi": "ticket",
+        "sql": "2378.0071688413948256",
+        "dax": 2378.0072,
+        "igual": true
+      },
+      {
+        "contexto": "2023_pacific_pessoa_bikes",
+        "kpi": "desconto",
+        "sql": "0.0000",
+        "dax": 0.0,
+        "igual": true
+      },
+      {
+        "contexto": "2023_pacific_pessoa_bikes",
+        "kpi": "clientes",
+        "sql": 889,
+        "dax": 889,
+        "igual": true
+      },
+      {
+        "contexto": "2023_pacific_pessoa_bikes",
+        "kpi": "taxa_desconto",
+        "sql": "0E-24",
+        "dax": 0.0,
+        "igual": true
+      },
+      {
+        "contexto": "2023_pacific_pessoa_bikes",
+        "kpi": "top5",
+        "sql": "0.33175254120205732203",
+        "dax": 0.3317525412020573,
+        "igual": true
+      },
+      {
+        "contexto": "2023_pacific_pessoa_bikes",
+        "grupo": "Bikes",
+        "kpi": "categorias_receita",
+        "sql": "2114048.3731",
+        "dax": 2114048.3731,
+        "igual": true
+      },
+      {
+        "contexto": "2023_pacific_pessoa_bikes",
+        "grupo": "Bikes",
+        "kpi": "categorias_participacao",
+        "sql": "1.00000000000000000000",
+        "dax": 1.0,
+        "igual": true
+      },
+      {
+        "contexto": "2023_pacific_pessoa_bikes",
+        "grupo": "Australia",
+        "kpi": "territorios_receita",
+        "sql": "2114048.3731",
+        "dax": 2114048.3731,
+        "igual": true
+      },
+      {
+        "contexto": "2023_pacific_pessoa_bikes",
+        "grupo": "Australia",
+        "kpi": "territorios_participacao",
+        "sql": "1.00000000000000000000",
+        "dax": 1.0,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "kpi": "receita",
+        "sql": "5612935.3405",
+        "dax": 5612935.3405,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "kpi": "pedidos",
+        "sql": 1181,
+        "dax": 1181,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "kpi": "unidades",
+        "sql": 24707,
+        "dax": 24707,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "kpi": "ticket",
+        "sql": "4752.6971553767993226",
+        "dax": 4752.6972,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "kpi": "desconto",
+        "sql": "4212.9922",
+        "dax": 4212.9922,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "kpi": "clientes",
+        "sql": 499,
+        "dax": 499,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "kpi": "taxa_desconto",
+        "sql": "0.00075002331262541843",
+        "dax": 0.0007500233126254184,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "kpi": "top5",
+        "sql": "0.26848217279940354944",
+        "dax": 0.26848217279940356,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Components",
+        "kpi": "categorias_receita",
+        "sql": "5612935.3405",
+        "dax": 5612935.3405,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Components",
+        "kpi": "categorias_participacao",
+        "sql": "1.00000000000000000000",
+        "dax": 1.0,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Southwest",
+        "kpi": "territorios_receita",
+        "sql": "1190042.1606",
+        "dax": 1190042.1606,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Southwest",
+        "kpi": "territorios_participacao",
+        "sql": "0.21201779254666972588",
+        "dax": 0.21201779254666972,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Canada",
+        "kpi": "territorios_receita",
+        "sql": "987020.4385",
+        "dax": 987020.4385,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Canada",
+        "kpi": "territorios_participacao",
+        "sql": "0.17584746280224854124",
+        "dax": 0.17584746280224853,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Northwest",
+        "kpi": "territorios_receita",
+        "sql": "884592.3283",
+        "dax": 884592.3283,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Northwest",
+        "kpi": "territorios_participacao",
+        "sql": "0.15759888091303053556",
+        "dax": 0.15759888091303054,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "France",
+        "kpi": "territorios_receita",
+        "sql": "524735.4416",
+        "dax": 524735.4416,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "France",
+        "kpi": "territorios_participacao",
+        "sql": "0.09348681389820831128",
+        "dax": 0.09348681389820832,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Northeast",
+        "kpi": "territorios_receita",
+        "sql": "456916.8761",
+        "dax": 456916.8761,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Northeast",
+        "kpi": "territorios_participacao",
+        "sql": "0.08140426503813918289",
+        "dax": 0.08140426503813919,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Central",
+        "kpi": "territorios_receita",
+        "sql": "418168.4704",
+        "dax": 418168.4704,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Central",
+        "kpi": "territorios_participacao",
+        "sql": "0.07450085294635686531",
+        "dax": 0.07450085294635686,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_receita",
+        "sql": "388597.0716",
+        "dax": 388597.0716,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "United Kingdom",
+        "kpi": "territorios_participacao",
+        "sql": "0.06923241548786196996",
+        "dax": 0.06923241548786196,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Southeast",
+        "kpi": "territorios_receita",
+        "sql": "367045.1357",
+        "dax": 367045.1357,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Southeast",
+        "kpi": "territorios_participacao",
+        "sql": "0.06539272473915647096",
+        "dax": 0.06539272473915647,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Germany",
+        "kpi": "territorios_receita",
+        "sql": "257356.0064",
+        "dax": 257356.0064,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Germany",
+        "kpi": "territorios_participacao",
+        "sql": "0.04585052041185187424",
+        "dax": 0.04585052041185187,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Australia",
+        "kpi": "territorios_receita",
+        "sql": "138461.4113",
+        "dax": 138461.4113,
+        "igual": true
+      },
+      {
+        "contexto": "2024_components_loja",
+        "grupo": "Australia",
+        "kpi": "territorios_participacao",
+        "sql": "0.02466827121647652267",
+        "dax": 0.024668271216476523,
+        "igual": true
+      },
+      {
+        "contexto": "2024_Europe_Loja",
+        "kpi": "crescimento",
+        "sql": "2.1075675376011847",
+        "dax": 2.107567537601185,
+        "igual": true
+      },
+      {
+        "contexto": "2024_Europe_Pessoa",
+        "kpi": "crescimento",
+        "sql": "1.2447227737390850",
+        "dax": 1.2447227737390851,
+        "igual": true
+      },
+      {
+        "contexto": "2024_North America_Loja",
+        "kpi": "crescimento",
+        "sql": "0.1026869032115685",
+        "dax": 0.10268690321156848,
+        "igual": true
+      },
+      {
+        "contexto": "2024_North America_Pessoa",
+        "kpi": "crescimento",
+        "sql": "0.4639279398741662",
+        "dax": 0.46392793987416625,
+        "igual": true
+      },
+      {
+        "contexto": "2024_Pacific_Pessoa",
+        "kpi": "crescimento",
+        "sql": "0.5416573989368380",
+        "dax": 0.5416573989368381,
+        "igual": true
+      },
+      {
+        "contexto": "Accessories_TOP5_Hitch Rack - 4-Bike",
+        "kpi": "top5_receita",
+        "sql": "237096.1560",
+        "dax": 237096.156,
+        "igual": true
+      },
+      {
+        "contexto": "Accessories_TOP5_Hitch Rack - 4-Bike",
+        "kpi": "top5_participacao",
+        "sql": "0.18638566950941195883",
+        "dax": 0.18638566950941196,
+        "igual": true
+      },
+      {
+        "contexto": "Accessories_TOP5_Sport-100 Helmet, Blue",
+        "kpi": "top5_receita",
+        "sql": "165406.6169",
+        "dax": 165406.6169,
+        "igual": true
+      },
+      {
+        "contexto": "Accessories_TOP5_Sport-100 Helmet, Blue",
+        "kpi": "top5_participacao",
+        "sql": "0.13002919807857751527",
+        "dax": 0.13002919807857752,
+        "igual": true
+      },
+      {
+        "contexto": "Accessories_TOP5_Sport-100 Helmet, Black",
+        "kpi": "top5_receita",
+        "sql": "160869.5176",
+        "dax": 160869.5176,
+        "igual": true
+      },
+      {
+        "contexto": "Accessories_TOP5_Sport-100 Helmet, Black",
+        "kpi": "top5_participacao",
+        "sql": "0.12646250047821159309",
+        "dax": 0.1264625004782116,
+        "igual": true
+      },
+      {
+        "contexto": "Accessories_TOP5_Sport-100 Helmet, Red",
+        "kpi": "top5_receita",
+        "sql": "157772.3936",
+        "dax": 157772.3936,
+        "igual": true
+      },
+      {
+        "contexto": "Accessories_TOP5_Sport-100 Helmet, Red",
+        "kpi": "top5_participacao",
+        "sql": "0.12402779407034529262",
+        "dax": 0.1240277940703453,
+        "igual": true
+      },
+      {
+        "contexto": "Accessories_TOP5_Hydration Pack - 70 oz.",
+        "kpi": "top5_receita",
+        "sql": "105826.4185",
+        "dax": 105826.4185,
+        "igual": true
+      },
+      {
+        "contexto": "Accessories_TOP5_Hydration Pack - 70 oz.",
+        "kpi": "top5_participacao",
+        "sql": "0.08319210313939345201",
+        "dax": 0.08319210313939346,
+        "igual": true
+      },
+      {
+        "contexto": "2024_Europe_Loja_France",
+        "kpi": "territorio_receita_externo",
+        "sql": "2705288.5831",
+        "dax": 2705288.5831,
+        "igual": true
+      },
+      {
+        "contexto": "2024_Europe_Loja_France",
+        "kpi": "territorio_share_externo",
+        "sql": "0.42788184349741683721",
+        "dax": 0.4278818434974168,
+        "igual": true
+      },
+      {
+        "contexto": "2024_Europe_Loja_United Kingdom",
+        "kpi": "territorio_receita_externo",
+        "sql": "2233702.6983",
+        "dax": 2233702.6983,
+        "igual": true
+      },
+      {
+        "contexto": "2024_Europe_Loja_United Kingdom",
+        "kpi": "territorio_share_externo",
+        "sql": "0.35329348386135888630",
+        "dax": 0.3532934838613589,
+        "igual": true
+      },
+      {
+        "contexto": "2024_Europe_Loja_Germany",
+        "kpi": "territorio_receita_externo",
+        "sql": "1383521.8708",
+        "dax": 1383521.8708,
+        "igual": true
+      },
+      {
+        "contexto": "2024_Europe_Loja_Germany",
+        "kpi": "territorio_share_externo",
+        "sql": "0.21882467264122427649",
+        "dax": 0.21882467264122427,
+        "igual": true
+      },
+      {
+        "contexto": "Accessories",
+        "kpi": "top5_soma",
+        "sql": 0.6500972652759398,
+        "dax": 0.6500972652759398,
+        "igual": true
+      },
+      {
+        "contexto": "2022",
+        "kpi": "crescimento_ano",
+        "sql": null,
+        "dax": null,
+        "igual": true
+      },
+      {
+        "contexto": "2023",
+        "kpi": "crescimento_ano",
+        "sql": null,
+        "dax": null,
+        "igual": true
+      },
+      {
+        "contexto": "2024",
+        "kpi": "crescimento_ano",
+        "sql": 0.38180659229779246,
+        "dax": 0.38180659229779246,
+        "igual": true
+      },
+      {
+        "contexto": "2025",
+        "kpi": "crescimento_ano",
+        "sql": null,
+        "dax": null,
+        "igual": true
+      }
+    ]
+  },
+  "fingerprints_banco_antes_depois_iguais": true,
+  "fingerprints": {
+    "dw.fact_sales": [
+      121317,
+      "ef0d2783f5b90b71367013480827073d"
+    ],
+    "dw.dim_date": [
+      1124,
+      "00aabfabc5cb7a3f78200a1d9b5be40d"
+    ],
+    "dw.dim_product": [
+      266,
+      "c09da9d8758c6164af41ad6bfed3fcc1"
+    ],
+    "dw.dim_customer": [
+      19119,
+      "1ffbc64a851a998db8511c72120b866d"
+    ],
+    "dw.dim_territory": [
+      10,
+      "65c531007ee707c3ffff82ab6dc1f7a0"
+    ],
+    "stg.sales_incremental": [
+      0,
+      null
+    ],
+    "dw.etl_control": [
+      1,
+      "9fb7a8e24bbc6725449404c59ef59e80"
+    ]
+  },
+  "preservacao_funcionais_artigo": {
+    "arquivos_sha256_iguais": [
+      ".env.example",
+      ".gitattributes",
+      ".gitignore",
+      "dags/adventureworks_sales_dw.py",
+      "docker-compose.yml",
+      "docker/postgres-init/01_create_databases.sql",
+      "docs/artigo_olap_etl_adventureworks.docx",
+      "scripts/LICENCAS_BOOTSTRAP.txt",
+      "scripts/configure_airflow_connection.py",
+      "scripts/prepare_adventureworks.py",
+      "sql/00_validate_source.sql",
+      "sql/01_create_dw.sql",
+      "sql/02_create_staging.sql",
+      "sql/03_kpis.sql",
+      "sql/04_validation.sql"
+    ],
+    "artigo_sha256": "9bc934df683a6bb67e867e84525ae70ef83ea42812ed2a0e5140288123da4501"
+  },
+  "schemas": {
+    "json_validados": 75,
+    "erros": [],
+    "validacao_compativel_2_14_com_schema_2_12": [
+      "dashboard_adventureworks.Report\\definition\\pages\\094a4389-e13f-53b4-9\\visuals\\3b7456fa-2ca6-5a73-b\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\094a4389-e13f-53b4-9\\visuals\\8cc34c62-38f0-5ca7-9\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\094a4389-e13f-53b4-9\\visuals\\9c6e14d2b13e448591fa\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\0c9df818-4b5f-576f-a\\visuals\\01053d43-2d4e-5048-9\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\0c9df818-4b5f-576f-a\\visuals\\8dc2e292-7167-5b44-9\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\0c9df818-4b5f-576f-a\\visuals\\c32d1423-88da-5a67-9\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\0de72648-ce2c-5b92-b\\visuals\\4643dda8-a3b9-5866-8\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\0de72648-ce2c-5b92-b\\visuals\\e1dbcc33-c493-5438-a\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\31fbd45c-4884-5d84-8\\visuals\\45c404ae-0432-5421-8\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\31fbd45c-4884-5d84-8\\visuals\\bf6347f5-a0cb-5974-8\\visual.json"
+    ]
+  },
+  "acessibilidade": {
+    "visuais_com_alt_text": 55,
+    "tab_order_unico_por_pagina": true,
+    "pares_contraste": [
+      {
+        "texto": "#1F2933",
+        "fundo": "#FFFFFF",
+        "razao": 14.76
+      },
+      {
+        "texto": "#5B6675",
+        "fundo": "#FFFFFF",
+        "razao": 5.83
+      },
+      {
+        "texto": "#5B6675",
+        "fundo": "#EAF0F9",
+        "razao": 5.09
+      },
+      {
+        "texto": "#1B3C73",
+        "fundo": "#EAF0F9",
+        "razao": 9.45
+      },
+      {
+        "texto": "#FFFFFF",
+        "fundo": "#2857A4",
+        "razao": 7.02
+      },
+      {
+        "texto": "#2857A4",
+        "fundo": "#FFFFFF",
+        "razao": 7.02
+      }
+    ],
+    "limite": "Sem teste com leitor de tela e sem certificação WCAG. Vermelho da marca usado como acento, não como texto normal."
+  },
+  "layout": {
+    "sobreposicoes_de_containers": [],
+    "visuais_ocultos": 0,
+    "pizza_rosca": 0,
+    "telas_observadas": "Janela 1706×826/885, ajuste 84–86%; maximizada 1920×1030, ajuste 103%; painel de desempenho aberto 53% apenas durante coleta. Não foi testado outro computador."
+  },
+  "performance": {
+    "metodo": "Performance Analyzer Desktop, uma coleta por página, cache aquecido; página 1 por Atualizar visuais, demais por navegação; janela 1706x885 e zoom 53% com painel aberto. Não é benchmark antes/depois nem tempo de abertura fria.",
+    "paginas": {
+      "31fbd45c-4884-5d84-8": [
+        {
+          "visual": "a6281e41-26e7-5862-a",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 415.0,
+          "status": 1
+        },
+        {
+          "visual": "d32b1a3b-77a5-5684-b",
+          "tipo": "image",
+          "titulo": "Imagem",
+          "ms": 478.0,
+          "status": 1
+        },
+        {
+          "visual": "0c3176f5-12ab-57f9-8",
+          "tipo": "card",
+          "titulo": "KPI 01 · Receita líquida",
+          "ms": 875.0,
+          "status": 1
+        },
+        {
+          "visual": "f42de1e8-db17-597d-8",
+          "tipo": "card",
+          "titulo": "KPI 02 · Pedidos",
+          "ms": 873.0,
+          "status": 1
+        },
+        {
+          "visual": "66ac3c39-79a7-55d6-8",
+          "tipo": "card",
+          "titulo": "KPI 03 · Itens vendidos",
+          "ms": 871.0,
+          "status": 1
+        },
+        {
+          "visual": "ed124220-67bf-53a9-8",
+          "tipo": "card",
+          "titulo": "KPI 06 · Clientes",
+          "ms": 868.0,
+          "status": 1
+        },
+        {
+          "visual": "fc96359f-723c-5242-9",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 388.0,
+          "status": 1
+        },
+        {
+          "visual": "459b1a24-9d6d-5d97-b",
+          "tipo": "pageNavigator",
+          "titulo": "Navegador de página",
+          "ms": 450.0,
+          "status": 1
+        },
+        {
+          "visual": "bf6347f5-a0cb-5974-8",
+          "tipo": "lineChart",
+          "titulo": "Receita líquida mensal · período completo na tela (US$)",
+          "ms": 893.0,
+          "status": 1
+        },
+        {
+          "visual": "2fb94e71-144a-583f-9",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 377.0,
+          "status": 1
+        },
+        {
+          "visual": "ab2b0555-4434-5867-8",
+          "tipo": "slicer",
+          "titulo": "Segmentação de Dados",
+          "ms": 437.0,
+          "status": 1
+        },
+        {
+          "visual": "55368d07-9bb5-51e7-8",
+          "tipo": "slicer",
+          "titulo": "Segmentação de Dados",
+          "ms": 433.0,
+          "status": 1
+        },
+        {
+          "visual": "1bcadc8e-1bc5-5b59-b",
+          "tipo": "slicer",
+          "titulo": "Segmentação de Dados",
+          "ms": 431.0,
+          "status": 1
+        },
+        {
+          "visual": "45c404ae-0432-5421-8",
+          "tipo": "clusteredColumnChart",
+          "titulo": "Receita no tempo (US$) · Ano → trimestre → mês",
+          "ms": 871.0,
+          "status": 1
+        },
+        {
+          "visual": "5bcf9eee-1464-5467-a",
+          "tipo": "actionButton",
+          "titulo": "Botão",
+          "ms": 427.0,
+          "status": 1
+        },
+        {
+          "visual": "e9971d56-3ab5-586d-8",
+          "tipo": "card",
+          "titulo": "Carga incorporada (UTC)",
+          "ms": 825.0,
+          "status": 1
+        },
+        {
+          "visual": "060e01d6-c044-5cec-b",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 347.0,
+          "status": 1
+        }
+      ],
+      "094a4389-e13f-53b4-9": [
+        {
+          "visual": "33d5e380-f246-50f0-8",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 227.0,
+          "status": 1
+        },
+        {
+          "visual": "5eb2b552-ad71-559d-b",
+          "tipo": "image",
+          "titulo": "Imagem",
+          "ms": 492.0,
+          "status": 1
+        },
+        {
+          "visual": "ef6859e5-fbd6-5e3e-8",
+          "tipo": "card",
+          "titulo": "KPI 07 · Receita: 2024 × 2023 (%)",
+          "ms": 1186.0,
+          "status": 1
+        },
+        {
+          "visual": "047442a3-792a-5b17-a",
+          "tipo": "card",
+          "titulo": "KPI 04 · Ticket médio (US$ por pedido)",
+          "ms": 1185.0,
+          "status": 1
+        },
+        {
+          "visual": "d73f2be2-917d-5078-8",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 219.0,
+          "status": 1
+        },
+        {
+          "visual": "23bfef24-ef66-5dd1-a",
+          "tipo": "pageNavigator",
+          "titulo": "Navegador de página",
+          "ms": 229.0,
+          "status": 1
+        },
+        {
+          "visual": "41f2b955-c8a0-5340-a",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 216.0,
+          "status": 1
+        },
+        {
+          "visual": "15dfda2e-d702-53c5-9",
+          "tipo": "slicer",
+          "titulo": "Segmentação de Dados",
+          "ms": 477.0,
+          "status": 1
+        },
+        {
+          "visual": "105fb3f6-38f7-52d3-b",
+          "tipo": "slicer",
+          "titulo": "Segmentação de Dados",
+          "ms": 473.0,
+          "status": 1
+        },
+        {
+          "visual": "3b7456fa-2ca6-5a73-b",
+          "tipo": "clusteredColumnChart",
+          "titulo": "Pedidos por ano · ↓ detalhar",
+          "ms": 1221.0,
+          "status": 1
+        },
+        {
+          "visual": "8cc34c62-38f0-5ca7-9",
+          "tipo": "lineChart",
+          "titulo": "Receita mensal · 2023 × 2024 (US$)",
+          "ms": 1217.0,
+          "status": 1
+        },
+        {
+          "visual": "47ba4878-6fad-5819-9",
+          "tipo": "slicer",
+          "titulo": "Segmentação de Dados",
+          "ms": 466.0,
+          "status": 1
+        },
+        {
+          "visual": "efa7d740-0ff5-545d-b",
+          "tipo": "actionButton",
+          "titulo": "Botão",
+          "ms": 221.0,
+          "status": 1
+        },
+        {
+          "visual": "9c6e14d2b13e448591fa",
+          "tipo": "clusteredColumnChart",
+          "titulo": "Ticket por ano · US$/pedido · ↓ detalhar",
+          "ms": 1211.0,
+          "status": 1
+        },
+        {
+          "visual": "3c8b535e-f39b-5f76-8",
+          "tipo": "card",
+          "titulo": "Carga incorporada (UTC)",
+          "ms": 1021.0,
+          "status": 1
+        },
+        {
+          "visual": "8a01b69c-bbea-5432-9",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 191.0,
+          "status": 1
+        },
+        {
+          "visual": "32d7b685-c013-5cb0-b",
+          "tipo": "tableEx",
+          "titulo": "Receita e cobertura anual",
+          "ms": 1205.0,
+          "status": 1
+        }
+      ],
+      "0c9df818-4b5f-576f-a": [
+        {
+          "visual": "ffd4f7f8-aecf-5f44-9",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 257.0,
+          "status": 1
+        },
+        {
+          "visual": "24c50eca-dcec-5ab5-9",
+          "tipo": "image",
+          "titulo": "Imagem",
+          "ms": 600.0,
+          "status": 1
+        },
+        {
+          "visual": "009b13ed-2d2e-5e54-a",
+          "tipo": "card",
+          "titulo": "KPI 10 · TOP 5 na receita (%)",
+          "ms": 1048.0,
+          "status": 1
+        },
+        {
+          "visual": "06d76814-12f0-52bb-9",
+          "tipo": "card",
+          "titulo": "KPI 05 · Desconto total (US$)",
+          "ms": 1049.0,
+          "status": 1
+        },
+        {
+          "visual": "ad9c987e-cc8b-5e43-8",
+          "tipo": "card",
+          "titulo": "Apoio · Taxa efetiva (%)",
+          "ms": 1048.0,
+          "status": 1
+        },
+        {
+          "visual": "03860920-806a-553a-8",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 244.0,
+          "status": 1
+        },
+        {
+          "visual": "577a22b1-eded-5d2b-9",
+          "tipo": "pageNavigator",
+          "titulo": "Navegador de página",
+          "ms": 329.0,
+          "status": 1
+        },
+        {
+          "visual": "8dc2e292-7167-5b44-9",
+          "tipo": "clusteredBarChart",
+          "titulo": "KPI 08 · Receita do portfólio (%)",
+          "ms": 1077.0,
+          "status": 1
+        },
+        {
+          "visual": "01053d43-2d4e-5048-9",
+          "tipo": "clusteredBarChart",
+          "titulo": "Os 5 maiores produtos · receita (US$)",
+          "ms": 1074.0,
+          "status": 1
+        },
+        {
+          "visual": "25288412-8800-56fd-8",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 233.0,
+          "status": 1
+        },
+        {
+          "visual": "188a36ec-a8fd-532d-8",
+          "tipo": "slicer",
+          "titulo": "Segmentação de Dados",
+          "ms": 573.0,
+          "status": 1
+        },
+        {
+          "visual": "5ed62b61-d536-5559-a",
+          "tipo": "slicer",
+          "titulo": "Segmentação de Dados",
+          "ms": 572.0,
+          "status": 1
+        },
+        {
+          "visual": "ca578e3f-f30d-5368-b",
+          "tipo": "slicer",
+          "titulo": "Segmentação de Dados",
+          "ms": 571.0,
+          "status": 1
+        },
+        {
+          "visual": "16d240c7-3f26-5b78-8",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 224.0,
+          "status": 1
+        },
+        {
+          "visual": "46a9ed71-7bcb-5a88-9",
+          "tipo": "slicer",
+          "titulo": "Segmentação de Dados",
+          "ms": 568.0,
+          "status": 1
+        },
+        {
+          "visual": "f7f44cff-1c67-5d44-9",
+          "tipo": "actionButton",
+          "titulo": "Botão",
+          "ms": 315.0,
+          "status": 1
+        },
+        {
+          "visual": "e0e91d33-ea10-5911-8",
+          "tipo": "card",
+          "titulo": "Carga incorporada (UTC)",
+          "ms": 880.0,
+          "status": 1
+        },
+        {
+          "visual": "6fbcc485-9b9c-563c-b",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 218.0,
+          "status": 1
+        },
+        {
+          "visual": "c32d1423-88da-5a67-9",
+          "tipo": "pivotTable",
+          "titulo": "Receita, volume e desconto · + abre subcategorias",
+          "ms": 882.0,
+          "status": 1
+        }
+      ],
+      "0de72648-ce2c-5b92-b": [
+        {
+          "visual": "58713f08-a322-5c68-a",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 292.0,
+          "status": 1
+        },
+        {
+          "visual": "5fd892e3-5a71-5832-b",
+          "tipo": "image",
+          "titulo": "Imagem",
+          "ms": 556.0,
+          "status": 1
+        },
+        {
+          "visual": "4643dda8-a3b9-5866-8",
+          "tipo": "clusteredBarChart",
+          "titulo": "KPI 09 · Receita geográfica (%)",
+          "ms": 1014.0,
+          "status": 1
+        },
+        {
+          "visual": "e1dbcc33-c493-5438-a",
+          "tipo": "clusteredBarChart",
+          "titulo": "Receita por tipo de cliente (US$)",
+          "ms": 1011.0,
+          "status": 1
+        },
+        {
+          "visual": "65cbe269-887d-54b7-b",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 281.0,
+          "status": 1
+        },
+        {
+          "visual": "210fe3fd-36f9-5bbe-b",
+          "tipo": "pageNavigator",
+          "titulo": "Navegador de página",
+          "ms": 295.0,
+          "status": 1
+        },
+        {
+          "visual": "f916a480-3b2a-5d9a-8",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 277.0,
+          "status": 1
+        },
+        {
+          "visual": "b4560f88-7a1c-5cf6-a",
+          "tipo": "slicer",
+          "titulo": "Segmentação de Dados",
+          "ms": 541.0,
+          "status": 1
+        },
+        {
+          "visual": "e55c5867-d291-5da5-9",
+          "tipo": "slicer",
+          "titulo": "Segmentação de Dados",
+          "ms": 539.0,
+          "status": 1
+        },
+        {
+          "visual": "4e939583-3ccb-5fa5-b",
+          "tipo": "slicer",
+          "titulo": "Segmentação de Dados",
+          "ms": 538.0,
+          "status": 1
+        },
+        {
+          "visual": "3d007055-187e-53ea-8",
+          "tipo": "actionButton",
+          "titulo": "Botão",
+          "ms": 303.0,
+          "status": 1
+        },
+        {
+          "visual": "29c31e2a-7ccc-5ad2-a",
+          "tipo": "card",
+          "titulo": "Carga incorporada (UTC)",
+          "ms": 830.0,
+          "status": 1
+        },
+        {
+          "visual": "aac8d021-7ad3-50b6-8",
+          "tipo": "textbox",
+          "titulo": "Caixa de texto",
+          "ms": 262.0,
+          "status": 1
+        },
+        {
+          "visual": "095433d5-4ef1-57ee-b",
+          "tipo": "tableEx",
+          "titulo": "Territórios · receita, participação e pedidos",
+          "ms": 892.0,
+          "status": 1
+        },
+        {
+          "visual": "aea774b2-146b-511a-9",
+          "tipo": "tableEx",
+          "titulo": "Compradores e ticket por pedido",
+          "ms": 872.0,
+          "status": 1
+        }
+      ]
+    }
+  },
+  "offline": {
+    "arquivo_teste_identico": true,
+    "servicos_parados": [
+      "postgres",
+      "airflow-apiserver",
+      "airflow-dag-processor",
+      "airflow-scheduler",
+      "airflow-triggerer"
+    ],
+    "porta_5433_indisponivel": true,
+    "abriu_pagina_1_todos": true,
+    "sem_atualizar_dados": true,
+    "quatro_paginas_gui_conferidas": true,
+    "categoria_accessories_top5": 0.6500972652759398,
+    "selecao_bikes_top5_aproximado": 0.2005,
+    "navegacao_lateral_teclado_e_limpeza_testadas": true,
+    "dax_igual_pbip_antes_de_reabrir": true,
+    "servicos_restaurados": true,
+    "observacao_restauracao": "docker compose start também reexecutou airflow-init como dependência, encerrada com êxito. Conteúdos das sete tabelas analíticas permaneceram iguais; nenhum disparo de ETL foi solicitado.",
+    "conexao_pos_restauracao": {
+      "tipo_postgres": true,
+      "host_porta_banco_esperados": true,
+      "credenciais_correspondem_ambiente": true,
+      "runs_ativos": 0,
+      "airflow_init_exit_code": 0
+    }
+  },
+  "evidencias": [
+    {
+      "arquivo": "auxiliares/capturas/marco15/pagina_1.png",
+      "sha256": "9aea9430e269ea43e41559b30424dced460c359dccd8db089ce2e64734776e9e",
+      "bytes": 321092,
+      "origem": "Power BI Desktop Bridge oficial report.snapshot.capture/v2, PBIX reaberto offline; imagens conferidas contra a GUI real."
+    },
+    {
+      "arquivo": "auxiliares/capturas/marco15/pagina_2.png",
+      "sha256": "32f9071dd0688e2b4ccff5ec4c029856e4a8e9d8faab1b8d1023c5a763f61d3f",
+      "bytes": 354366,
+      "origem": "Power BI Desktop Bridge oficial report.snapshot.capture/v2, PBIX reaberto offline; imagens conferidas contra a GUI real."
+    },
+    {
+      "arquivo": "auxiliares/capturas/marco15/pagina_3.png",
+      "sha256": "59f48745f6d064bb8d41fd2e85d3275b8d29e7e508caff560ca41b18d8ed0043",
+      "bytes": 341378,
+      "origem": "Power BI Desktop Bridge oficial report.snapshot.capture/v2, PBIX reaberto offline; imagens conferidas contra a GUI real."
+    },
+    {
+      "arquivo": "auxiliares/capturas/marco15/pagina_4.png",
+      "sha256": "cdb922efebec8505ce81fa6c700f1f7690c1ee63fe4defec76d74a30a4196546",
+      "bytes": 384349,
+      "origem": "Power BI Desktop Bridge oficial report.snapshot.capture/v2, PBIX reaberto offline; imagens conferidas contra a GUI real."
+    },
+    {
+      "arquivo": "auxiliares/capturas/marco15/recorte_accessories.png",
+      "sha256": "0dfe8e9d16ca92ab6173e8dd63fd08e9bd3e4fc7219fb084a77132e900c4bbab",
+      "bytes": 309666,
+      "origem": "Power BI Desktop Bridge oficial report.snapshot.capture/v2, PBIX reaberto offline; imagens conferidas contra a GUI real."
+    }
+  ],
+  "fontes_editaveis": {
+    "arquivos": 96,
+    "alterados_semanticamente": [
+      "dashboard_adventureworks.pbip",
+      "dashboard_adventureworks.Report/definition.pbir",
+      "dashboard_adventureworks.SemanticModel/definition.pbism",
+      "dashboard_adventureworks.Report/definition/report.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/page.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/page.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/page.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/page.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/047442a3-792a-5b17-a/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/105fb3f6-38f7-52d3-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/15dfda2e-d702-53c5-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/23bfef24-ef66-5dd1-a/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/32d7b685-c013-5cb0-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/33d5e380-f246-50f0-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/3b7456fa-2ca6-5a73-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/3c8b535e-f39b-5f76-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/41f2b955-c8a0-5340-a/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/47ba4878-6fad-5819-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/5eb2b552-ad71-559d-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/8a01b69c-bbea-5432-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/8cc34c62-38f0-5ca7-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/d73f2be2-917d-5078-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/ef6859e5-fbd6-5e3e-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/efa7d740-0ff5-545d-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/009b13ed-2d2e-5e54-a/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/01053d43-2d4e-5048-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/03860920-806a-553a-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/06d76814-12f0-52bb-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/16d240c7-3f26-5b78-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/188a36ec-a8fd-532d-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/24c50eca-dcec-5ab5-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/25288412-8800-56fd-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/46a9ed71-7bcb-5a88-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/577a22b1-eded-5d2b-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/5ed62b61-d536-5559-a/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/6fbcc485-9b9c-563c-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/8dc2e292-7167-5b44-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/ad9c987e-cc8b-5e43-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/c32d1423-88da-5a67-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/ca578e3f-f30d-5368-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/e0e91d33-ea10-5911-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/f7f44cff-1c67-5d44-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/ffd4f7f8-aecf-5f44-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/095433d5-4ef1-57ee-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/210fe3fd-36f9-5bbe-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/29c31e2a-7ccc-5ad2-a/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/3d007055-187e-53ea-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/4643dda8-a3b9-5866-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/4e939583-3ccb-5fa5-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/58713f08-a322-5c68-a/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/5fd892e3-5a71-5832-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/65cbe269-887d-54b7-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/aac8d021-7ad3-50b6-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/aea774b2-146b-511a-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/b4560f88-7a1c-5cf6-a/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/e1dbcc33-c493-5438-a/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/e55c5867-d291-5da5-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/f916a480-3b2a-5d9a-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/060e01d6-c044-5cec-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/0c3176f5-12ab-57f9-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/1bcadc8e-1bc5-5b59-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/2fb94e71-144a-583f-9/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/459b1a24-9d6d-5d97-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/45c404ae-0432-5421-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/55368d07-9bb5-51e7-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/5bcf9eee-1464-5467-a/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/66ac3c39-79a7-55d6-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/a6281e41-26e7-5862-a/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/ab2b0555-4434-5867-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/bf6347f5-a0cb-5974-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/d32b1a3b-77a5-5684-b/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/e9971d56-3ab5-586d-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/ed124220-67bf-53a9-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/f42de1e8-db17-597d-8/visual.json",
+      "dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/fc96359f-723c-5242-9/visual.json",
+      "dashboard_adventureworks.SemanticModel/definition/database.tmdl",
+      "dashboard_adventureworks.SemanticModel/definition/model.tmdl",
+      "dashboard_adventureworks.SemanticModel/definition/tables/dim_date.tmdl",
+      "dashboard_adventureworks.SemanticModel/definition/tables/etl_control.tmdl",
+      "dashboard_adventureworks.SemanticModel/definition/tables/fact_sales.tmdl",
+      "dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/9c6e14d2b13e448591fa/visual.json"
+    ],
+    "caches_versionados": false
+  },
+  "nao_executado": [
+    "submissão ao AVA",
+    "teste em segundo computador/versão antiga do Power BI",
+    "teste com leitor de tela",
+    "benchmark de desempenho antes/depois",
+    "revisão dos 22 requisitos ou acabamento do artigo OLAP/ETL"
+  ],
+  "seguranca": {
+    "arquivos_examinados": 139,
+    "conteudos_inclui_zip": 259,
+    "valores_secretos_locais": 5,
+    "ocorrencias": 0,
+    "padroes": "Tokens GitHub e chaves privadas; valores locais UTF-8/UTF-16; arquivos ZIP internos PBIX/DOCX lidos. Não é prova universal de ausência de qualquer segredo. Histórico já publicado não foi reescaneado neste marco.",
+    "binarios_auxiliares_cache_versionados": false
+  },
+  "contextos_sql": {
+    "todos": "true",
+    "2023": "d.year=2023",
+    "2024": "d.year=2024",
+    "loja": "c.customer_type='Loja'",
+    "pessoa": "c.customer_type='Pessoa'",
+    "europe": "t.territory_group='Europe'",
+    "pacific": "t.territory_group='Pacific'",
+    "bikes": "p.category_name='Bikes'",
+    "2024_europe_loja": "d.year=2024 AND t.territory_group='Europe' AND c.customer_type='Loja'",
+    "2023_pacific_pessoa_bikes": "d.year=2023 AND t.territory_group='Pacific' AND c.customer_type='Pessoa' AND p.category_name='Bikes'",
+    "2024_components_loja": "d.year=2024 AND p.category_name='Components' AND c.customer_type='Loja'"
+  },
+  "consultas_dax_adicionais": [
+    "EVALUATE ROW(\"fato\",COUNTROWS(fact_sales),\"datas\",COUNTROWS(dim_date),\"produtos\",COUNTROWS(dim_product),\"clientes\",COUNTROWS(dim_customer),\"territorios\",COUNTROWS(dim_territory),\"controle\",COUNTROWS(etl_control),\"min_data\",MIN(dim_date[full_date]),\"max_data\",MAX(dim_date[full_date]),\"meses\",DISTINCTCOUNT(dim_date[InicioMes]),\"erro_inicio_mes\",COUNTROWS(FILTER(dim_date,dim_date[InicioMes]<>DATE(YEAR(dim_date[full_date]),MONTH(dim_date[full_date]),1))))",
+    "EVALUATE SUMMARIZECOLUMNS(dim_territory[territory_name],TREATAS({2024},dim_date[year]),TREATAS({\"Europe\"},dim_territory[territory_group]),TREATAS({\"Loja\"},dim_customer[customer_type]),\"receita\",[Receita Líquida],\"share\",[Participação na Receita (Território)]) ORDER BY [receita] DESC",
+    "EVALUATE SUMMARIZECOLUMNS(dim_product[product_name],TREATAS({\"Accessories\"},dim_product[category_name]),\"receita_top5\",[Receita dos 5 Maiores Produtos],\"share\",IF(NOT ISBLANK([Receita dos 5 Maiores Produtos]),[Participação na Receita (Categoria)])) ORDER BY [receita_top5] DESC",
+    "EVALUATE CALCULATETABLE(ROW(\"receita\",[Receita Líquida],\"top5\",[Participação dos 5 Maiores Produtos],\"desconto\",[Desconto Total],\"taxa\",[Taxa de Desconto]),dim_product[category_name]=\"Accessories\")",
+    "EVALUATE SUMMARIZECOLUMNS(dim_date[year],dim_territory[territory_group],dim_customer[customer_type],\"crescimento\",[Crescimento Anual da Receita]) ORDER BY dim_date[year],dim_territory[territory_group],dim_customer[customer_type]"
+  ],
+  "referencias_reproducao": {
+    "sql_oficial_preservado": "sql/03_kpis.sql",
+    "dax_real": "auxiliares/fontes_de_edicao/powerbi/dashboard_adventureworks.SemanticModel/definition/tables/fact_sales.tmdl",
+    "adaptacao_sql": "Os predicados de contextos_sql foram aplicados ao JOIN de fact_sales f com dim_date d, dim_product p, dim_customer c e dim_territory t. Categorias/territórios usam SUM(net_amount)/SUM(SUM(net_amount)) OVER() no recorte. TOP5 ordena por receita, com limite de cinco; concentração é soma dos cinco sobre a receita do recorte.",
+    "medidas_corrigidas": "Somente TOPN e seu apoio: receita DESC, product_name ASC. InicioMes é coluna de apresentação; partições e parâmetros preservados."
+  },
+  "commit_dashboard": "2838bb908efcef833f8d9c01e57d5259a85d6d7f"
+}

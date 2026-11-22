@@ -116,7 +116,11 @@ Bruto = quantidade × preço; desconto = bruto × fração, arredondado a quatro
 
 Abra `powerbi/dashboard_adventureworks.pbix` diretamente no Desktop. Ele contém seis tabelas em Importação e permite visualização/edição sem PostgreSQL ou PBIP. As quatro páginas são visão executiva, evolução, produtos/categorias e territórios/clientes.
 
-Ano, grupo e tipo de cliente sincronizam entre páginas; categoria é local da página 3. O cartão KPI 07 fixa 2024/2023 e ignora o filtro de ano. Participações usam o universo selecionado; compare SQL e DAX no mesmo contexto. A narrativa lateral é estática da base completa. Limpar filtros limpa segmentadores; seleções e níveis de drill são desfeitos no próprio visual.
+Ano, grupo e tipo de cliente sincronizam entre páginas; categoria é local da página 3. O cartão KPI 07 e a sazonalidade fixam 2023/2024 e ignoram Ano, respeitando Grupo e Tipo. Participações e TOP 5 usam o universo selecionado; o ranking desempata por nome. A narrativa lateral é fixa da base completa e está identificada em todas as páginas. O eixo mensal mostra toda a série; pedidos e ticket têm escalas separadas.
+
+“Limpar segmentadores” limpa os filtros dos segmentadores desta página, incluindo os gerais sincronizados. Seleções de barras são desfeitas clicando novamente nelas; o drill detalha somente o próprio gráfico, com ↑ para retornar. No Desktop, os botões de navegação/limpeza usam Ctrl+clique; também foram acionados selecionando a opção e usando Ctrl+Enter.
+
+O [Marco 15](auxiliares/auditoria_marco15.md) registra auditoria dos dez KPIs, 338 comparações SQL/DAX, testes reais e cinco capturas finais. O PBIX foi salvo pelo Desktop 2.159.883.0 e reaberto numa cópia idêntica com os serviços do projeto parados, sem atualizar dados. A carga incorporada preservada é de 26/10/2026 18:19 UTC; a data no cartão não consulta o servidor ao vivo. A entrega ao AVA é o PBIX com dados, não o PBIP editável.
 
 Para importar dados novos, faça uma cópia do PBIX, inicie o banco e use Atualizar. Parâmetros: `PostgresServidor=localhost:5433`, `PostgresBanco=Adventureworks`; informe credenciais se solicitado. Confira seis tabelas, quatro páginas e indicadores antes de salvar. Nenhuma atualização é necessária para abrir a entrega.
 

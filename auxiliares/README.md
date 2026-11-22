@@ -2,14 +2,15 @@
 
 Esta pasta acompanha o Git e permite continuar a edicao em outro PC. Nenhum servico, DAG, SQL ou script de bootstrap depende dela. Pode ser removida da entrega; a remocao futura nao apaga o historico publico do Git.
 
-- `fontes_de_edicao/powerbi/`: projeto PBIP completo (95 arquivos), com Report, SemanticModel, recursos e temas. Abra `dashboard_adventureworks.pbip` no Power BI Desktop. O PBIP nao leva o cache de dados: para repovoar o modelo, reconstrua o banco conforme o [README principal](../README.md) e atualize usando suas credenciais locais. O PBIX principal ja contem os dados.
+- `fontes_de_edicao/powerbi/`: projeto PBIP completo (96 arquivos), com Report, SemanticModel, recursos e temas. Abra `dashboard_adventureworks.pbip` no Power BI Desktop. O PBIP nao leva o cache de dados: para repovoar o modelo, reconstrua o banco conforme o [README principal](../README.md) e atualize usando suas credenciais locais. O PBIX principal ja contem os dados.
 - `fontes_de_edicao/star_schema.dbml`: fonte editavel do diagrama incorporado ao artigo.
-- `capturas/`: nove evidencias historicas selecionadas. Os nomes marco10 identificam capturas anteriores; elas nao comprovam uma nova prova visual no Marco 13.
+- `capturas/`: nove evidencias historicas selecionadas e cinco capturas reais do PBIX final em `marco15/`. As capturas Marco 15 registram as quatro paginas e Accessories, em copia reaberta com PostgreSQL parado; as Marco 10 continuam historicas.
 - `documentacao/`: dicionario, indicadores e matriz historica do Marco 11. Sua preservacao nao constitui nova revisao dos 22 requisitos.
 - `dados_bootstrap.json`: fontes publicas, hashes e lista dos 69 CSVs/68 cargas do instalador.
 - `verificacoes_marco11.json` e `verificacoes_marco13.json`: resultados datados e limites de verificacao, sem credenciais ou caminhos de sessoes locais.
 - [Auditoria do Marco 14](auditoria_marco14.md): matriz atual dos 22 pontos, publicacao, testes e pendencias; registros anteriores permanecem historicos.
-- `inventario_portabilidade.json`: decisao, motivo e alternativa transportavel para cada um dos 312 originais externos. Todos continuam preservados no backup externo.
+- [Auditoria do Marco 15](auditoria_marco15.md) e `verificacoes_marco15.json`: KPIs, narrativa, alteracoes efetivas, 338 comparacoes, desempenho medido e homologacao offline do PBIX.
+- `inventario_portabilidade.json`: decisao, motivo e alternativa transportavel para cada um dos 312 originais externos. Todos continuam preservados no backup externo. Os hashes desse inventario sao historicos do Marco 13; os fontes Power BI evoluiram no Marco 15.
 
 Os assets Salesiano e os temas fazem parte do projeto de relatorio existente e foram mantidos para a reproducao academica, sem ampliacao de direitos sobre marcas. Nao foi localizado um template institucional separado entre os originais: o DOCX principal preserva o artigo editavel e a formatacao usada.
 
@@ -17,12 +18,18 @@ DLLs, executaveis, caches, logs brutos, bundles, ZIPs de backups e copias repeti
 
 ## Arvore versionada completa
 
-131 arquivos: 17 funcionais/de entrega e 114 auxiliares. `.env`, `data/`, volumes, logs e `.git/` nao estao nesta arvore de entrega.
+139 arquivos: 17 funcionais/de entrega e 122 auxiliares. `.env`, `data/`, volumes, logs e `.git/` nao estao nesta arvore de entrega.
 
 ```text
 unisales-olap-etl-adventureworks/
 ├── auxiliares/
 │   ├── capturas/
+│   │   ├── marco15/
+│   │   │   ├── pagina_1.png
+│   │   │   ├── pagina_2.png
+│   │   │   ├── pagina_3.png
+│   │   │   ├── pagina_4.png
+│   │   │   └── recorte_accessories.png
 │   │   ├── 00_star_schema.png
 │   │   ├── 03_dag_grafo.png
 │   │   ├── 08_execucao3_log_extract.png
@@ -68,6 +75,8 @@ unisales-olap-etl-adventureworks/
 │   │   │   │   │   │   │   │   ├── 8a01b69c-bbea-5432-9/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── 8cc34c62-38f0-5ca7-9/
+│   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   ├── 9c6e14d2b13e448591fa/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── d73f2be2-917d-5078-8/
 │   │   │   │   │   │   │   │   │   └── visual.json
@@ -221,11 +230,13 @@ unisales-olap-etl-adventureworks/
 │   │   │   └── dashboard_adventureworks.pbip
 │   │   └── star_schema.dbml
 │   ├── auditoria_marco14.md
+│   ├── auditoria_marco15.md
 │   ├── dados_bootstrap.json
 │   ├── inventario_portabilidade.json
 │   ├── README.md
 │   ├── verificacoes_marco11.json
-│   └── verificacoes_marco13.json
+│   ├── verificacoes_marco13.json
+│   └── verificacoes_marco15.json
 ├── dags/
 │   └── adventureworks_sales_dw.py
 ├── docker/
