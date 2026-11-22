@@ -2,83 +2,119 @@
 
 Luiz Gabriel de Oliveira Ferreira · RA 6924106557 · Centro Universitário Salesiano.
 
-AdventureWorks OLTP no PostgreSQL → `stg` → Star Schema em `dw` → dez KPIs SQL e Power BI. O banco `airflow` guarda metadados; o banco `Adventureworks` guarda origem, staging e DW. Ambos usam o mesmo PostgreSQL 16. A imagem oficial contém Airflow 3.3.1 e provider PostgreSQL 7.0.1.
+AdventureWorks OLTP no PostgreSQL → staging `stg` → Star Schema em `dw` → dez KPIs SQL e Power BI. O banco `Adventureworks` contém origem e dados analíticos; o banco `airflow` contém os metadados de execução. A ETL recorrente lê nove tabelas do banco, sem ler CSVs.
 
-## Instalar e executar
+## Arquivos
 
-Use Docker Desktop em execução e PowerShell na raiz do repositório. Python prepara a origem; Power BI Desktop abre o dashboard.
+| Caminho | Finalidade |
+|---|---|
+| `dags/adventureworks_sales_dw.py` | DAG incremental, carga e validações |
+| `sql/00_validate_source.sql` | Conferência das nove tabelas de origem |
+| `sql/01_create_dw.sql`, `sql/02_create_staging.sql` | Criação idempotente do DW, controle e staging |
+| `sql/03_kpis.sql`, `sql/04_validation.sql` | Dez indicadores e conferência de integridade |
+| `scripts/prepare_adventureworks.py` | Download e preparação inicial da origem |
+| `scripts/configure_airflow_connection.py` | Cadastro da conexão usada pela DAG |
+| `docker-compose.yml`, `docker/postgres-init/` | Serviços, volumes e criação inicial do banco |
+| [Artigo OLAP/ETL](docs/artigo_olap_etl_adventureworks.docx) | Artigo editável com diagrama e evidências incorporados |
+| [Dashboard](powerbi/dashboard_adventureworks.pbix) | Quatro páginas com modelo, visuais e dados incorporados |
 
-1. Copie `.env.example` para `.env`. Troque as duas senhas e as três chaves. Gere a senha PostgreSQL e os segredos da API/JWT com `secrets.token_hex(24)` ou `secrets.token_hex(32)`, evitando caracteres reservados na URL do metadatabase. Gere Fernet com `base64.urlsafe_b64encode(secrets.token_bytes(32)).decode()`. Não publique `.env`.
-2. Confira a configuração e inicie:
+## Preparar o ambiente
 
-```powershell
+Requisitos: Docker Desktop em execução, Python 3 e PowerShell. Power BI Desktop abre e edita o dashboard. A preparação usa a biblioteca padrão do Python; a imagem `apache/airflow:3.3.1` contém o provider PostgreSQL 7.0.1. O banco usa `postgres:16-alpine`.
+
+Copie `.env.example` para `.env` e preencha as duas senhas e as três chaves antes de iniciar. Para senha PostgreSQL e segredos API/JWT, use valores aleatórios hexadecimais, evitando caracteres reservados na URL SQLAlchemy. Gere Fernet com `base64.urlsafe_b64encode(secrets.token_bytes(32)).decode()`; os módulos `base64` e `secrets` são da biblioteca padrão. Preserve `.env` local e a chave Fernet usada no volume existente.
+
+| Parâmetros | Papel |
+|---|---|
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Usuário, senha e banco de metadados; banco padrão `airflow` |
+| `POSTGRES_PORT`, `AIRFLOW_PORT` | Portas externas 5433 e 8080, somente em 127.0.0.1 |
+| `AIRFLOW_FERNET_KEY`, `AIRFLOW_API_SECRET_KEY`, `AIRFLOW_JWT_SECRET` | Criptografia de conexões, sessão/API e assinatura de tokens |
+| `_AIRFLOW_WWW_USER_USERNAME`, `_AIRFLOW_WWW_USER_PASSWORD` | Administrador inicial |
+| `AIRFLOW_UID`, `AIRFLOW_LOAD_EXAMPLES`, `AIRFLOW_LOGGING_LEVEL` | UID 50000, exemplos desativados e logs INFO |
+| `AIRFLOW_PARALLELISM`, `AIRFLOW_MAX_ACTIVE_TASKS_PER_DAG` | Paralelismo global 4 e padrão por DAG 2; a DAG limita runs/tasks a 1 |
+| `AIRFLOW_TIMEZONE`, `_PIP_ADDITIONAL_REQUIREMENTS` | São Paulo e pacotes extras vazios |
+
+Na raiz do projeto:
+
+~~~powershell
+Copy-Item .env.example .env
+~~~
+
+Depois de configurar os valores:
+
+~~~powershell
 docker compose config --quiet
 docker compose up airflow-init
 docker compose up -d
 docker compose ps
-```
+~~~
 
-`airflow-init` migra os metadados, cadastra/atualiza `adventureworks_db` e cria o administrador se necessário. Credenciais vêm de `.env`. Não se usa `AIRFLOW_CONN_ADVENTUREWORKS_DB` para ocultar/sobrepor o cadastro.
+A inicialização migra os metadados, cadastra `adventureworks_db` e cria o administrador. A conexão interna usa `postgres:5432`, banco `Adventureworks` e credenciais do ambiente. Confira-a em [Airflow](http://localhost:8080), Admin → Connections.
 
-3. **Somente num banco novo e vazio**, prepare e importe a origem:
+**Somente em banco novo e vazio**, prepare e importe a origem:
 
-```powershell
+~~~powershell
 python scripts/prepare_adventureworks.py
 docker compose exec -T postgres sh -c 'cd /data/adventureworks && psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d Adventureworks -f install.sql'
-```
+~~~
 
-Se a origem já existe, não repita o instalador. Em qualquer caso, confira-a:
+O pacote Microsoft e o instalador AdventureWorks for Postgres servem apenas ao bootstrap. Os arquivos ficam em `data/adventureworks`, fora do Git. Não repita o instalador sobre uma origem existente. Computadores novos precisam de internet para baixar a imagem e o pacote público.
 
-```powershell
+## Executar e conferir
+
+Valide a origem e ative a DAG:
+
+~~~powershell
 docker compose exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d Adventureworks -f /sql/00_validate_source.sql'
-```
-
-O pacote Microsoft é usado apenas na preparação inicial. **A DAG recorrente extrai de nove tabelas do PostgreSQL, sem ler CSVs.**
-
-4. Abra [Airflow](http://localhost:8080), confira `Admin → Connections → adventureworks_db` e a DAG `adventureworks_sales_dw`. Depois de validar a origem, ative:
-
-```powershell
 docker compose exec -T airflow-scheduler airflow dags unpause adventureworks_sales_dw
-```
+~~~
 
-Cron `0 6 * * *`, às 06h de São Paulo, `catchup=False`, uma execução e uma task por vez. Ao ativar, o scheduler pode disparar o horário elegível mais recente. Uma execução manual adicional usa `airflow dags trigger adventureworks_sales_dw` no mesmo serviço.
+Agendamento diário às 06h em `America/Sao_Paulo`, com `catchup=False`, `max_active_runs=1` e `max_active_tasks=1`. Ao ativar, o scheduler pode executar o horário elegível mais recente. Computador e Docker precisam permanecer ligados. Disparo manual:
 
-```text
-prepare_staging → extract_incremental → load_dimensions
-→ load_fact_sales → validate_load → update_watermark
-```
+~~~powershell
+docker compose exec -T airflow-scheduler airflow dags trigger adventureworks_sales_dw
+~~~
 
-5. No **DBeaver**, conecte ao PostgreSQL em `localhost:5433`, banco `Adventureworks`, com as credenciais de `.env`. Execute `sql/04_validation.sql` e as dez consultas de `sql/03_kpis.sql`. O procedimento está na [documentação técnica](docs/documentacao_tecnica.md).
-6. Pare com `docker compose stop`; retome com `docker compose up -d`. Preserve `unisales-etl_postgres-db-volume`. As portas são publicadas somente em `127.0.0.1`; o PostgreSQL de outros projetos na porta 5432 não é alterado.
+Seis tasks: preparação → extração → dimensões → fato → validação → watermark. A interface mostra grafo, estados e logs. Confira integridade e indicadores:
 
-## Entregas e fontes
+~~~powershell
+docker compose exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d Adventureworks -f /sql/04_validation.sql'
+docker compose exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d Adventureworks -f /sql/03_kpis.sql'
+~~~
 
-| Caminho | Finalidade |
+As dez consultas seguem a ordem dos aliases. No DBeaver, use PostgreSQL, `localhost:5433`, banco `Adventureworks` e credenciais de `.env`.
+
+## Modelo e indicadores
+
+`dw.fact_sales` tem **uma linha por item de pedido**, identificada por `sales_order_detail_id`; pedidos usam contagem distinta de `sales_order_id`. Quatro FKs ligam data, produto, cliente e território. Produto, cliente e território têm chaves substitutas e naturais únicas; data usa AAAAMMDD. Tipos e restrições estão no DDL.
+
+A staging é esvaziada no início do run. `source_modified_at` é o maior `modifieddate` entre as nove tabelas de origem; extraem-se somente itens posteriores ao watermark. UPSERT preserva chaves e evita duplicatas. Cinco verificações conferem staging/fato, dimensões, duplicatas e cálculos. A marca avança somente após sucesso. `dw.etl_control` guarda marca, horário e quantidade do último lote.
+
+| KPI | Definição |
 |---|---|
-| `docs/artigo_olap_etl_adventureworks.docx` | Artigo de OLAP/ETL; nove páginas renderizadas e revistas no Marco 11 |
-| `powerbi/dashboard_adventureworks.pbix` | Dashboard com dados incorporados; quatro páginas, dez KPIs, identidade Salesiano e narrativa lateral |
-| `powerbi/dashboard_adventureworks.pbip` e suas duas pastas | Fonte editável; preserve todos os arquivos internos |
-| `powerbi/README.md` | Validações, filtros e cuidados com atualização |
-| `docs/star_schema.dbml`, `docs/prints/` | Diagrama-fonte e evidências; a figura atual da estrela ainda é PlantUML |
-| `docs/dicionario_dados.md`, `docs/indicadores.md` | Dicionário e definição dos KPIs |
-| `docs/documentacao_tecnica.md` | Conexões, variáveis, tarefas, incrementalidade e DBeaver |
-| `docs/conformidade_academica.md` | Matriz dos 22 reforços do professor |
-| `docs/validacao.json` | Resultados compactos da última validação, com data, comandos e limites |
+| 01 | Receita líquida: soma de bruto menos desconto |
+| 02 | Pedidos distintos |
+| 03 | Soma das quantidades vendidas |
+| 04 | Ticket: receita líquida ÷ pedidos |
+| 05 | Soma dos descontos concedidos |
+| 06 | Clientes compradores distintos |
+| 07 | Crescimento anual entre anos com vendas nos 12 meses |
+| 08 | Participação da categoria na receita |
+| 09 | Participação do território na receita |
+| 10 | Receita dos cinco maiores produtos ÷ receita total |
 
-O professor dispensou apresentação/defesa do Dashboard e artigo separado, conforme informação do aluno. A defesa de OLAP/ETL permanece prevista. O artigo mantém o [link real do repositório](https://github.com/LuidyOn/unisales-olap-etl-adventureworks); a consulta sem autenticação retornou 404 em 22/11/2026. Confirme o acesso do professor antes da entrega; a visibilidade não foi alterada.
+Bruto = quantidade × preço; desconto = bruto × fração, arredondado a quatro casas; líquido = bruto − desconto. A base cobre 30/05/2022 a 29/06/2025; 2022 e 2025 são parciais, e a comparação anual completa é 2024/2023. Receita não representa lucro; não há custos.
 
-## Estrutura e limites
+## Power BI e persistência
 
-Esta raiz continua sendo o **Projeto**, sem mover `.git`, o Compose ou o PBIP. `config/`, `plugins/`, `logs/` e `data/` são montagens; dados e logs locais ficam fora do Git.
+Abra `powerbi/dashboard_adventureworks.pbix` diretamente no Desktop. Ele contém seis tabelas em Importação e permite visualização/edição sem PostgreSQL ou PBIP. As quatro páginas são visão executiva, evolução, produtos/categorias e territórios/clientes.
 
-A reorganização do Marco 11 retirou 15 arquivos rastreados e os provisórios dos Marcos 10/11 de `logs/`. A entrega passou de 152 para 140 arquivos rastreados, incluindo duas capturas atuais do Airflow e um registro compacto de validação. Relatórios internos, inventários extensos, capturas repetidas, prévias do artigo e materiais opcionais de geração/conferência estão em `../Auxiliares/AdventureWorks_Marco11_2026-11-22/`, com manifesto e cópias verificadas. Essa pasta não está no GitHub: transporte-a junto com o projeto quando precisar desses auxiliares.
+Ano, grupo e tipo de cliente sincronizam entre páginas; categoria é local da página 3. O cartão KPI 07 fixa 2024/2023 e ignora o filtro de ano. Participações usam o universo selecionado; compare SQL e DAX no mesmo contexto. A narrativa lateral é estática da base completa. Limpar filtros limpa segmentadores; seleções e níveis de drill são desfeitos no próprio visual.
 
-O PBIP e seus 95 componentes/recursos são a fonte editável do dashboard e permanecem completos. A geração antiga foi preservada em Auxiliares com seus recursos; ela não participa do runtime nem é necessária para editar o PBIP no Desktop. As medidas ficam nos arquivos TMDL, sem uma segunda lista DAX no projeto.
+Para importar dados novos, faça uma cópia do PBIX, inicie o banco e use Atualizar. Parâmetros: `PostgresServidor=localhost:5433`, `PostgresBanco=Adventureworks`; informe credenciais se solicitado. Confira seis tabelas, quatro páginas e indicadores antes de salvar. Nenhuma atualização é necessária para abrir a entrega.
 
-Evidências essenciais em `docs/prints/`: `00_star_schema.png` e `03_dag_grafo.png` são fontes das figuras do artigo; os logs `06` a `10` registram testes históricos de carga/zero/alteração/watermark. As imagens `marco10_powerbi_*` preservadas mostram as quatro páginas e interações reais de 21/11/2026; `marco10_powerbi_offline.png` mostra a visão executiva. `airflow_conexao.jpg` e `airflow_agendamento.jpg` registram a UI conferida em 22/11/2026. Testes atuais e pendências estão em `docs/validacao.json` e na matriz de conformidade.
+Pare com `docker compose stop` e retome com `docker compose up -d`. Dados e logs persistem em `unisales-etl_postgres-db-volume` e `unisales-etl_airflow-logs`. Preserve os volumes. A operação e a entrega não dependem de diretórios auxiliares externos.
 
-O watermark não cobre exclusões físicas, mudanças sem `modifieddate` atualizado nem datas iguais/anteriores à marca global. Dimensões são tipo 1. Tasks usam transações separadas; uma falha pode deixar cargas parciais, embora a marca não avance. Reexecute a DAG inteira sem sobrepor runs ou limpar tasks antigas durante outra carga. O Power BI é Importação e só muda após atualizar e salvar no Desktop.
+## Limites
 
-Validação atual: uma nova DAG run completa, cinco verificações sem erro, 121.317 itens na fato, 51 comparações SQL × DAX sem divergência a duas casas e abertura nova do PBIX com PostgreSQL parado. O PBIX não foi salvo nem atualizado. A narrativa lateral continua uma análise estática do período completo, identificada no próprio painel; filtros e drills alteram os visuais.
-
-Pendências: exportação real do diagrama pelo dbdiagram.io, acabamento institucional final do artigo, demonstração no DBeaver, observação de disparos automáticos em dias distintos e revisão/ensaio do aluno. Combinações de filtros e interações não foram testadas exaustivamente. O relatório distingue configuração de testes reais.
+O watermark não detecta exclusões físicas, mudanças sem `modifieddate` atualizado nem datas iguais/anteriores à marca global. Dimensões são tipo 1. Tasks usam transações separadas: falhas podem deixar gravações parciais, sem avanço da marca. Reexecute a DAG inteira, sem sobrepor runs ou limpar tasks antigas durante outra carga.

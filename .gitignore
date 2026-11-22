@@ -1,33 +1,13 @@
-# credenciais e configuração local
 .env
 .env.*
 !.env.example
 ~$*
 .~lock.*#
-
-# Python
 __pycache__/
 *.pyc
 venv/
 .venv/
-
-# Airflow (logs, plugins e configuração gerados localmente)
-logs/*
-!logs/.gitkeep
-airflow.cfg
-airflow.db
-webserver_config.py
-*.log
-
-# dados baixados pelo script de preparação do AdventureWorks
 data/*
-!data/.gitkeep
-
-# IDEs
+*.log
 .idea/
 .vscode/
-
-# Power BI Desktop: cache e configuracoes locais criados ao abrir o projeto PBIP
-powerbi/**/.pbi/
-powerbi/**/*.abf
-powerbi/**/localSettings.json
