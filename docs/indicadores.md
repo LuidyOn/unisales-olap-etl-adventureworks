@@ -70,7 +70,7 @@ As 16 fórmulas autoritativas estão nos arquivos TMDL das tabelas `fact_sales` 
 ## 3. Regras de leitura
 
 - **Filtros.** Os indicadores respeitam os segmentadores aplicáveis. A exceção é o cartão do KPI 07: fixa 2024 × 2023 e ignora o segmentador de ano, mantendo grupo de territórios e tipo de cliente. Categoria é um filtro local da página 3. As participações dos KPIs 08 e 09 usam como denominador a receita selecionada (`ALLSELECTED`): com grupo em "Europe", o KPI 09 mostra cada território dentro da Europa. Os textos laterais indicam que seus números se referem ao período completo sem filtros.
-- **Anos parciais.** A base começa em 30/05/2022 e termina em 29/06/2025. Por isso o KPI 07 só compara anos completos (a única comparação válida é 2024 × 2023). Comparar 2023 com os sete meses de 2022, ou o primeiro semestre de 2025 com 2024 inteiro, mostraria diferença de cobertura e não crescimento.
+- **Anos parciais.** A base começa em 30/05/2022 e termina em 29/06/2025. Por isso o KPI 07 só compara anos completos (a única comparação válida é 2024 × 2023). Comparar 2023 com os oito meses com vendas de 2022, ou o primeiro semestre de 2025 com 2024 inteiro, mostraria diferença de cobertura e não crescimento.
 - **Receita não é lucro.** O DW não tem custo dos produtos; os indicadores medem faturamento, não rentabilidade.
 
 ## 4. Mudança na definição dos KPIs 07 a 10
