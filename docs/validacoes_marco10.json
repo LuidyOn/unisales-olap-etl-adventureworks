@@ -1,0 +1,2575 @@
+{
+  "coleta_local": "2026-11-21",
+  "timezone": "America/Sao_Paulo",
+  "ambiente_recriado_em_volume_novo": true,
+  "versoes": {
+    "airflow": "3.3.1",
+    "provider_postgres": "7.0.1",
+    "postgres": "16-alpine",
+    "docker_engine": "29.7.2",
+    "powerbi_desktop": "2.159.883.0"
+  },
+  "runtime": {
+    "airflow_import_errors": {},
+    "dag": {
+      "timetable": "CronTriggerTimetable",
+      "schedule_source": "0 6 * * *",
+      "timezone": "America/Sao_Paulo",
+      "catchup": false,
+      "max_active_runs": 1,
+      "max_active_tasks": 1,
+      "tasks": {
+        "prepare_staging": [
+          "extract_incremental"
+        ],
+        "extract_incremental": [
+          "load_dimensions"
+        ],
+        "load_dimensions": [
+          "load_fact_sales"
+        ],
+        "load_fact_sales": [
+          "validate_load"
+        ],
+        "validate_load": [
+          "update_watermark"
+        ],
+        "update_watermark": []
+      }
+    },
+    "environment_connection_present": false,
+    "connection": {
+      "columns": [
+        "conn_id",
+        "conn_type",
+        "host",
+        "port",
+        "schema",
+        "is_encrypted"
+      ],
+      "rows": [
+        [
+          "adventureworks_db",
+          "postgres",
+          "postgres",
+          5432,
+          "Adventureworks",
+          true
+        ]
+      ]
+    },
+    "dag_runs": {
+      "columns": [
+        "run_id",
+        "run_type",
+        "state",
+        "start_date",
+        "end_date"
+      ],
+      "rows": [
+        [
+          "scheduled__2026-11-21T09:00:00+00:00",
+          "scheduled",
+          "success",
+          "2026-11-22 01:58:28.131289+00:00",
+          "2026-11-22 01:59:26.663756+00:00"
+        ],
+        [
+          "marco10_inicial_20261121",
+          "manual",
+          "success",
+          "2026-11-22 02:02:12.719415+00:00",
+          "2026-11-22 02:02:29.568301+00:00"
+        ]
+      ]
+    },
+    "task_instances": {
+      "columns": [
+        "run_id",
+        "task_id",
+        "state"
+      ],
+      "rows": [
+        [
+          "marco10_inicial_20261121",
+          "extract_incremental",
+          "success"
+        ],
+        [
+          "marco10_inicial_20261121",
+          "load_dimensions",
+          "success"
+        ],
+        [
+          "marco10_inicial_20261121",
+          "load_fact_sales",
+          "success"
+        ],
+        [
+          "marco10_inicial_20261121",
+          "prepare_staging",
+          "success"
+        ],
+        [
+          "marco10_inicial_20261121",
+          "update_watermark",
+          "success"
+        ],
+        [
+          "marco10_inicial_20261121",
+          "validate_load",
+          "success"
+        ],
+        [
+          "scheduled__2026-11-21T09:00:00+00:00",
+          "extract_incremental",
+          "success"
+        ],
+        [
+          "scheduled__2026-11-21T09:00:00+00:00",
+          "load_dimensions",
+          "success"
+        ],
+        [
+          "scheduled__2026-11-21T09:00:00+00:00",
+          "load_fact_sales",
+          "success"
+        ],
+        [
+          "scheduled__2026-11-21T09:00:00+00:00",
+          "prepare_staging",
+          "success"
+        ],
+        [
+          "scheduled__2026-11-21T09:00:00+00:00",
+          "update_watermark",
+          "success"
+        ],
+        [
+          "scheduled__2026-11-21T09:00:00+00:00",
+          "validate_load",
+          "success"
+        ]
+      ]
+    },
+    "counts": {
+      "columns": [
+        "?column?",
+        "count"
+      ],
+      "rows": [
+        [
+          "dim_product",
+          266
+        ],
+        [
+          "dim_territory",
+          10
+        ],
+        [
+          "dim_date",
+          1124
+        ],
+        [
+          "dim_customer",
+          19119
+        ],
+        [
+          "fact_sales",
+          121317
+        ],
+        [
+          "source_details",
+          121317
+        ]
+      ]
+    },
+    "watermark": {
+      "columns": [
+        "process_name",
+        "last_successful_modified_at",
+        "last_run_at",
+        "last_rows_processed"
+      ],
+      "rows": [
+        [
+          "adventureworks_sales_dw",
+          "2025-09-11 11:15:07.497000",
+          "2026-11-22 02:02:28.455937",
+          0
+        ]
+      ]
+    },
+    "catalog_columns": {
+      "columns": [
+        "table_name",
+        "column_name",
+        "data_type",
+        "character_maximum_length",
+        "numeric_precision",
+        "numeric_scale",
+        "is_nullable"
+      ],
+      "rows": [
+        [
+          "dim_customer",
+          "customer_key",
+          "integer",
+          null,
+          32,
+          0,
+          "NO"
+        ],
+        [
+          "dim_customer",
+          "customer_id",
+          "integer",
+          null,
+          32,
+          0,
+          "NO"
+        ],
+        [
+          "dim_customer",
+          "customer_name",
+          "character varying",
+          150,
+          null,
+          null,
+          "YES"
+        ],
+        [
+          "dim_customer",
+          "customer_type",
+          "character varying",
+          10,
+          null,
+          null,
+          "NO"
+        ],
+        [
+          "dim_date",
+          "date_key",
+          "integer",
+          null,
+          32,
+          0,
+          "NO"
+        ],
+        [
+          "dim_date",
+          "full_date",
+          "date",
+          null,
+          null,
+          null,
+          "NO"
+        ],
+        [
+          "dim_date",
+          "day",
+          "smallint",
+          null,
+          16,
+          0,
+          "NO"
+        ],
+        [
+          "dim_date",
+          "month",
+          "smallint",
+          null,
+          16,
+          0,
+          "NO"
+        ],
+        [
+          "dim_date",
+          "month_name",
+          "character varying",
+          20,
+          null,
+          null,
+          "NO"
+        ],
+        [
+          "dim_date",
+          "quarter",
+          "smallint",
+          null,
+          16,
+          0,
+          "NO"
+        ],
+        [
+          "dim_date",
+          "year",
+          "smallint",
+          null,
+          16,
+          0,
+          "NO"
+        ],
+        [
+          "dim_product",
+          "product_key",
+          "integer",
+          null,
+          32,
+          0,
+          "NO"
+        ],
+        [
+          "dim_product",
+          "product_id",
+          "integer",
+          null,
+          32,
+          0,
+          "NO"
+        ],
+        [
+          "dim_product",
+          "product_name",
+          "character varying",
+          100,
+          null,
+          null,
+          "NO"
+        ],
+        [
+          "dim_product",
+          "subcategory_name",
+          "character varying",
+          100,
+          null,
+          null,
+          "YES"
+        ],
+        [
+          "dim_product",
+          "category_name",
+          "character varying",
+          100,
+          null,
+          null,
+          "YES"
+        ],
+        [
+          "dim_territory",
+          "territory_key",
+          "integer",
+          null,
+          32,
+          0,
+          "NO"
+        ],
+        [
+          "dim_territory",
+          "territory_id",
+          "integer",
+          null,
+          32,
+          0,
+          "NO"
+        ],
+        [
+          "dim_territory",
+          "territory_name",
+          "character varying",
+          50,
+          null,
+          null,
+          "NO"
+        ],
+        [
+          "dim_territory",
+          "country_region_code",
+          "character varying",
+          3,
+          null,
+          null,
+          "NO"
+        ],
+        [
+          "dim_territory",
+          "territory_group",
+          "character varying",
+          50,
+          null,
+          null,
+          "NO"
+        ],
+        [
+          "etl_control",
+          "process_name",
+          "character varying",
+          50,
+          null,
+          null,
+          "NO"
+        ],
+        [
+          "etl_control",
+          "last_successful_modified_at",
+          "timestamp without time zone",
+          null,
+          null,
+          null,
+          "YES"
+        ],
+        [
+          "etl_control",
+          "last_run_at",
+          "timestamp without time zone",
+          null,
+          null,
+          null,
+          "YES"
+        ],
+        [
+          "etl_control",
+          "last_rows_processed",
+          "integer",
+          null,
+          32,
+          0,
+          "YES"
+        ],
+        [
+          "fact_sales",
+          "sales_order_detail_id",
+          "integer",
+          null,
+          32,
+          0,
+          "NO"
+        ],
+        [
+          "fact_sales",
+          "sales_order_id",
+          "integer",
+          null,
+          32,
+          0,
+          "NO"
+        ],
+        [
+          "fact_sales",
+          "date_key",
+          "integer",
+          null,
+          32,
+          0,
+          "NO"
+        ],
+        [
+          "fact_sales",
+          "product_key",
+          "integer",
+          null,
+          32,
+          0,
+          "NO"
+        ],
+        [
+          "fact_sales",
+          "customer_key",
+          "integer",
+          null,
+          32,
+          0,
+          "NO"
+        ],
+        [
+          "fact_sales",
+          "territory_key",
+          "integer",
+          null,
+          32,
+          0,
+          "NO"
+        ],
+        [
+          "fact_sales",
+          "order_qty",
+          "smallint",
+          null,
+          16,
+          0,
+          "NO"
+        ],
+        [
+          "fact_sales",
+          "unit_price",
+          "numeric",
+          null,
+          19,
+          4,
+          "NO"
+        ],
+        [
+          "fact_sales",
+          "unit_price_discount",
+          "numeric",
+          null,
+          5,
+          4,
+          "NO"
+        ],
+        [
+          "fact_sales",
+          "gross_amount",
+          "numeric",
+          null,
+          19,
+          4,
+          "NO"
+        ],
+        [
+          "fact_sales",
+          "discount_amount",
+          "numeric",
+          null,
+          19,
+          4,
+          "NO"
+        ],
+        [
+          "fact_sales",
+          "net_amount",
+          "numeric",
+          null,
+          19,
+          4,
+          "NO"
+        ],
+        [
+          "fact_sales",
+          "source_modified_at",
+          "timestamp without time zone",
+          null,
+          null,
+          null,
+          "NO"
+        ]
+      ]
+    },
+    "catalog_constraints": {
+      "columns": [
+        "conname",
+        "contype",
+        "conrelid",
+        "pg_get_constraintdef"
+      ],
+      "rows": [
+        [
+          "fk_fact_sales_customer",
+          "f",
+          "dw.fact_sales",
+          "FOREIGN KEY (customer_key) REFERENCES dw.dim_customer(customer_key)"
+        ],
+        [
+          "fk_fact_sales_date",
+          "f",
+          "dw.fact_sales",
+          "FOREIGN KEY (date_key) REFERENCES dw.dim_date(date_key)"
+        ],
+        [
+          "fk_fact_sales_product",
+          "f",
+          "dw.fact_sales",
+          "FOREIGN KEY (product_key) REFERENCES dw.dim_product(product_key)"
+        ],
+        [
+          "fk_fact_sales_territory",
+          "f",
+          "dw.fact_sales",
+          "FOREIGN KEY (territory_key) REFERENCES dw.dim_territory(territory_key)"
+        ],
+        [
+          "pk_dim_customer",
+          "p",
+          "dw.dim_customer",
+          "PRIMARY KEY (customer_key)"
+        ],
+        [
+          "pk_dim_date",
+          "p",
+          "dw.dim_date",
+          "PRIMARY KEY (date_key)"
+        ],
+        [
+          "pk_dim_product",
+          "p",
+          "dw.dim_product",
+          "PRIMARY KEY (product_key)"
+        ],
+        [
+          "pk_dim_territory",
+          "p",
+          "dw.dim_territory",
+          "PRIMARY KEY (territory_key)"
+        ],
+        [
+          "pk_etl_control",
+          "p",
+          "dw.etl_control",
+          "PRIMARY KEY (process_name)"
+        ],
+        [
+          "pk_fact_sales",
+          "p",
+          "dw.fact_sales",
+          "PRIMARY KEY (sales_order_detail_id)"
+        ],
+        [
+          "uq_dim_customer_customer_id",
+          "u",
+          "dw.dim_customer",
+          "UNIQUE (customer_id)"
+        ],
+        [
+          "uq_dim_date_full_date",
+          "u",
+          "dw.dim_date",
+          "UNIQUE (full_date)"
+        ],
+        [
+          "uq_dim_product_product_id",
+          "u",
+          "dw.dim_product",
+          "UNIQUE (product_id)"
+        ],
+        [
+          "uq_dim_territory_territory_id",
+          "u",
+          "dw.dim_territory",
+          "UNIQUE (territory_id)"
+        ]
+      ]
+    },
+    "filter_europe": {
+      "columns": [
+        "round"
+      ],
+      "rows": [
+        [
+          "172.10"
+        ]
+      ]
+    },
+    "filter_bikes": {
+      "columns": [
+        "round"
+      ],
+      "rows": [
+        [
+          "20.05"
+        ]
+      ]
+    },
+    "kpi_01": {
+      "columns": [
+        "receita_liquida_total"
+      ],
+      "rows": [
+        [
+          "109846381.39"
+        ]
+      ]
+    },
+    "kpi_02": {
+      "columns": [
+        "total_pedidos"
+      ],
+      "rows": [
+        [
+          31465
+        ]
+      ]
+    },
+    "kpi_03": {
+      "columns": [
+        "itens_vendidos"
+      ],
+      "rows": [
+        [
+          274914
+        ]
+      ]
+    },
+    "kpi_04": {
+      "columns": [
+        "ticket_medio_pedido"
+      ],
+      "rows": [
+        [
+          "3491.07"
+        ]
+      ]
+    },
+    "kpi_05": {
+      "columns": [
+        "desconto_total"
+      ],
+      "rows": [
+        [
+          "527507.93"
+        ]
+      ]
+    },
+    "kpi_06": {
+      "columns": [
+        "clientes_distintos"
+      ],
+      "rows": [
+        [
+          19119
+        ]
+      ]
+    },
+    "kpi_07": {
+      "columns": [
+        "ano",
+        "meses_com_venda",
+        "receita_liquida",
+        "receita_ano_anterior",
+        "crescimento_pct"
+      ],
+      "rows": [
+        [
+          2022,
+          8,
+          "14561051.59",
+          null,
+          null
+        ],
+        [
+          2023,
+          12,
+          "31604921.94",
+          "14561051.59",
+          null
+        ],
+        [
+          2024,
+          12,
+          "43671889.49",
+          "31604921.94",
+          "38.18"
+        ],
+        [
+          2025,
+          6,
+          "20008518.36",
+          "43671889.49",
+          null
+        ]
+      ]
+    },
+    "kpi_08": {
+      "columns": [
+        "categoria",
+        "receita_liquida",
+        "participacao_pct"
+      ],
+      "rows": [
+        [
+          "Bikes",
+          "94651172.70",
+          "86.17"
+        ],
+        [
+          "Components",
+          "11802593.29",
+          "10.74"
+        ],
+        [
+          "Clothing",
+          "2120542.52",
+          "1.93"
+        ],
+        [
+          "Accessories",
+          "1272072.88",
+          "1.16"
+        ]
+      ]
+    },
+    "kpi_09": {
+      "columns": [
+        "territorio",
+        "pais",
+        "grupo",
+        "receita_liquida",
+        "participacao_pct"
+      ],
+      "rows": [
+        [
+          "Southwest",
+          "US",
+          "North America",
+          "24184609.60",
+          "22.02"
+        ],
+        [
+          "Canada",
+          "CA",
+          "North America",
+          "16355770.45",
+          "14.89"
+        ],
+        [
+          "Northwest",
+          "US",
+          "North America",
+          "16084942.55",
+          "14.64"
+        ],
+        [
+          "Australia",
+          "AU",
+          "Pacific",
+          "10655335.96",
+          "9.70"
+        ],
+        [
+          "Central",
+          "US",
+          "North America",
+          "7909009.01",
+          "7.20"
+        ],
+        [
+          "Southeast",
+          "US",
+          "North America",
+          "7879655.07",
+          "7.17"
+        ],
+        [
+          "United Kingdom",
+          "GB",
+          "Europe",
+          "7670721.04",
+          "6.98"
+        ],
+        [
+          "France",
+          "FR",
+          "Europe",
+          "7251555.65",
+          "6.60"
+        ],
+        [
+          "Northeast",
+          "US",
+          "North America",
+          "6939374.48",
+          "6.32"
+        ],
+        [
+          "Germany",
+          "DE",
+          "Europe",
+          "4915407.59",
+          "4.47"
+        ]
+      ]
+    },
+    "kpi_10": {
+      "columns": [
+        "produto",
+        "categoria",
+        "receita_liquida",
+        "participacao_pct",
+        "participacao_acumulada_pct"
+      ],
+      "rows": [
+        [
+          "Mountain-200 Black, 38",
+          "Bikes",
+          "4400592.80",
+          "4.01",
+          "4.01"
+        ],
+        [
+          "Mountain-200 Black, 42",
+          "Bikes",
+          "4009494.76",
+          "3.65",
+          "7.66"
+        ],
+        [
+          "Mountain-200 Silver, 38",
+          "Bikes",
+          "3693678.03",
+          "3.36",
+          "11.02"
+        ],
+        [
+          "Mountain-200 Silver, 42",
+          "Bikes",
+          "3438478.86",
+          "3.13",
+          "14.15"
+        ],
+        [
+          "Mountain-200 Silver, 46",
+          "Bikes",
+          "3434256.94",
+          "3.13",
+          "17.28"
+        ]
+      ]
+    },
+    "validation_01": {
+      "columns": [
+        "registros_fact_sales"
+      ],
+      "rows": [
+        [
+          121317
+        ]
+      ]
+    },
+    "validation_02": {
+      "columns": [
+        "tabela",
+        "registros"
+      ],
+      "rows": [
+        [
+          "dw.dim_date",
+          1124
+        ],
+        [
+          "dw.dim_product",
+          266
+        ],
+        [
+          "dw.dim_customer",
+          19119
+        ],
+        [
+          "dw.dim_territory",
+          10
+        ]
+      ]
+    },
+    "validation_03": {
+      "columns": [
+        "sem_dim_date",
+        "sem_dim_product",
+        "sem_dim_customer",
+        "sem_dim_territory"
+      ],
+      "rows": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "validation_04": {
+      "columns": [
+        "sales_order_detail_id",
+        "ocorrencias"
+      ],
+      "rows": []
+    },
+    "validation_05": {
+      "columns": [
+        "primeira_data",
+        "ultima_data",
+        "dias_com_venda"
+      ],
+      "rows": [
+        [
+          "2022-05-30",
+          "2025-06-29",
+          1124
+        ]
+      ]
+    },
+    "validation_06": {
+      "columns": [
+        "linhas_com_calculo_incoerente"
+      ],
+      "rows": [
+        [
+          0
+        ]
+      ]
+    },
+    "validation_07": {
+      "columns": [
+        "process_name",
+        "last_successful_modified_at",
+        "last_run_at",
+        "last_rows_processed"
+      ],
+      "rows": [
+        [
+          "adventureworks_sales_dw",
+          "2025-09-11 11:15:07.497000",
+          "2026-11-22 02:02:28.455937",
+          0
+        ]
+      ]
+    },
+    "validation_08": {
+      "columns": [
+        "itens_origem",
+        "itens_dw"
+      ],
+      "rows": [
+        [
+          121317,
+          121317
+        ]
+      ]
+    }
+  },
+  "sql_dax": {
+    "comparacoes": [
+      {
+        "teste": "KPI 01",
+        "dax": "109846381.39",
+        "sql": "109846381.39",
+        "igual": true
+      },
+      {
+        "teste": "KPI 02",
+        "dax": "31465.00",
+        "sql": "31465.00",
+        "igual": true
+      },
+      {
+        "teste": "KPI 03",
+        "dax": "274914.00",
+        "sql": "274914.00",
+        "igual": true
+      },
+      {
+        "teste": "KPI 04",
+        "dax": "3491.07",
+        "sql": "3491.07",
+        "igual": true
+      },
+      {
+        "teste": "KPI 05",
+        "dax": "527507.93",
+        "sql": "527507.93",
+        "igual": true
+      },
+      {
+        "teste": "KPI 06",
+        "dax": "19119.00",
+        "sql": "19119.00",
+        "igual": true
+      },
+      {
+        "teste": "receita 2022",
+        "dax": "14561051.59",
+        "sql": "14561051.59",
+        "igual": true
+      },
+      {
+        "teste": "KPI 07 2022",
+        "dax": "None",
+        "sql": "None",
+        "igual": true
+      },
+      {
+        "teste": "receita 2023",
+        "dax": "31604921.94",
+        "sql": "31604921.94",
+        "igual": true
+      },
+      {
+        "teste": "KPI 07 2023",
+        "dax": "None",
+        "sql": "None",
+        "igual": true
+      },
+      {
+        "teste": "receita 2024",
+        "dax": "43671889.49",
+        "sql": "43671889.49",
+        "igual": true
+      },
+      {
+        "teste": "KPI 07 2024",
+        "dax": "38.18",
+        "sql": "38.18",
+        "igual": true
+      },
+      {
+        "teste": "receita 2025",
+        "dax": "20008518.36",
+        "sql": "20008518.36",
+        "igual": true
+      },
+      {
+        "teste": "KPI 07 2025",
+        "dax": "None",
+        "sql": "None",
+        "igual": true
+      },
+      {
+        "teste": "KPI 08 receita Bikes",
+        "dax": "94651172.70",
+        "sql": "94651172.70",
+        "igual": true
+      },
+      {
+        "teste": "KPI 08 participacao Bikes",
+        "dax": "86.17",
+        "sql": "86.17",
+        "igual": true
+      },
+      {
+        "teste": "KPI 08 receita Components",
+        "dax": "11802593.29",
+        "sql": "11802593.29",
+        "igual": true
+      },
+      {
+        "teste": "KPI 08 participacao Components",
+        "dax": "10.74",
+        "sql": "10.74",
+        "igual": true
+      },
+      {
+        "teste": "KPI 08 receita Clothing",
+        "dax": "2120542.52",
+        "sql": "2120542.52",
+        "igual": true
+      },
+      {
+        "teste": "KPI 08 participacao Clothing",
+        "dax": "1.93",
+        "sql": "1.93",
+        "igual": true
+      },
+      {
+        "teste": "KPI 08 receita Accessories",
+        "dax": "1272072.88",
+        "sql": "1272072.88",
+        "igual": true
+      },
+      {
+        "teste": "KPI 08 participacao Accessories",
+        "dax": "1.16",
+        "sql": "1.16",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 receita Southwest",
+        "dax": "24184609.60",
+        "sql": "24184609.60",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 participacao Southwest",
+        "dax": "22.02",
+        "sql": "22.02",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 receita Canada",
+        "dax": "16355770.45",
+        "sql": "16355770.45",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 participacao Canada",
+        "dax": "14.89",
+        "sql": "14.89",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 receita Northwest",
+        "dax": "16084942.55",
+        "sql": "16084942.55",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 participacao Northwest",
+        "dax": "14.64",
+        "sql": "14.64",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 receita Australia",
+        "dax": "10655335.96",
+        "sql": "10655335.96",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 participacao Australia",
+        "dax": "9.70",
+        "sql": "9.70",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 receita Central",
+        "dax": "7909009.01",
+        "sql": "7909009.01",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 participacao Central",
+        "dax": "7.20",
+        "sql": "7.20",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 receita Southeast",
+        "dax": "7879655.07",
+        "sql": "7879655.07",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 participacao Southeast",
+        "dax": "7.17",
+        "sql": "7.17",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 receita United Kingdom",
+        "dax": "7670721.04",
+        "sql": "7670721.04",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 participacao United Kingdom",
+        "dax": "6.98",
+        "sql": "6.98",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 receita France",
+        "dax": "7251555.65",
+        "sql": "7251555.65",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 participacao France",
+        "dax": "6.60",
+        "sql": "6.60",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 receita Northeast",
+        "dax": "6939374.48",
+        "sql": "6939374.48",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 participacao Northeast",
+        "dax": "6.32",
+        "sql": "6.32",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 receita Germany",
+        "dax": "4915407.59",
+        "sql": "4915407.59",
+        "igual": true
+      },
+      {
+        "teste": "KPI 09 participacao Germany",
+        "dax": "4.47",
+        "sql": "4.47",
+        "igual": true
+      },
+      {
+        "teste": "KPI 10 receita Mountain-200 Black, 38",
+        "dax": "4400592.80",
+        "sql": "4400592.80",
+        "igual": true
+      },
+      {
+        "teste": "KPI 10 receita Mountain-200 Black, 42",
+        "dax": "4009494.76",
+        "sql": "4009494.76",
+        "igual": true
+      },
+      {
+        "teste": "KPI 10 receita Mountain-200 Silver, 38",
+        "dax": "3693678.03",
+        "sql": "3693678.03",
+        "igual": true
+      },
+      {
+        "teste": "KPI 10 receita Mountain-200 Silver, 42",
+        "dax": "3438478.86",
+        "sql": "3438478.86",
+        "igual": true
+      },
+      {
+        "teste": "KPI 10 receita Mountain-200 Silver, 46",
+        "dax": "3434256.94",
+        "sql": "3434256.94",
+        "igual": true
+      },
+      {
+        "teste": "KPI 10 concentracao",
+        "dax": "17.28",
+        "sql": "17.28",
+        "igual": true
+      },
+      {
+        "teste": "linhas fato",
+        "dax": "121317.00",
+        "sql": "121317.00",
+        "igual": true
+      },
+      {
+        "teste": "filtro Europe crescimento 2024",
+        "dax": "172.10",
+        "sql": "172.10",
+        "igual": true
+      },
+      {
+        "teste": "filtro Bikes concentracao",
+        "dax": "20.05",
+        "sql": "20.05",
+        "igual": true
+      }
+    ],
+    "quantidade": 51,
+    "divergencias": 0,
+    "medidas_tmdl": 16,
+    "medidas_pbix": 16,
+    "medidas_divergentes": []
+  },
+  "incremental_em_temporarias": {
+    "carga_inicial_temporaria": 121317,
+    "sem_alteracoes": 0,
+    "insercao_alteracao_produto": 4,
+    "upsert_idempotente": true,
+    "chave_produto_preservada": true,
+    "reexecucao_sem_alteracoes": 0,
+    "watermark_preservado_sem_mudancas": true,
+    "validacao_detectou_corrupcao_temporaria": 1
+  },
+  "pbix": {
+    "sha256": "8c5485f8923b35c928254469830630dcddb9c2a34c8ace6c94696492aa1c29dc",
+    "bytes": 2932339,
+    "datamodel_bytes": 2839514,
+    "datamodel_sha256": "8853f3da2bd2064ab4e346899f5178f3757e2dd767d45ba683e55f08d0111eaa",
+    "partes_relatorio_equivalentes": 81,
+    "medidas_pbix_tmdl_iguais": 16,
+    "modo": "Importacao",
+    "offline_servicos_parados_e_consulta_dax": true,
+    "pbix_nao_salvo": true,
+    "dax_metadata": {
+      "totais": [
+        {
+          "[receita]": 109846381.3872,
+          "[pedidos]": 31465,
+          "[unidades]": 274914,
+          "[ticket]": 3491.0657,
+          "[desconto]": 527507.9262,
+          "[clientes]": 19119,
+          "[top5]": 0.1727549069041182,
+          "[linhas]": 121317
+        }
+      ],
+      "anos": [
+        {
+          "dim_date[year]": 2022,
+          "[receita]": 14561051.5912,
+          "[crescimento]": null
+        },
+        {
+          "dim_date[year]": 2023,
+          "[receita]": 31604921.9438,
+          "[crescimento]": null
+        },
+        {
+          "dim_date[year]": 2024,
+          "[receita]": 43671889.491,
+          "[crescimento]": 0.38180659229779246
+        },
+        {
+          "dim_date[year]": 2025,
+          "[receita]": 20008518.3612,
+          "[crescimento]": null
+        }
+      ],
+      "categorias": [
+        {
+          "dim_product[category_name]": "Bikes",
+          "[receita]": 94651172.6987,
+          "[participacao]": 0.8616685547889096
+        },
+        {
+          "dim_product[category_name]": "Components",
+          "[receita]": 11802593.2861,
+          "[participacao]": 0.10744635496454609
+        },
+        {
+          "dim_product[category_name]": "Clothing",
+          "[receita]": 2120542.5192,
+          "[participacao]": 0.019304618799642126
+        },
+        {
+          "dim_product[category_name]": "Accessories",
+          "[receita]": 1272072.8832,
+          "[participacao]": 0.01158047144690221
+        }
+      ],
+      "territorios": [
+        {
+          "dim_territory[territory_name]": "Southwest",
+          "[receita]": 24184609.5974,
+          "[participacao]": 0.22016755847560532
+        },
+        {
+          "dim_territory[territory_name]": "Canada",
+          "[receita]": 16355770.4522,
+          "[participacao]": 0.14889676151048775
+        },
+        {
+          "dim_territory[territory_name]": "Northwest",
+          "[receita]": 16084942.5453,
+          "[participacao]": 0.14643124645682976
+        },
+        {
+          "dim_territory[territory_name]": "Australia",
+          "[receita]": 10655335.9587,
+          "[participacao]": 0.0970021572321146
+        },
+        {
+          "dim_territory[territory_name]": "Central",
+          "[receita]": 7909009.0053,
+          "[participacao]": 0.07200063311527173
+        },
+        {
+          "dim_territory[territory_name]": "Southeast",
+          "[receita]": 7879655.0714,
+          "[participacao]": 0.07173340597925411
+        },
+        {
+          "dim_territory[territory_name]": "United Kingdom",
+          "[receita]": 7670721.0352,
+          "[participacao]": 0.06983134936563182
+        },
+        {
+          "dim_territory[territory_name]": "France",
+          "[receita]": 7251555.6463,
+          "[participacao]": 0.06601542585857996
+        },
+        {
+          "dim_territory[territory_name]": "Northeast",
+          "[receita]": 6939374.4806,
+          "[participacao]": 0.0631734463435736
+        },
+        {
+          "dim_territory[territory_name]": "Germany",
+          "[receita]": 4915407.5948,
+          "[participacao]": 0.04474801566265136
+        }
+      ],
+      "top5": [
+        {
+          "dim_product[product_name]": "Mountain-200 Black, 38",
+          "[receita]": 4400592.8004
+        },
+        {
+          "dim_product[product_name]": "Mountain-200 Black, 42",
+          "[receita]": 4009494.7619
+        },
+        {
+          "dim_product[product_name]": "Mountain-200 Silver, 38",
+          "[receita]": 3693678.0254
+        },
+        {
+          "dim_product[product_name]": "Mountain-200 Silver, 42",
+          "[receita]": 3438478.8606
+        },
+        {
+          "dim_product[product_name]": "Mountain-200 Silver, 46",
+          "[receita]": 3434256.942
+        }
+      ],
+      "europe": [
+        {
+          "[receita]": 10028432.39,
+          "[crescimento]": 1.721049865203466
+        }
+      ],
+      "bikes": [
+        {
+          "[top5]": 0.20048881434049717
+        }
+      ],
+      "medidas": [
+        {
+          "Name": "Receita Líquida",
+          "Expression": "SUM ( fact_sales[net_amount] )"
+        },
+        {
+          "Name": "Total de Pedidos",
+          "Expression": "DISTINCTCOUNT ( fact_sales[sales_order_id] )"
+        },
+        {
+          "Name": "Itens Vendidos",
+          "Expression": "SUM ( fact_sales[order_qty] )"
+        },
+        {
+          "Name": "Ticket Médio",
+          "Expression": "DIVIDE ( [Receita Líquida], [Total de Pedidos] )"
+        },
+        {
+          "Name": "Desconto Total",
+          "Expression": "SUM ( fact_sales[discount_amount] )"
+        },
+        {
+          "Name": "Clientes Distintos",
+          "Expression": "DISTINCTCOUNT ( fact_sales[customer_key] )"
+        },
+        {
+          "Name": "Crescimento Anual da Receita",
+          "Expression": "VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )\nVAR MesesAno =\n    CALCULATE ( DISTINCTCOUNT ( dim_date[month] ), REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual )\nVAR MesesAnoAnterior =\n    CALCULATE ( DISTINCTCOUNT ( dim_date[month] ), REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual - 1 )\nVAR ReceitaAno =\n    CALCULATE ( [Receita Líquida], REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual )\nVAR ReceitaAnoAnterior =\n    CALCULATE ( [Receita Líquida], REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual - 1 )\nRETURN\n    IF (\n        MesesAno = 12 && MesesAnoAnterior = 12 && ReceitaAnoAnterior > 0,\n        DIVIDE ( ReceitaAno, ReceitaAnoAnterior ) - 1\n    )"
+        },
+        {
+          "Name": "Participação na Receita (Categoria)",
+          "Expression": "DIVIDE ( [Receita Líquida], CALCULATE ( [Receita Líquida], ALLSELECTED ( dim_product ) ) )"
+        },
+        {
+          "Name": "Participação na Receita (Território)",
+          "Expression": "DIVIDE ( [Receita Líquida], CALCULATE ( [Receita Líquida], ALLSELECTED ( dim_territory ) ) )"
+        },
+        {
+          "Name": "Participação dos 5 Maiores Produtos",
+          "Expression": "VAR Produtos = ALLSELECTED ( dim_product[product_name] )\nVAR CincoMaiores = TOPN ( 5, Produtos, [Receita Líquida], DESC )\nRETURN\n    DIVIDE (\n        SUMX ( CincoMaiores, [Receita Líquida] ),\n        CALCULATE ( [Receita Líquida], Produtos )\n    )"
+        },
+        {
+          "Name": "Receita Ano Anterior",
+          "Expression": "VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )\nRETURN\n    CALCULATE ( [Receita Líquida], REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual - 1 )"
+        },
+        {
+          "Name": "Meses com Venda",
+          "Expression": "VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )\nRETURN\n    CALCULATE ( DISTINCTCOUNT ( dim_date[month] ), REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual )"
+        },
+        {
+          "Name": "Receita Bruta",
+          "Expression": "SUM ( fact_sales[gross_amount] )"
+        },
+        {
+          "Name": "Taxa de Desconto",
+          "Expression": "DIVIDE ( [Desconto Total], [Receita Bruta] )"
+        },
+        {
+          "Name": "Receita dos 5 Maiores Produtos",
+          "Expression": "IF (\n    RANKX ( ALLSELECTED ( dim_product[product_name] ), [Receita Líquida], , DESC ) <= 5,\n    [Receita Líquida]\n)"
+        },
+        {
+          "Name": "Última Carga do DW",
+          "Expression": "MAX ( etl_control[last_run_at] )"
+        }
+      ],
+      "particoes": [
+        {
+          "Name": "dim_date",
+          "Mode": 0,
+          "QueryDefinition": "let\n    Fonte = PostgreSQL.Database(PostgresServidor, PostgresBanco),\n    Tabela = Fonte{[Schema=\"dw\",Item=\"dim_date\"]}[Data],\n    Tipos = Table.TransformColumnTypes(Tabela, {{\"date_key\", Int64.Type}, {\"full_date\", type date}, {\"day\", Int64.Type}, {\"month\", Int64.Type}, {\"month_name\", type text}, {\"quarter\", Int64.Type}, {\"year\", Int64.Type}})\nin\n    Tipos"
+        },
+        {
+          "Name": "dim_product",
+          "Mode": 0,
+          "QueryDefinition": "let\n    Fonte = PostgreSQL.Database(PostgresServidor, PostgresBanco),\n    Tabela = Fonte{[Schema=\"dw\",Item=\"dim_product\"]}[Data],\n    Tipos = Table.TransformColumnTypes(Tabela, {{\"product_key\", Int64.Type}, {\"product_id\", Int64.Type}, {\"product_name\", type text}, {\"subcategory_name\", type text}, {\"category_name\", type text}})\nin\n    Tipos"
+        },
+        {
+          "Name": "dim_customer",
+          "Mode": 0,
+          "QueryDefinition": "let\n    Fonte = PostgreSQL.Database(PostgresServidor, PostgresBanco),\n    Tabela = Fonte{[Schema=\"dw\",Item=\"dim_customer\"]}[Data],\n    Tipos = Table.TransformColumnTypes(Tabela, {{\"customer_key\", Int64.Type}, {\"customer_id\", Int64.Type}, {\"customer_name\", type text}, {\"customer_type\", type text}})\nin\n    Tipos"
+        },
+        {
+          "Name": "dim_territory",
+          "Mode": 0,
+          "QueryDefinition": "let\n    Fonte = PostgreSQL.Database(PostgresServidor, PostgresBanco),\n    Tabela = Fonte{[Schema=\"dw\",Item=\"dim_territory\"]}[Data],\n    Tipos = Table.TransformColumnTypes(Tabela, {{\"territory_key\", Int64.Type}, {\"territory_id\", Int64.Type}, {\"territory_name\", type text}, {\"country_region_code\", type text}, {\"territory_group\", type text}})\nin\n    Tipos"
+        },
+        {
+          "Name": "fact_sales",
+          "Mode": 0,
+          "QueryDefinition": "let\n    Fonte = PostgreSQL.Database(PostgresServidor, PostgresBanco),\n    Tabela = Fonte{[Schema=\"dw\",Item=\"fact_sales\"]}[Data],\n    Tipos = Table.TransformColumnTypes(Tabela, {{\"sales_order_detail_id\", Int64.Type}, {\"sales_order_id\", Int64.Type}, {\"date_key\", Int64.Type}, {\"product_key\", Int64.Type}, {\"customer_key\", Int64.Type}, {\"territory_key\", Int64.Type}, {\"order_qty\", Int64.Type}, {\"unit_price\", Currency.Type}, {\"unit_price_discount\", type number}, {\"gross_amount\", Currency.Type}, {\"discount_amount\", Currency.Type}, {\"net_amount\", Currency.Type}, {\"source_modified_at\", type datetime}})\nin\n    Tipos"
+        },
+        {
+          "Name": "etl_control",
+          "Mode": 0,
+          "QueryDefinition": "let\n    Fonte = PostgreSQL.Database(PostgresServidor, PostgresBanco),\n    Tabela = Fonte{[Schema=\"dw\",Item=\"etl_control\"]}[Data],\n    Tipos = Table.TransformColumnTypes(Tabela, {{\"process_name\", type text}, {\"last_successful_modified_at\", type datetime}, {\"last_run_at\", type datetime}, {\"last_rows_processed\", Int64.Type}})\nin\n    Tipos"
+        }
+      ],
+      "relacionamentos": [
+        {
+          "Name": "3647aef0-754c-5c49-968c-0abf54745ddd",
+          "FromCardinality": 2,
+          "ToCardinality": 1,
+          "CrossFilteringBehavior": 1,
+          "IsActive": true
+        },
+        {
+          "Name": "be8009ce-28ba-5440-ad01-71a70c3fc860",
+          "FromCardinality": 2,
+          "ToCardinality": 1,
+          "CrossFilteringBehavior": 1,
+          "IsActive": true
+        },
+        {
+          "Name": "b5039f84-3ddc-530c-a5c9-4507d95dc446",
+          "FromCardinality": 2,
+          "ToCardinality": 1,
+          "CrossFilteringBehavior": 1,
+          "IsActive": true
+        },
+        {
+          "Name": "c166c110-23f4-591d-86ec-28080486b0b0",
+          "FromCardinality": 2,
+          "ToCardinality": 1,
+          "CrossFilteringBehavior": 1,
+          "IsActive": true
+        }
+      ]
+    }
+  },
+  "gerador": {
+    "generator_files": 94,
+    "generator_differences": [],
+    "python_ast_no_lambda_yield": true
+  },
+  "dbml": {
+    "tabelas": 5,
+    "colunas": 34,
+    "nomes_tipos_nulabilidade_compativeis": true,
+    "foreign_keys": 4,
+    "exportado_dbdiagram": false
+  },
+  "artigo": {
+    "sha256": "c64451009496f72e48fd322c312333d66df6a75b349fe699905908c25e3229c8",
+    "paragrafos_tecnicos_atualizados": 10,
+    "paginas_renderizadas_inspecionadas": 9,
+    "tabelas_preservadas": 3,
+    "planilhas_incorporadas": 0,
+    "figura1": "PlantUML preservado com atribuicao verdadeira",
+    "renderer": "LibreOffice instalado, autorizado pelo usuario, perfil temporario separado"
+  },
+  "seguranca": {
+    "segredos_locais_nos_rastreados": [],
+    "env_no_historico": false,
+    "github_http_anonimo": 404,
+    "fetch_autenticado": true,
+    "sha_remoto_inicial": "6c3681624df0db7bc7d678128a771e5322ff9ba1"
+  },
+  "insumos_preparacao": {
+    "AdventureWorks-oltp-install-script.zip": "58962e94ea386ef7cd3d8a08211bfd42a79d9b81bdd68fd4b6b0051de6c5bd42",
+    "install.sql": "27f71c99365aa5f44dba5d3b7ca092a654fcf50e6931c4dbe96ba2a13f8b7e0e"
+  },
+  "inventario_inicial_classificado": [
+    {
+      "path": ".env.example",
+      "size": 1493,
+      "sha256": "80a5485f334e9a8fe45da77835a1f4cd952744c23764f6d81aa3f17cb645a3f6",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": ".gitattributes",
+      "size": 68,
+      "sha256": "d8fb0de4792538f93822b2c0d235604921299d5e54a3d6ec7a6cb34536e8bf1e",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": ".gitignore",
+      "size": 503,
+      "sha256": "9c8d4269416b4a4beb4b4128d3a022e97ab9ca332f58467e41f2ac7df91ef7f1",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "README.md",
+      "size": 8895,
+      "sha256": "0064fac445664c549ebe90818f994239b55b0ba8e45f0d33651301ce3f42a680",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "config/.gitkeep",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "dags/adventureworks_sales_dw.py",
+      "size": 15896,
+      "sha256": "890b3a3f76a818f287249ce80fcc737c59381c469811c9e64d92b9547a0ab5b8",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "data/.gitkeep",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "docker-compose.yml",
+      "size": 5745,
+      "sha256": "ff4a7375501f8744b795c7f7e6a3b8326f626e00fa4957aa440e519e0511ae84",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "docker/postgres-init/01_create_databases.sql",
+      "size": 380,
+      "sha256": "b3c6480477e4a92f21f968edd58752382674d7dd163db9857b1da48ede936629",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "docs/artigo_olap_etl_adventureworks.docx",
+      "size": 151721,
+      "sha256": "07a3c37178e939c31175f18772cb3dabc2827b75d253559904c18ea7cdbb031a",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/conformidade_academica.md",
+      "size": 8567,
+      "sha256": "f88314ec8ba64219fb45a15d2458f77c1539784fefda7cb6d10c1d612cec9508",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/dicionario_dados.md",
+      "size": 9560,
+      "sha256": "b77dee1e556783d0db58705c32ad58ce4f3a7cb7b7683dbea0b508b1d15f772d",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/documentacao_tecnica.md",
+      "size": 31122,
+      "sha256": "7cdaa339204f28de2538bd76b4d9627beca7e60c91c4f4297f7d870c81bfd379",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/evidencias_artigo.md",
+      "size": 28864,
+      "sha256": "05917d855f34038d99c7bad1118a2237a5d6f07d8d24d90d4ae7c13459c21b65",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/guia_de_estudo.md",
+      "size": 16360,
+      "sha256": "6b2c53846223889752d19404f94c66826d35fbe7d201007f8d19b80ba83e0c9b",
+      "classe": "auxiliar para estudo e producao"
+    },
+    {
+      "path": "docs/indicadores.md",
+      "size": 10949,
+      "sha256": "9607c6a845aca0e1f1bf3143b62099f7203439b0bb8f997ea8baf911a09c5c61",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/00_star_schema.png",
+      "size": 34669,
+      "sha256": "2e4d41627089dbd280cd193e7a801fc68e2f0ff8cdc5efd5650df85ca625953a",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/01_lista_dags.png",
+      "size": 51218,
+      "sha256": "e2e0931875f1df60ad753ec521c2038d664e4d6fe124af265b30a3d0b799469e",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/02_dag_visao_geral.png",
+      "size": 78696,
+      "sha256": "747a4b776e4815a3e3db31cb1d5290d1c7ceb8f3d93916c48b1ab6d5959944db",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/03_dag_grafo.png",
+      "size": 84903,
+      "sha256": "136afe7c0270debcb076f918a1a625c7c1e2bb95874916c6f602312baf6e8d67",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/04_execucoes.png",
+      "size": 101964,
+      "sha256": "b33caf26466c390874eda3ea7a19a1c2c8d7f8d553ad825a1feb224b6d109f07",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/05_execucao1.png",
+      "size": 112292,
+      "sha256": "75afdaec9d6bdb49a66022ee5eabf0132c0b586ef5b6a7491da41b48d8930161",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/06_execucao1_log_extract.png",
+      "size": 129064,
+      "sha256": "62577864daae89f9c650001d66231ef2a1ec31b6db09faad54d5c82ad003f8d0",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/07_execucao2_log_extract.png",
+      "size": 129616,
+      "sha256": "45350a0e62a82141a8ea147d94abfae5b96162b053e7d2f89e7942126a8c8554",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/08_execucao3_log_extract.png",
+      "size": 129907,
+      "sha256": "52ffa2613e1f4e554860624ef9b5f0e059643c6cadb737f1cd19a644a6bb8bb1",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/09_execucao3_log_watermark.png",
+      "size": 118598,
+      "sha256": "87de31f941500efb90da068368743839358b754738453d85b7efc5ca607740a1",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/10_execucao1_log_watermark.png",
+      "size": 117800,
+      "sha256": "7c1e257f51a8bb4e9ec492bc7399364e052bc28aa9670f4b92e30d62394b86dd",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/dashboard_1_visao_executiva.png",
+      "size": 110736,
+      "sha256": "9627b142aed29f1cff5b3b6b530862cf8128added53fad49a96d3775fa15eea6",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/dashboard_2_evolucao_vendas.png",
+      "size": 128505,
+      "sha256": "bd5982f770aa494a45f56ad128ccb5a5325c8cb1f037e4a53113bda7aa24f1f1",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/dashboard_3_produtos_categorias.png",
+      "size": 124014,
+      "sha256": "4e32dcb66a020b9d21d1aa2af0a006d39d01bef2f531235e919039a0a2e1a99d",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/prints/dashboard_4_territorios_clientes.png",
+      "size": 122445,
+      "sha256": "d4509b57de845ab12132de2c11672e9044e3cdbafaa91ce24646af1167ecd1c9",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "docs/star_schema.dbml",
+      "size": 2818,
+      "sha256": "355cbe96b95a208458097d97f8ffd4d089c77b6b78e14d35f6497bd1f1c57f21",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "docs/storytelling.md",
+      "size": 15894,
+      "sha256": "e7558890dee44a39a164e388799c4881c88e6e70baafad3e7e110f9e8d8d8b15",
+      "classe": "auxiliar para estudo e producao"
+    },
+    {
+      "path": "logs/.gitkeep",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "plugins/.gitkeep",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "powerbi/README.md",
+      "size": 20783,
+      "sha256": "26ad88a2393c772435fe1067aff38b40fce28fbf36a1cf976e94de9c625c6a85",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/conferencia_adventureworks.sql",
+      "size": 7932,
+      "sha256": "e2995bf344735427c530d8ee2c58dd0d4fb898d4a7d9322cad9792f3de061dcf",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/StaticResources/RegisteredResources/TemaSalesiano.json",
+      "size": 8083,
+      "sha256": "fa37d74286189db684be0a86ec845e6b4a0c2295ab79c6b495eeae3874ef3f39",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/StaticResources/RegisteredResources/fundo_1_visao_executiva.png",
+      "size": 15689,
+      "sha256": "c6e29f181d11f3449d7b5571c45d4140d5be2d1b04ce4539449529c12c5f3c60",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/StaticResources/RegisteredResources/fundo_2_evolucao_vendas.png",
+      "size": 15607,
+      "sha256": "1ee2c32e5d8d8bddebfaeeb0e32c6d21a7fa4bedbb0c8644f96305306d522d91",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/StaticResources/RegisteredResources/fundo_3_produtos_categorias.png",
+      "size": 15750,
+      "sha256": "f4f9827658cba1164165885922b002eabdfa90726350168edee5944234cb2a61",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/StaticResources/RegisteredResources/fundo_4_territorios_clientes.png",
+      "size": 15325,
+      "sha256": "761d1d2112dd54c6dfc3a58240102adfdf0b2800a2cdc498d42d09bcf26905eb",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/StaticResources/RegisteredResources/logo_salesiano_dom_bosco.png",
+      "size": 21323,
+      "sha256": "2e3bc5cce4229a637bd27411762a68d7061dc821bd3793ffefaef9de3d00349b",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/StaticResources/SharedResources/BaseThemes/CY26SU08.json",
+      "size": 30537,
+      "sha256": "3ea3fa3d9f1766936b6ef4cb7378f9ba211a4417ab46181c5e0680b1ff6b2541",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition.pbir",
+      "size": 260,
+      "sha256": "6ad3f25f703c76bc3c56ef8e203cb0c1be67177b821d811c3fd739d590c83a04",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/page.json",
+      "size": 2058,
+      "sha256": "3e69cca636a65874513cad5d43bacff62f890181f10c4d60f521f4689f52c388",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/047442a3-792a-5b17-a/visual.json",
+      "size": 1904,
+      "sha256": "46505463e7cd0a717cd1f737cfc3666145d73f929a98003f9915b03e53cf5201",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/105fb3f6-38f7-52d3-b/visual.json",
+      "size": 1445,
+      "sha256": "810df1cd6e04ef5f8c86679ee665b35e448ffce5036712f4998e03d7dc4bd276",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/15dfda2e-d702-53c5-9/visual.json",
+      "size": 1393,
+      "sha256": "1d1b6ef2fa57a0f7c78f8a9648f433e015e588eb6c77c6704e7cb7360818b176",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/23bfef24-ef66-5dd1-a/visual.json",
+      "size": 5883,
+      "sha256": "aaee9b10c6ce2ecc525b131a70f63484b763b1df29b231f2e63c73a1ed189bb7",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/32d7b685-c013-5cb0-b/visual.json",
+      "size": 4390,
+      "sha256": "e561387bfb10ec703fb325cbbc5e999ece8129e7c659cdc5fed46ae55f0c5587",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/33d5e380-f246-50f0-8/visual.json",
+      "size": 1619,
+      "sha256": "a3a748632c544586cd8155caa896b7a0cdcd7f4c7775728e7ebfea5dbb04ae4c",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/3b7456fa-2ca6-5a73-b/visual.json",
+      "size": 4975,
+      "sha256": "52e495de23fcb2ef3e430c1b8a4fe4f1d8866b2969eeaf9dfe33ca67f86dc3d7",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/3c8b535e-f39b-5f76-8/visual.json",
+      "size": 1874,
+      "sha256": "34fced85e398d41a6b24b6fa0e430de3d29f2c1dbe8c7289e7a050baef198fe7",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/41f2b955-c8a0-5340-a/visual.json",
+      "size": 1209,
+      "sha256": "1cfa56d942581f0cc22ef21de8d990098987399fc4676a270dcafa9ae3fc4621",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/47ba4878-6fad-5819-9/visual.json",
+      "size": 1440,
+      "sha256": "3cf07c6fce74ac7ed8d37f057624776144e9356379391566e4b220cc127456ca",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/5eb2b552-ad71-559d-b/visual.json",
+      "size": 1351,
+      "sha256": "0f563c471a0b77c4e0a483c32151fc8522bf2e945d0811b3d57005d525e610a5",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/8a01b69c-bbea-5432-9/visual.json",
+      "size": 1597,
+      "sha256": "4ce1b42a88b8a4ffee425b991c8e25d7204bdc0bd4f15dc8ec0aa7ebe7feb83f",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/8cc34c62-38f0-5ca7-9/visual.json",
+      "size": 7764,
+      "sha256": "a254bb57027881b5d709a8a89a2ca4a3535cae3588585e2e90f5febde48aff04",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/d73f2be2-917d-5078-8/visual.json",
+      "size": 7569,
+      "sha256": "7722d6bf77a4c50f9f390edc9aba2ee6ea00fabebc359615edf2febba98b3d07",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/ef6859e5-fbd6-5e3e-8/visual.json",
+      "size": 3167,
+      "sha256": "c247a9056ca926e42fa4ffaada39e67231956ceded3f09b65fd9f296a4eeba28",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/094a4389-e13f-53b4-9/visuals/efa7d740-0ff5-545d-b/visual.json",
+      "size": 5283,
+      "sha256": "2f5afb26f1b3183c0500b79704a393213e62c25e4b1d33c08351030d37e21ebb",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/page.json",
+      "size": 1911,
+      "sha256": "49e5d265ea68c42abbde56d3dc20592e228c670f3cf0661d8ebbd51bb1b05a93",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/009b13ed-2d2e-5e54-a/visual.json",
+      "size": 1464,
+      "sha256": "00dabedca7900f86f2e3f693962d6c40ae2d30e1a01010da03720a12546ff509",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/01053d43-2d4e-5048-9/visual.json",
+      "size": 3807,
+      "sha256": "baa52aabbdc5e0669adfd347c844d23218c9c228c5063219826117d384c2570d",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/03860920-806a-553a-8/visual.json",
+      "size": 7633,
+      "sha256": "561531ea800553baeef534f3f53d0814d499c7c7de9c494761cdc74a32041c31",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/06d76814-12f0-52bb-9/visual.json",
+      "size": 1422,
+      "sha256": "ecb70c9818087c485e0d12a218eeb36ae1f93c0baf5a7fbcfcb767eb86c751dd",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/16d240c7-3f26-5b78-8/visual.json",
+      "size": 1205,
+      "sha256": "2836d671da4449c5029cc575dc5c0ef8f8810986c6d40682ee1e336a46a95138",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/188a36ec-a8fd-532d-8/visual.json",
+      "size": 1393,
+      "sha256": "f49eac1b1bac3e21255dfc38dfe00360fb84d0fcfaf28ef56ee8f7f475c586f0",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/24c50eca-dcec-5ab5-9/visual.json",
+      "size": 1351,
+      "sha256": "99143b162d0c02cb5c306c7ccbff59c8dd65fdfd33c76a226f31b20433c8cbe4",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/25288412-8800-56fd-8/visual.json",
+      "size": 1209,
+      "sha256": "87cea6881a5cd4b62bfd2c80123b0a18ce4f42b28f35cdf7b0aa3d5ad2846bb4",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/46a9ed71-7bcb-5a88-9/visual.json",
+      "size": 1310,
+      "sha256": "d597768a4cecd7d82f71963a4aa30e755599fdda40e4d91dc0d143201aa0873b",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/577a22b1-eded-5d2b-9/visual.json",
+      "size": 5883,
+      "sha256": "b84f728a289f070f06dff344eba71444e7bac1d17ab6403933cfbdb844116515",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/5ed62b61-d536-5559-a/visual.json",
+      "size": 1445,
+      "sha256": "6de2da75ddb3bd007d6c336788e7cf8e20677d3f6fb2b745b4cacf74117c15d1",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/6fbcc485-9b9c-563c-b/visual.json",
+      "size": 1597,
+      "sha256": "83f902310c2fa2b460a2e786aa46bb6e244111894dac066d6a051e57e7ab25ea",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/8dc2e292-7167-5b44-9/visual.json",
+      "size": 4187,
+      "sha256": "0e907ac47f6ff78e9e0eebd6ae7afe4b755583467d2238b83ea153c9be7e4f67",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/ad9c987e-cc8b-5e43-8/visual.json",
+      "size": 1434,
+      "sha256": "843a527df17ce0cb06fccc591a4c03c56c3bb8d1020c639ce0e49c8defe87f3b",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/c32d1423-88da-5a67-9/visual.json",
+      "size": 4662,
+      "sha256": "e0b62e8690955116b5e2507a60b529d524837672530667fc4b865e897191c5b7",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/ca578e3f-f30d-5368-b/visual.json",
+      "size": 1440,
+      "sha256": "7bd6cc1cc9ffa78facf588562d3b06d8f5d8ad9a3b05b57c0c86834ead632f48",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/e0e91d33-ea10-5911-8/visual.json",
+      "size": 1874,
+      "sha256": "896e41dffefcf1a476eca73260aa3c2400db3a746df9a331f3d792a3a6afd46d",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/f7f44cff-1c67-5d44-9/visual.json",
+      "size": 5283,
+      "sha256": "fa553fbc8091684c3e458b1f94c9833b0959427123f70c9bf6a3f62e50cd1149",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0c9df818-4b5f-576f-a/visuals/ffd4f7f8-aecf-5f44-9/visual.json",
+      "size": 1620,
+      "sha256": "0da0de9aa7db36c9d39b620bacdcd78085551f5d53164abab0bb9b2d0fb45e3f",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/page.json",
+      "size": 1915,
+      "sha256": "67170b8e3cb982689857b5e2b0929d58a35eb349c8b39ad06300f3a211930d55",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/095433d5-4ef1-57ee-b/visual.json",
+      "size": 5365,
+      "sha256": "395d8e051d0e25ab5fe2144a865de3ba6f32526fb156ba5f3b7b2e90be4e79a8",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/210fe3fd-36f9-5bbe-b/visual.json",
+      "size": 5883,
+      "sha256": "f32c953210c90edb5cc60a6b833a35a15f82bd49b3267c00f5e20220b4bf5368",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/29c31e2a-7ccc-5ad2-a/visual.json",
+      "size": 1874,
+      "sha256": "30d6b9afbfc4f3f1829764471326530c97ca81259ab79f5a17c3ceb8f1488f88",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/3d007055-187e-53ea-8/visual.json",
+      "size": 5283,
+      "sha256": "e5febae532475053e3ac6c009c63a670f1f80ece40d885b0ef41dc81585c3ccc",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/4643dda8-a3b9-5866-8/visual.json",
+      "size": 3735,
+      "sha256": "4284f12b3fafc3e8dd1eba4ce9b7ee854687b926281b4b909fa81d5c58dd9275",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/4e939583-3ccb-5fa5-b/visual.json",
+      "size": 1440,
+      "sha256": "e5110ef338c4d46d1b05d9a097c477c27d5d2a6b8823ca37c4e5065abb6aa486",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/58713f08-a322-5c68-a/visual.json",
+      "size": 1606,
+      "sha256": "5639426a50ce2a4825f397db5212db0b7a2f883288da0868aaa0bfe18b5c2699",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/5fd892e3-5a71-5832-b/visual.json",
+      "size": 1351,
+      "sha256": "f07920fb9cad9fbfe66fa76e12b11578fd316e5a7367441064299cc6e4351efa",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/65cbe269-887d-54b7-b/visual.json",
+      "size": 7607,
+      "sha256": "40df646475c23424c7b5c887acfd4603440155e1f7a7d9d95f567fb1bebd5aa7",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/aac8d021-7ad3-50b6-8/visual.json",
+      "size": 1597,
+      "sha256": "e86efacdf09770e6a19204a0aa326c24feecef14b99ffeb87990abd1bec7a16b",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/aea774b2-146b-511a-9/visual.json",
+      "size": 3942,
+      "sha256": "b1d510d3cef71923268103c227d5ab8184c6c90de988210b5a7dc2328ac1b0aa",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/b4560f88-7a1c-5cf6-a/visual.json",
+      "size": 1393,
+      "sha256": "14d073668eab81a35537d6d9eef9f1bd93a9415a5971ed73e766fda90c89fae5",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/e1dbcc33-c493-5438-a/visual.json",
+      "size": 3030,
+      "sha256": "e1d6b6118382dd2a6d428d3e7d434823c9321b89863c3b42ba50b0a59f77e55a",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/e55c5867-d291-5da5-9/visual.json",
+      "size": 1445,
+      "sha256": "aa94d486f0a4b34b1a7db73ef43fd210363faa4e04423d6a47feb0174307d532",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/0de72648-ce2c-5b92-b/visuals/f916a480-3b2a-5d9a-8/visual.json",
+      "size": 1209,
+      "sha256": "f1ac5a63df0ff8305d97245c217fc2c5a959780599f6634433211d7c7b7bfe78",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/page.json",
+      "size": 1898,
+      "sha256": "f696d257e7e7f9d97b54db891c88131f47a934c4aeb6af2581add725b9833359",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/060e01d6-c044-5cec-b/visual.json",
+      "size": 1597,
+      "sha256": "caeab645d0470c9646dccccec5393ea7a8ea6e7313b55f960405c2fe05104919",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/0c3176f5-12ab-57f9-8/visual.json",
+      "size": 1418,
+      "sha256": "38df67680f8fd694f57fae26582cf289db69639a7308ee2b9b3370db774a1d83",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/1bcadc8e-1bc5-5b59-b/visual.json",
+      "size": 1440,
+      "sha256": "125c2d9c9e837d66c4cf548f88f8dba08546ba39a14da7034f670ba5dd20a8bb",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/2fb94e71-144a-583f-9/visual.json",
+      "size": 1209,
+      "sha256": "1ea071fab3c1b568eff75aec4dcdf2afe71c94af42f3197f32a92a3a17985c92",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/459b1a24-9d6d-5d97-b/visual.json",
+      "size": 5883,
+      "sha256": "7d6ce031dcebf8532ea9bd13d4a7ada2ff9012d4a9deb875837ee9350ba32323",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/45c404ae-0432-5421-8/visual.json",
+      "size": 4655,
+      "sha256": "218d9a8874a4efad73b6ff550896e487caf56eddb19b49a7a3407b95b8d6cce9",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/55368d07-9bb5-51e7-8/visual.json",
+      "size": 1445,
+      "sha256": "85a421acb9f666c0878c10fc8ddbed769f15ac78fc59d953732d44c1458598ce",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/5bcf9eee-1464-5467-a/visual.json",
+      "size": 5283,
+      "sha256": "acb25695e6290623ccfde9737dd5ca7c73c80ee2bf113749622959e335172856",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/66ac3c39-79a7-55d6-8/visual.json",
+      "size": 1874,
+      "sha256": "85a75f6c44f7b28af3685a95e931c99de5e112dcdec675ac6fd12e0caa431b6d",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/a6281e41-26e7-5862-a/visual.json",
+      "size": 1621,
+      "sha256": "3b57ad0185d0356e69787dae002cfa00cb0af03ed299bdd63b905db66d56d562",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/ab2b0555-4434-5867-8/visual.json",
+      "size": 1393,
+      "sha256": "95a68b3227405d2072d806447c9e5cc0e27facb6d0d2a020773877622cc2f278",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/bf6347f5-a0cb-5974-8/visual.json",
+      "size": 3312,
+      "sha256": "773e54686355f53623c033f5083291e56263183ffad87455bb68ad124f0f7058",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/d32b1a3b-77a5-5684-b/visual.json",
+      "size": 1351,
+      "sha256": "4206a3ac71c4c635da3b2d8498086d450c8f5e9f93ffc3afd93f2ec53da855ed",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/e9971d56-3ab5-586d-8/visual.json",
+      "size": 1874,
+      "sha256": "258ffd6517f377f01cd73fec8430b9f7f3f134c2f9388a013e97dc396ad1c609",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/ed124220-67bf-53a9-8/visual.json",
+      "size": 1870,
+      "sha256": "c904e6c7ff99889f2522c6b774d4801768aa5b5166eeff20156a53a18c6d0275",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/f42de1e8-db17-597d-8/visual.json",
+      "size": 1864,
+      "sha256": "21913453b70abc740cc2d7f402f52280e80980d443b98e2d89cf62d1c8933d50",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/31fbd45c-4884-5d84-8/visuals/fc96359f-723c-5242-9/visual.json",
+      "size": 8320,
+      "sha256": "7fe63877b80ac0b193becb4432fe0149641f3b2e0a11806b174636b3d4c6f491",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/pages/pages.json",
+      "size": 313,
+      "sha256": "b7115b440ede5248c481609586d3ba1d1736ee2f814821976579140b1bb884b3",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/report.json",
+      "size": 2031,
+      "sha256": "8c8a5595e04deeb5edd77f4817ace9cdc751c21a7bb3017fa65daab475982712",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.Report/definition/version.json",
+      "size": 154,
+      "sha256": "79141fb0e4ed866953772344c3fc65ec1e5a10beac56fedbad151518396dccfb",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.SemanticModel/definition.pbism",
+      "size": 172,
+      "sha256": "19bd1499c9bd0cce681bda448411623f96b9c90977424e8e40d0a817c3e41860",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.SemanticModel/definition/cultures/pt-BR.tmdl",
+      "size": 129,
+      "sha256": "aa3f76232313980b7e95bc9f155ff2b8d19facfd9957b7024cadf3553ee719a7",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.SemanticModel/definition/database.tmdl",
+      "size": 39,
+      "sha256": "9a6ad8aa9995edfcd08e6a82a81d8cd00de0aa9743c1331b3b8efd8c962abd12",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.SemanticModel/definition/expressions.tmdl",
+      "size": 556,
+      "sha256": "05866c6112f3cfdc0e826657d37a501f2455e40397aa2e51fa963c253eb2390d",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.SemanticModel/definition/model.tmdl",
+      "size": 586,
+      "sha256": "126571a211acf18b5213098f4a054b3b085fa50973b5323c3d6fa8a9817663a3",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.SemanticModel/definition/relationships.tmdl",
+      "size": 502,
+      "sha256": "a0b1c0a67d83e3597210c5500b22b7776a01a6d66e7a21ae199489d3b1593099",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.SemanticModel/definition/tables/dim_customer.tmdl",
+      "size": 1328,
+      "sha256": "101d34753c25103a10c41ce7f5f5bd13dfa23d833c2c6427da2092ed5c7acace",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.SemanticModel/definition/tables/dim_date.tmdl",
+      "size": 2483,
+      "sha256": "731fae637ba4076d35bb70cacfdaeaf8dd08242bc384fbebea3043d20d0e3e63",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.SemanticModel/definition/tables/dim_product.tmdl",
+      "size": 1546,
+      "sha256": "9a4c797a54fb3e084805edc45500fb833d1ee4d2a0f09df47bc203a7832b6740",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.SemanticModel/definition/tables/dim_territory.tmdl",
+      "size": 1585,
+      "sha256": "7f8f5165460c53cdade2e18699f9315f0fc5b9aa465f99ea04aa4af7a56acd17",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.SemanticModel/definition/tables/etl_control.tmdl",
+      "size": 1798,
+      "sha256": "56a57343e1f0b252f42ce5bcf58cf12880f3c2a07b65cfd6582d105c0c9570d6",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.SemanticModel/definition/tables/fact_sales.tmdl",
+      "size": 9177,
+      "sha256": "92cd08f35866e6f057ef13eda514048e2804ab9e7c92241d13227aebc9662c24",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.pbip",
+      "size": 305,
+      "sha256": "cf71bb8ba13de1e6d6af32104a51f6b8a24b4cd3bc4f4e2c2aa6a6fc958f4a8c",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/dashboard_adventureworks.pbix",
+      "size": 2932339,
+      "sha256": "8c5485f8923b35c928254469830630dcddb9c2a34c8ace6c94696492aa1c29dc",
+      "classe": "essencial para entregar"
+    },
+    {
+      "path": "powerbi/gerar_projeto_pbip.py",
+      "size": 63463,
+      "sha256": "cee787c746b3d6e06ca519b4f067e822a1ad48aff29349934bf0f7959e806731",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "powerbi/medidas_adventureworks.dax",
+      "size": 5290,
+      "sha256": "94f37c2c4867036154844a401d7c2318f1bdf43779b9edf71738194d46180c63",
+      "classe": "fonte editavel ainda usada"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 314,
+      "sha256": "0ce3d45ee3dc24210cca6540de5c98d78906ebd50305e4aad5c360d51ad816b4",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "scripts/prepare_adventureworks.py",
+      "size": 5063,
+      "sha256": "ed61cc590477be916af14808b9eedec63637d4a636a18bee09aa69bb04da96d0",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "sql/00_validate_source.sql",
+      "size": 4572,
+      "sha256": "52d190d72e5b0005942500ca932f84ca4951ca0b40f48e5a0f1e6f1674b2efdd",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "sql/01_create_dw.sql",
+      "size": 6440,
+      "sha256": "e54b8e4c14491ae8136fcc4db628ba0e4282a996ed81c047e47e39fa2dae4e30",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "sql/02_create_staging.sql",
+      "size": 1988,
+      "sha256": "574572f6331b4c3ab2c2405db0b9c9468549555ed4cbe01c3dc58ae2c705f5ca",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "sql/03_kpis.sql",
+      "size": 5455,
+      "sha256": "e109403fbd24ae47815cd255eb25d390d6f2b84e729a777a5746e4b1199efb40",
+      "classe": "essencial para executar"
+    },
+    {
+      "path": "sql/04_validation.sql",
+      "size": 2707,
+      "sha256": "c3894e06f5a2863cdd1766deb086b23b3f3e86e8786e996670466b520884fdc8",
+      "classe": "essencial para executar"
+    }
+  ],
+  "nao_testado": [
+    "UI Admin Connections",
+    "DBeaver UI",
+    "todas as hierarquias e botoes laterais Power BI",
+    "estresse concorrente",
+    "falha injetada de task no scheduler",
+    "varios disparos regulares diarios",
+    "exportacao dbdiagram.io"
+  ],
+  "sql_logs": {
+    "sql_semantica": {
+      "sql/00_validate_source.sql": "tokens iguais, comentarios removidos",
+      "sql/01_create_dw.sql": "tokens iguais, comentarios removidos",
+      "sql/02_create_staging.sql": "tokens iguais, comentarios removidos",
+      "sql/03_kpis.sql": "tokens iguais, comentarios removidos",
+      "sql/04_validation.sql": "tokens iguais, comentarios removidos",
+      "docker/postgres-init/01_create_databases.sql": "tokens iguais, comentarios removidos"
+    },
+    "logs_atuais": [
+      {
+        "arquivo": "logs\\dag_id=adventureworks_sales_dw\\run_id=marco10_inicial_20261121\\task_id=extract_incremental\\attempt=1.log",
+        "linha": "{\"timestamp\":\"2026-11-22T02:02:18.546584Z\",\"level\":\"info\",\"event\":\"0 itens extraídos para stg.sales_incremental.\",\"logger\":\"airflow.task\",\"dag_id\":\"adventureworks_sales_dw\",\"map_index\":-1,\"ti_id\":\"01a200fd-5552-7e82-ba90-551c6dc83fb9\",\"run_id\":\"marco10_inicial_20261121\",\"try_number\":1,\"task_id\":\"extract_incremental\",\"filename\":\"adventureworks_sales_dw.py\",\"lineno\":265}"
+      },
+      {
+        "arquivo": "logs\\dag_id=adventureworks_sales_dw\\run_id=marco10_inicial_20261121\\task_id=update_watermark\\attempt=1.log",
+        "linha": "{\"timestamp\":\"2026-11-22T02:02:28.491834Z\",\"level\":\"info\",\"event\":\"Watermark: antes = 2025-09-11 11:15:07.497000 | depois = 2025-09-11 11:15:07.497000\",\"logger\":\"airflow.task\",\"ti_id\":\"01a200fd-5556-7e79-a3c4-c0fd63ae3974\",\"task_id\":\"update_watermark\",\"try_number\":1,\"dag_id\":\"adventureworks_sales_dw\",\"run_id\":\"marco10_inicial_20261121\",\"map_index\":-1,\"filename\":\"adventureworks_sales_dw.py\",\"lineno\":311}"
+      },
+      {
+        "arquivo": "logs\\dag_id=adventureworks_sales_dw\\run_id=marco10_inicial_20261121\\task_id=validate_load\\attempt=1.log",
+        "linha": "{\"timestamp\":\"2026-11-22T02:02:26.005873Z\",\"level\":\"info\",\"event\":\"Carga validada. fact_sales possui 121317 registros.\",\"logger\":\"airflow.task\",\"dag_id\":\"adventureworks_sales_dw\",\"task_id\":\"validate_load\",\"try_number\":1,\"ti_id\":\"01a200fd-5555-7b0a-b0a9-b2e46bada5e2\",\"map_index\":-1,\"run_id\":\"marco10_inicial_20261121\",\"filename\":\"adventureworks_sales_dw.py\",\"lineno\":302}"
+      },
+      {
+        "arquivo": "logs\\dag_id=adventureworks_sales_dw\\run_id=scheduled__2026-11-21T090000+0000\\task_id=extract_incremental\\attempt=1.log",
+        "linha": "{\"timestamp\":\"2026-11-22T01:58:52.150426Z\",\"level\":\"info\",\"event\":\"121317 itens extraídos para stg.sales_incremental.\",\"logger\":\"airflow.task\",\"dag_id\":\"adventureworks_sales_dw\",\"task_id\":\"extract_incremental\",\"try_number\":1,\"run_id\":\"scheduled__2026-11-21T09:00:00+00:00\",\"map_index\":-1,\"ti_id\":\"01a200f9-e9ee-74f4-8f9c-c7bb3962fabc\",\"filename\":\"adventureworks_sales_dw.py\",\"lineno\":265}"
+      },
+      {
+        "arquivo": "logs\\dag_id=adventureworks_sales_dw\\run_id=scheduled__2026-11-21T090000+0000\\task_id=update_watermark\\attempt=1.log",
+        "linha": "{\"timestamp\":\"2026-11-22T01:59:26.395848Z\",\"level\":\"info\",\"event\":\"Watermark: antes = None | depois = 2025-09-11 11:15:07.497000\",\"logger\":\"airflow.task\",\"task_id\":\"update_watermark\",\"map_index\":-1,\"dag_id\":\"adventureworks_sales_dw\",\"run_id\":\"scheduled__2026-11-21T09:00:00+00:00\",\"try_number\":1,\"ti_id\":\"01a200f9-e9f2-7e44-9c6c-07cb8b77aa60\",\"filename\":\"adventureworks_sales_dw.py\",\"lineno\":311}"
+      },
+      {
+        "arquivo": "logs\\dag_id=adventureworks_sales_dw\\run_id=scheduled__2026-11-21T090000+0000\\task_id=validate_load\\attempt=1.log",
+        "linha": "{\"timestamp\":\"2026-11-22T01:59:23.603719Z\",\"level\":\"info\",\"event\":\"Carga validada. fact_sales possui 121317 registros.\",\"logger\":\"airflow.task\",\"dag_id\":\"adventureworks_sales_dw\",\"task_id\":\"validate_load\",\"try_number\":1,\"ti_id\":\"01a200f9-e9f1-723f-a398-cd5269973f2e\",\"map_index\":-1,\"run_id\":\"scheduled__2026-11-21T09:00:00+00:00\",\"filename\":\"adventureworks_sales_dw.py\",\"lineno\":302}"
+      }
+    ]
+  }
+}

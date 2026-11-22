@@ -1,73 +1,32 @@
-# Requisitos acadêmicos e decisões do professor
+# Marco 10 — matriz dos 22 reforços do professor
 
-Este repositório atende a dois trabalhos individuais do Centro Universitário Salesiano, com entregas separadas:
+Auditoria realizada em 21/11/2026, fuso America/Sao_Paulo. As decisões do professor informadas pelo aluno no prompt deste marco prevalecem sobre documentos antigos: Dashboard sem apresentação/defesa e sem artigo separado; OLAP com defesa de aproximadamente cinco minutos e artigo no template institucional. Sem FTP, integração financeira ou outro domínio.
 
-| Trabalho | Entrega no AVA | Prazo |
-|----------|----------------|-------|
-| **A — OLAP e ETL: Demonstração de Competência** | artigo acadêmico com o link completo deste repositório ao final | 01/12/2026, 18h |
-| **B — Projeto de Desenvolvimento de Dashboard Analítico: Demonstração de Competência** | arquivo `.pbix` com os dados importados, mais apresentação e arguição individual | 25/11/2026, 18h |
+Estados: **comprovado**, **corrigido e testado**, **pendente**, **não obrigatório/exemplo**. Evidências de execução atual estão em `validacoes_marco10.json`; prints anteriores são identificados como históricos em `evidencias_artigo.md`. Um estado técnico comprovado não equivale a uma captura de interface.
 
-Situação em 05/11/2026. Em caso de divergência com o texto dos enunciados, prevalece o texto original do professor.
+| Nº | Requisito | Estado | Evidência e decisão | Intervenção manual/limite |
+|---|---|---|---|---|
+| 1 | Airflow Connection por `conn_id`, visível no cadastro | corrigido e testado | `dags/adventureworks_sales_dw.py`, `scripts/configure_airflow_connection.py`, Compose; uma conexão PostgreSQL no metadatabase, senha criptografada, ausência de `AIRFLOW_CONN` e duas DAG runs com sucesso | Capturar `Admin → Connections` na UI; não foi alegado teste dessa tela |
+| 2 | Variáveis reais de `.env` | comprovado | `.env.example` e tabela de 17 variáveis em `documentacao_tecnica.md`; papel de `POSTGRES_USER` e demais parâmetros identificado | Os dois elementos não anotados continuam desconhecidos; não foram inventados |
+| 3 | Segurança | corrigido e testado | `.gitignore`, placeholders no exemplo, `.env` local ignorado, credenciais lidas do ambiente, portas em loopback; revisão atual/histórico sem divulgar valores | Guardar `.env` separadamente; preservar Fernet ao transportar metadados |
+| 4 | Metadatabase Airflow | comprovado | Banco `airflow`, registros de `dag_run`, 12 `task_instance` em sucesso e tabela `connection`; distintos de `dw.etl_control` | Captura de UI pode complementar o registro SQL |
+| 5 | PostgreSQL simples e schemas separados | comprovado | Um serviço `postgres:16-alpine`, banco `Adventureworks` com origem/`stg`/`dw`; metadados em outro banco do mesmo serviço | Porta externa 5433; não alterar a 5432 de outros projetos |
+| 6 | ETL recorrente extrai de banco | comprovado | `SQL_EXTRACT`: nove tabelas em `sales`, `production`, `person`; a DAG não importa/lê CSV | CSV e `install.sql` são apenas bootstrap de banco novo; não reinstalar sobre origem existente |
+| 7 | Responsabilidade clara de tarefas | comprovado | Seis tasks lineares, grafo importado e 12 instâncias bem-sucedidas; criação, extração, dimensões, fato, validação e controle separados | Uma DAG mantida; não há justificativa para três DAGs |
+| 8 | Inicialização `@once` | não obrigatório/exemplo | DDL idempotente permanece em `prepare_staging`, testado nas duas execuções completas | Não criar uma DAG adicional só pelo exemplo |
+| 9 | Scheduling, catchup e concorrência | corrigido e testado | Cron `0 6 * * *`, timezone São Paulo, `catchup=False`, `max_active_runs=1`, `max_active_tasks=1`; run `scheduled__2026-11-21T09:00:00+00:00` com sucesso | Foi disparo automático após ativação; observar os próximos horários regulares e vários dias ainda é necessário; sem estresse concorrente |
+| 10 | Incremental, watermark e dimensões | comprovado | Carga real 121.317 → execução real sem alterações 0; teste PostgreSQL em temporárias: inserção/alteração/produto = 4, nova extração = 0, UPSERT e chave preservados | Não detecta exclusões, datas atrasadas/iguais ou mudanças sem `modifieddate`; não houve mutação na origem real |
+| 11 | Star Schema, PK/FK e grão | comprovado | `01_create_dw.sql`, `star_schema.dbml`, catálogo e validações: um item por linha, quatro dimensões, 121.317 itens, zero órfãos/duplicatas | DBML conferido estruturalmente; imagem atual ainda PlantUML |
+| 12 | Dez KPIs e DAX com filtros | comprovado | `03_kpis.sql`, `indicadores.md`, PBIX/TMDL: dez consultas e 16 medidas; comparação atual de métricas e casos Europe/Bikes sem divergência a duas casas | Cartão KPI 07 ignora ano; textos laterais são da base completa; outras combinações de filtros não foram exaustivamente testadas |
+| 13 | DBeaver | pendente | Procedimento curto em `documentacao_tecnica.md`; SQL executado de verdade pelo driver PostgreSQL | Abrir a conexão e executar/capturar os scripts no DBeaver no computador da defesa; sem pgAdmin |
+| 14 | Artigo/template Salesiano; teoria opcional | corrigido e testado | DOCX com atualização técnica pontual, três tabelas preservadas, nove páginas renderizadas e revisadas | Acabamento institucional e guia final ainda precisam de conferência humana. Revisão de literatura existente ocupa três parágrafos; mantida por não ser proibida e para limitar a edição ao conteúdo técnico; pode ser integrada ao método no acabamento |
+| 15 | Documentar arquitetura, conexões, variáveis e dificuldades | corrigido e testado | README, `documentacao_tecnica.md`, dez parágrafos técnicos do artigo e relatório deste marco | Artigo preserva resultados históricos e distingue novas execuções; revisão do aluno permanece necessária |
+| 16 | Evidências reais | comprovado | Prints históricos 01–10 e novos prints Power BI, JSON do metadatabase/SQL/DAX e resultados das temporárias | Capturas atuais da UI Airflow, staging/DW/KPIs no DBeaver permanecem manuais |
+| 17 | Simplicidade | corrigido e testado | Sem `lambda`/`yield` nos scripts Python; callbacks nomeados; seis tasks mantidas; gerador testado em memória, sem reescrever o dashboard | Gerador Power BI é fonte de produção, não parte do ETL diário |
+| 18 | Comentários no código | corrigido e testado | Comentários/docstrings dispensáveis removidos de Python/SQL/Compose e da lista DAX; explicação transferida à documentação; AST e SQL validados | Descrições de medidas TMDL e notas DBML são metadados de documentação preservados |
+| 19 | Paralelismo/configurações reais | comprovado | Compose: `LocalExecutor`, paralelismo global 4, padrão por DAG 2; a DAG limita tasks/runs a 1; tabela de variáveis explica cada parâmetro | Não atribuir testes de sobreposição a uma configuração estática |
+| 20 | Defesa de aproximadamente cinco minutos | comprovado | Navegação curta em `documentacao_tecnica.md`, SQL em arquivos e funções com nomes explícitos; guias extensos transferidos a Auxiliares | Ensaiar conexão → grafo/log → fato/dimensões → KPI, sem roteiro novo extenso |
+| 21 | Autoria/compreensão e limites honestos | comprovado | Alterações/testes/pendências identificados no relatório; IA não foi disfarçada nem recebeu trailer de autoria em commits | O aluno deve explicar o código; não houve defesa oral nesta sessão |
+| 22 | Caminho percorrido real | comprovado | Relatório registra ausência de ambiente anterior nesta instalação, reconstrução em volume novo, limites de renderização e uso autorizado do LibreOffice, connection/schedule e testes reais | Não extrapolar evidências antigas para o ambiente atual nem alegar testes não realizados |
 
-## 1. Decisões confirmadas pelo professor
-
-Orientações verbais dadas pelo professor em conversa presencial, relatadas pelo aluno e registradas aqui em 04/11/2026 (não são transcrição de um documento oficial):
-
-1. **Origem do Trabalho A:** o AdventureWorks OLTP original da Microsoft, com um Data Warehouse próprio em PostgreSQL, modelado em Star Schema e carregado por ETL incremental no Apache Airflow.
-2. **Fonte do Trabalho B:** o dashboard pode usar exatamente o DW construído no Trabalho A. Não é necessário instalar o banco de exemplo AdventureWorksDW da Microsoft.
-3. **KPIs:** os mesmos 10 KPIs podem ser usados nos dois trabalhos, calculados em SQL no A e apresentados no Power BI no B, desde que corretos, relevantes e não repetitivos.
-4. **Entrega do Trabalho B:** sem artigo. Entregam-se o arquivo `.pbix` com os dados importados, que deve abrir sem depender do banco, e a apresentação com defesa individual. Não é preciso colocar o link do GitHub no `.pbix`.
-5. **Repositório:** os dois trabalhos podem ficar no mesmo repositório. O link completo vai no artigo do Trabalho A.
-6. **Artigo do Trabalho A:** até dez páginas. Uma pequena ultrapassagem justificada é aceitável, mas a meta é ficar perto de dez páginas.
-7. **Diagrama:** o professor recomendou o dbdiagram.io para o Star Schema.
-8. **Escopo:** a proposta com dados de empresas da bolsa foi recusada. O projeto usa somente o AdventureWorks.
-
-Legenda da coluna "Situação": **Atendido e validado** (executado ou conferido), **Atendido** (requisito documental cumprido), **Implementado, não validado** e **Pendente**.
-
-## 2. Trabalho A — OLAP e ETL
-
-| Nº | Requisito | Artefato | Evidência | Situação |
-|----|-----------|----------|-----------|----------|
-| 1 | AdventureWorks OLTP como origem | banco `Adventureworks` (schemas `sales`, `production`, `person`), carregado por `scripts/prepare_adventureworks.py` com os CSVs originais da Microsoft | `sql/00_validate_source.sql`; 121.317 itens de pedido na origem (`docs/evidencias_artigo.md`, seções 6 e 11) | Atendido e validado |
-| 2 | Analisar o modelo de origem | `docs/documentacao_tecnica.md`, seções 1 a 3 | tabelas usadas, volumes e características do OLTP | Atendido |
-| 3 | Definir dez KPIs e calculá-los em SQL | `sql/03_kpis.sql`, `docs/indicadores.md` | resultados nas seções 5 e 11 das evidências, repetidos sem diferença em 04/11/2026 | Atendido e validado |
-| 4 | Star Schema e granularidade da fato | `docs/star_schema.dbml`, `docs/documentacao_tecnica.md` (seções 4 a 7 e 16) | DBML conferido contra o catálogo do PostgreSQL em 04/11/2026: tabelas, colunas, tipos e chaves sem divergência | Atendido e validado. No artigo, a Figura 1 é a imagem desenhada com PlantUML a partir do mesmo modelo; falta exportar a figura do dbdiagram.io e trocá-la |
-| 5 | Dicionário de dados | `docs/dicionario_dados.md` | — | Atendido |
-| 6 | Data Warehouse em PostgreSQL | `sql/01_create_dw.sql` (schema `dw`) | contagens e validações das execuções reais | Atendido e validado |
-| 7 | ETL incremental de registros novos ou modificados | watermark em `dw.etl_control`, staging `stg.sales_incremental`, UPSERT | execuções 1 a 8: carga inicial, 0 itens sem alterações, 4 itens e 1 item após alterações | Atendido e validado |
-| 8 | Apache Airflow com DAG, tasks e dependências | `dags/adventureworks_sales_dw.py`; `docs/documentacao_tecnica.md`, seções 12 a 14 | prints 01 a 10; seis tasks sem erros de importação em 04/11/2026 | Atendido e validado |
-| 9 | Evidências reais e prints | `docs/evidencias_artigo.md`, `docs/prints/` | logs, `run_id`, contagens e capturas | Atendido e validado |
-| 10 | Scripts, documentação e código no GitHub | este repositório | o remoto `https://github.com/LuidyOn/unisales-olap-etl-adventureworks` ainda respondia 404 sem login em 05/11/2026 (privado) | Pendente: tornar público |
-| 11 | Artigo com introdução, desenvolvimento (dados, ETL, modelo, indicadores e resultados), considerações finais, diagrama e link do repositório | `docs/artigo_olap_etl_adventureworks.docx`, montado sobre o template oficial `templateArtigodocx.docx` | 9 páginas na contagem do Word; 3 figuras (Star Schema, DAG e log real), 1 quadro e 2 tabelas; números conferidos no DW em 05/11/2026; 9 referências | Atendido; falta a revisão do aluno |
-
-## 3. Trabalho B — Dashboard Analítico
-
-| Nº | Requisito | Artefato | Evidência | Situação |
-|----|-----------|----------|-----------|----------|
-| 1 | Usar o DW AdventureWorks | o Power BI importa o schema `dw` do banco `Adventureworks` (seção 4) | fonte autorizada pelo professor (seção 1) | Atendido |
-| 2 | Pelo menos dez KPIs | dez medidas DAX, as mesmas do SQL (`docs/indicadores.md`); cada KPI aparece com o número no título, no máximo quatro cartões por página; o KPI 10 é o primeiro cartão da página 3 | 66 comparações DAX × SQL sem divergência no motor do Power BI Desktop; os 10 KPIs repetidos no `.pbix` final em 05/11/2026 | Atendido e validado |
-| 3 | Dashboard no Power BI com identidade visual | projeto `powerbi/dashboard_adventureworks.pbip`: 4 páginas, 67 visuais, identidade Salesiano (logotipo, tema e fundos de página), sem pizza nem rosca | as 4 páginas exibidas com os dados do DW no Power BI Desktop em 05/11/2026 (`docs/prints/dashboard_*.png`) | Atendido e validado |
-| 4 | Interatividade | filtros globais sincronizados na barra lateral, filtro de categoria só na página 3, navegação entre páginas, botão "Limpar todos os filtros", drill-down (ano → trimestre → mês, categoria → subcategoria → produto, grupo → território), filtragem cruzada e matriz expansível | definição validada nos esquemas do Desktop; os cliques ainda não foram testados | Implementado, não validado |
-| 5 | Insights, decisões e storytelling | `docs/storytelling.md` | números conferidos em SQL e DAX | Atendido |
-| 6 | Arquivo `.pbix` com os dados, que abre sem o banco | `powerbi/dashboard_adventureworks.pbix`, com o novo layout e os mesmos dados importados | aberto em 05/11/2026 com o PostgreSQL desligado: 6 tabelas importadas, 121.317 itens, 10 KPIs iguais ao SQL, 4 páginas exibidas (`powerbi/README.md`, seção 6) | Atendido e validado |
-| 7 | Apresentação e arguição individual | roteiro em `docs/storytelling.md`; estudo em `docs/guia_de_estudo.md` | — | Material pronto; a apresentação é feita pelo aluno |
-
-Não são exigidos no Trabalho B: artigo e link do GitHub dentro do `.pbix`.
-
-## 4. Fonte de dados do Power BI
-
-| Item | Valor |
-|------|-------|
-| Servidor | `localhost:5433` (parâmetro `PostgresServidor`; é a porta `POSTGRES_PORT` do `.env`) |
-| Banco | `Adventureworks` (parâmetro `PostgresBanco`) |
-| Tabelas importadas | `dw.dim_date`, `dw.dim_product`, `dw.dim_customer`, `dw.dim_territory`, `dw.fact_sales`, `dw.etl_control` |
-| Modo | Importação: os dados ficam dentro do `.pbix`, que abre sem conexão; a atualização relê o DW |
-| Não usadas | tabelas do OLTP (`sales.*`, `production.*`, `person.*`) e a staging `stg.sales_incremental` |
-
-## 5. O que falta
-
-1. Testar no `.pbix`, no Power BI Desktop, os cliques do passo 8 de `powerbi/README.md` (seção 4): filtros, drill-down e drill-up, navegação e o botão de limpar filtros.
-2. Exportar a figura do Star Schema no dbdiagram.io a partir de `docs/star_schema.dbml`, salvá-la como `docs/prints/00_star_schema.png` e trocar a Figura 1 do artigo (a fonte da figura passa a citar o dbdiagram.io).
-3. Revisar o artigo: ler o texto, conferir o e-mail da nota de rodapé e, se quiser, trocá-lo pelo e-mail institucional.
-4. Tornar o repositório público e conferir o link que está no fim do artigo.
-5. Entregar no AVA: o `.pbix` até 25/11/2026 e o artigo até 01/12/2026.
+FTP, cron de dez minutos e `@once` não criam obrigações adicionais. A imagem do dbdiagram.io, o redesenho estético de Quadro 1/Tabelas 1–2, as capturas manuais e a acessibilidade pública do GitHub são pendências de fechamento, detalhadas no relatório.
