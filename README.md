@@ -63,8 +63,7 @@ prepare_staging → extract_incremental → load_dimensions
 | `docs/dicionario_dados.md`, `docs/indicadores.md` | Dicionário e definição dos KPIs |
 | `docs/documentacao_tecnica.md` | Conexões, variáveis, tarefas, incrementalidade e DBeaver |
 | `docs/conformidade_academica.md` | Matriz dos 22 reforços do professor |
-| `docs/marco10_auditoria.md`, `docs/validacoes_marco10.json` | Relatório completo e resultados das validações |
-| `docs/evidencias_artigo.md` | Índice das evidências históricas e atuais |
+| `docs/validacao.json` | Resultados compactos da última validação, com data, comandos e limites |
 
 O professor dispensou apresentação/defesa do Dashboard e artigo separado, conforme informação do aluno. A defesa de OLAP/ETL permanece prevista. O artigo mantém o [link real do repositório](https://github.com/LuidyOn/unisales-olap-etl-adventureworks); confira acesso público antes da entrega.
 
@@ -72,8 +71,12 @@ O professor dispensou apresentação/defesa do Dashboard e artigo separado, conf
 
 Esta raiz continua sendo o **Projeto**, sem mover `.git`, o Compose ou o PBIP. `config/`, `plugins/`, `logs/` e `data/` são montagens; dados e logs locais ficam fora do Git.
 
-Guias de estudo/apresentação, cópias anteriores e material de validação ficam em `../Auxiliares/AdventureWorks_Marco10_2026-11-21/`. Essa pasta **não vai para o GitHub**. Copie-a junto com seu ZIP verificado para transportar o trabalho completo. Fontes ainda usadas, incluindo o gerador Power BI, permanecem no projeto. Não rode o gerador com `--sobrescrever` sobre o visual aprovado.
+A reorganização do Marco 11 retirou 15 arquivos rastreados e a pasta provisória `logs/marco10`. Relatórios internos, inventários extensos, capturas antigas repetidas e materiais opcionais de geração/conferência estão em `../Auxiliares/AdventureWorks_Marco11_2026-11-22/`, com manifesto e cópias verificadas. Essa pasta não está no GitHub: transporte-a junto com o projeto quando precisar desses auxiliares.
+
+O PBIP e seus 95 componentes/recursos são a fonte editável do dashboard e permanecem completos. A geração antiga foi preservada em Auxiliares com seus recursos; ela não participa do runtime nem é necessária para editar o PBIP no Desktop. As medidas ficam nos arquivos TMDL, sem uma segunda lista DAX no projeto.
+
+Evidências essenciais em `docs/prints/`: `00_star_schema.png` e `03_dag_grafo.png` são fontes das figuras do artigo; os logs `06` a `10` registram testes históricos de carga/zero/alteração/watermark. As imagens `marco10_powerbi_*` preservadas mostram as quatro páginas e interações reais de 21/11/2026; `marco10_powerbi_offline.png` mostra a visão executiva. `airflow_conexao.jpg` e `airflow_agendamento.jpg` registram a UI conferida em 22/11/2026. Testes atuais e pendências estão em `docs/validacao.json` e na matriz de conformidade.
 
 O watermark não cobre exclusões físicas, mudanças sem `modifieddate` atualizado nem datas iguais/anteriores à marca global. Dimensões são tipo 1. Tasks usam transações separadas; uma falha pode deixar cargas parciais, embora a marca não avance. Reexecute a DAG inteira sem sobrepor runs ou limpar tasks antigas durante outra carga. O Power BI é Importação e só muda após atualizar e salvar no Desktop.
 
-Pendências: exportação real do diagrama pelo dbdiagram.io, acabamento institucional final do artigo, captura da conexão na UI do Airflow e demonstração no DBeaver. O relatório distingue configuração de testes reais.
+Pendências: exportação real do diagrama pelo dbdiagram.io, acabamento institucional final do artigo, demonstração no DBeaver e observação de disparos automáticos em dias distintos. O relatório distingue configuração de testes reais.

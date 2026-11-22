@@ -2,7 +2,7 @@
 
 Auditoria realizada em 21/11/2026, fuso America/Sao_Paulo. As decisões do professor informadas pelo aluno no prompt deste marco prevalecem sobre documentos antigos: Dashboard sem apresentação/defesa e sem artigo separado; OLAP com defesa de aproximadamente cinco minutos e artigo no template institucional. Sem FTP, integração financeira ou outro domínio.
 
-Estados: **comprovado**, **corrigido e testado**, **pendente**, **não obrigatório/exemplo**. Evidências de execução atual estão em `validacoes_marco10.json`; prints anteriores são identificados como históricos em `evidencias_artigo.md`. Um estado técnico comprovado não equivale a uma captura de interface.
+Estados: **comprovado**, **corrigido e testado**, **pendente**, **não obrigatório/exemplo**. Este quadro ainda identifica a coleta do Marco 10; o registro completo foi movido para Auxiliares. A coleta vigente fica em `validacao.json`; o índice das capturas essenciais está no README. A matriz será reavaliada pelos testes do Marco 11. Um estado técnico comprovado não equivale a uma captura de interface.
 
 | Nº | Requisito | Estado | Evidência e decisão | Intervenção manual/limite |
 |---|---|---|---|---|

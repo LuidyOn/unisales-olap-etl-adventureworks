@@ -65,7 +65,7 @@ Medidas de apoio (não são KPIs; ajudam a ler os indicadores):
 | `Receita dos 5 Maiores Produtos` | receita apenas dos cinco produtos de maior receita | gráfico de barras do KPI 10 |
 | `Última Carga do DW` | `MAX ( etl_control[last_run_at] )` | página 1 |
 
-A lista completa e legível das medidas está em `powerbi/medidas_adventureworks.dax` (gerada a partir das mesmas definições do modelo).
+As 16 fórmulas autoritativas estão nos arquivos TMDL das tabelas `fact_sales` e `etl_control` em `powerbi/dashboard_adventureworks.SemanticModel/definition/tables/`. A lista DAX redundante foi movida para Auxiliares.
 
 ## 3. Regras de leitura
 
@@ -75,7 +75,7 @@ A lista completa e legível das medidas está em `powerbi/medidas_adventureworks
 
 ## 4. Mudança na definição dos KPIs 07 a 10
 
-Na primeira versão do projeto (resultados registrados em `docs/evidencias_artigo.md`, seção 5), os KPIs 07 a 10 eram a própria receita líquida agrupada por mês, por categoria, por território e por produto (cinco maiores). Os quatro eram, portanto, a mesma medida do KPI 01 apenas segmentada. Para que cada KPI seja um indicador próprio, a definição passou a ser:
+Na primeira versão do projeto (histórico preservado no Git e em Auxiliares), os KPIs 07 a 10 eram a própria receita líquida agrupada por mês, por categoria, por território e por produto (cinco maiores). Os quatro eram, portanto, a mesma medida do KPI 01 apenas segmentada. Para que cada KPI seja um indicador próprio, a definição passou a ser:
 
 | Nº | Antes | Agora | O que mudou na consulta |
 |----|-------|-------|-------------------------|
@@ -95,8 +95,8 @@ Em 26/10/2026, o modelo semântico do projeto foi carregado no motor do Power BI
 - concentração dos cinco maiores produtos dentro da categoria Bikes: 20,05%;
 - receita, pedidos, clientes e ticket médio por tipo de cliente.
 
-Para repetir a conferência no arquivo final (conectado ao PostgreSQL), use as consultas de `powerbi/conferencia_adventureworks.sql`, que trazem os valores esperados de cada visual.
+Para conferir os dez indicadores, execute `sql/03_kpis.sql` no DW e compare com as medidas TMDL/PBIX no mesmo contexto de filtros. As consultas adicionais de montagem dos visuais foram preservadas em Auxiliares, fora da entrega principal.
 
 ## 6. Revalidação no Marco 10
 
-Em 21/11/2026, foram executadas 51 comparações numéricas entre o PostgreSQL atual e o PBIX de entrega, sem divergências na precisão de apresentação de duas casas. As 16 expressões DAX também correspondem ao TMDL. Foram incluídos os contextos Europe no crescimento de 2024 (172,10%) e Bikes na concentração (20,05%). O teste offline manteve os dados com PostgreSQL/Airflow parados. Evidências detalhadas e limites: `docs/validacoes_marco10.json` e `docs/marco10_auditoria.md`.
+Em 21/11/2026, foram executadas 51 comparações numéricas entre o PostgreSQL atual e o PBIX de entrega, sem divergências na precisão de apresentação de duas casas. As 16 expressões DAX também correspondem ao TMDL. Foram incluídos os contextos Europe no crescimento de 2024 (172,10%) e Bikes na concentração (20,05%). O teste offline manteve os dados com PostgreSQL/Airflow parados. O registro completo do Marco 10 foi movido para Auxiliares. A coleta vigente é `docs/validacao.json`, com data e limites explícitos.

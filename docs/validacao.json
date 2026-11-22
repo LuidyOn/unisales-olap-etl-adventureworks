@@ -1,0 +1,292 @@
+{
+  "data_coleta": "2026-11-22",
+  "fuso": "America/Sao_Paulo",
+  "fase": "apos_reorganizacao_antes_das_correcoes",
+  "origem_dw": [
+    [
+      "dim_product",
+      266
+    ],
+    [
+      "dim_territory",
+      10
+    ],
+    [
+      "dim_date",
+      1124
+    ],
+    [
+      "dim_customer",
+      19119
+    ],
+    [
+      "fact_sales",
+      121317
+    ],
+    [
+      "source_details",
+      121317
+    ]
+  ],
+  "dag": {
+    "timetable": "CronTriggerTimetable",
+    "schedule_source": "0 6 * * *",
+    "timezone": "America/Sao_Paulo",
+    "catchup": false,
+    "max_active_runs": 1,
+    "max_active_tasks": 1,
+    "tasks": {
+      "prepare_staging": [
+        "extract_incremental"
+      ],
+      "extract_incremental": [
+        "load_dimensions"
+      ],
+      "load_dimensions": [
+        "load_fact_sales"
+      ],
+      "load_fact_sales": [
+        "validate_load"
+      ],
+      "validate_load": [
+        "update_watermark"
+      ],
+      "update_watermark": []
+    }
+  },
+  "runs_herdados_do_marco10": [
+    [
+      "scheduled__2026-11-21T09:00:00+00:00",
+      "scheduled",
+      "success",
+      "2026-11-22 01:58:28.131289+00:00",
+      "2026-11-22 01:59:26.663756+00:00"
+    ],
+    [
+      "marco10_inicial_20261121",
+      "manual",
+      "success",
+      "2026-11-22 02:02:12.719415+00:00",
+      "2026-11-22 02:02:29.568301+00:00"
+    ]
+  ],
+  "kpis": {
+    "01": [
+      [
+        "109846381.39"
+      ]
+    ],
+    "02": [
+      [
+        31465
+      ]
+    ],
+    "03": [
+      [
+        274914
+      ]
+    ],
+    "04": [
+      [
+        "3491.07"
+      ]
+    ],
+    "05": [
+      [
+        "527507.93"
+      ]
+    ],
+    "06": [
+      [
+        19119
+      ]
+    ],
+    "07": [
+      [
+        2022,
+        8,
+        "14561051.59",
+        null,
+        null
+      ],
+      [
+        2023,
+        12,
+        "31604921.94",
+        "14561051.59",
+        null
+      ],
+      [
+        2024,
+        12,
+        "43671889.49",
+        "31604921.94",
+        "38.18"
+      ],
+      [
+        2025,
+        6,
+        "20008518.36",
+        "43671889.49",
+        null
+      ]
+    ],
+    "08": [
+      [
+        "Bikes",
+        "94651172.70",
+        "86.17"
+      ],
+      [
+        "Components",
+        "11802593.29",
+        "10.74"
+      ],
+      [
+        "Clothing",
+        "2120542.52",
+        "1.93"
+      ],
+      [
+        "Accessories",
+        "1272072.88",
+        "1.16"
+      ]
+    ],
+    "09": [
+      [
+        "Southwest",
+        "US",
+        "North America",
+        "24184609.60",
+        "22.02"
+      ],
+      [
+        "Canada",
+        "CA",
+        "North America",
+        "16355770.45",
+        "14.89"
+      ],
+      [
+        "Northwest",
+        "US",
+        "North America",
+        "16084942.55",
+        "14.64"
+      ],
+      [
+        "Australia",
+        "AU",
+        "Pacific",
+        "10655335.96",
+        "9.70"
+      ],
+      [
+        "Central",
+        "US",
+        "North America",
+        "7909009.01",
+        "7.20"
+      ],
+      [
+        "Southeast",
+        "US",
+        "North America",
+        "7879655.07",
+        "7.17"
+      ],
+      [
+        "United Kingdom",
+        "GB",
+        "Europe",
+        "7670721.04",
+        "6.98"
+      ],
+      [
+        "France",
+        "FR",
+        "Europe",
+        "7251555.65",
+        "6.60"
+      ],
+      [
+        "Northeast",
+        "US",
+        "North America",
+        "6939374.48",
+        "6.32"
+      ],
+      [
+        "Germany",
+        "DE",
+        "Europe",
+        "4915407.59",
+        "4.47"
+      ]
+    ],
+    "10": [
+      [
+        "Mountain-200 Black, 38",
+        "Bikes",
+        "4400592.80",
+        "4.01",
+        "4.01"
+      ],
+      [
+        "Mountain-200 Black, 42",
+        "Bikes",
+        "4009494.76",
+        "3.65",
+        "7.66"
+      ],
+      [
+        "Mountain-200 Silver, 38",
+        "Bikes",
+        "3693678.03",
+        "3.36",
+        "11.02"
+      ],
+      [
+        "Mountain-200 Silver, 42",
+        "Bikes",
+        "3438478.86",
+        "3.13",
+        "14.15"
+      ],
+      [
+        "Mountain-200 Silver, 46",
+        "Bikes",
+        "3434256.94",
+        "3.13",
+        "17.28"
+      ]
+    ]
+  },
+  "integridade": {
+    "orfaos": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "duplicatas": [],
+    "financeiro": [
+      [
+        0
+      ]
+    ]
+  },
+  "cobertura_a_corrigir": {
+    "inconsistencias_simuladas_nao_detectadas": 6
+  },
+  "ui_airflow": {
+    "conexao_visivel": true,
+    "dag_ativa": true,
+    "proxima_execucao": "2026-11-22 06:00:00-03:00"
+  },
+  "pbix_sha256": "8c5485f8923b35c928254469830630dcddb9c2a34c8ace6c94696492aa1c29dc",
+  "componentes_relatorio_equivalentes": 81
+}

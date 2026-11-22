@@ -10,7 +10,9 @@ Preserve o `.pbip`, as pastas `.Report`/`.SemanticModel` e todos seus arquivos i
 
 O PBIX **não foi atualizado nem salvo** no Marco 10. SHA-256: `8c5485f8923b35c928254469830630dcddb9c2a34c8ace6c94696492aa1c29dc`. O `DataModel` interno mantém 2.839.514 bytes e hash `8853f3da2bd2064ab4e346899f5178f3757e2dd767d45ba683e55f08d0111eaa`. A data da última carga nele continua histórica e não representa os novos runs locais.
 
-`gerar_projeto_pbip.py` é fonte de produção, dispensável para abrir o dashboard. Foram gerados 94 arquivos **somente em memória**, todos correspondentes ao projeto atual. Não use `--sobrescrever` sobre edições aprovadas no Desktop. Definições das medidas: `../docs/indicadores.md`; fórmulas de referência: `medidas_adventureworks.dax`. Apenas a lista textual DAX foi regravada para remover comentários, sem mudar fórmulas.
+A fonte de edição é o próprio PBIP/TMDL/PBIR. Abra o PBIP no Desktop ou ajuste os arquivos de definição; as medidas ficam em `dashboard_adventureworks.SemanticModel/definition/tables/fact_sales.tmdl` e `etl_control.tmdl`. Nenhum componente interno depende de um gerador Python.
+
+O gerador antigo, a lista DAX duplicada e o SQL auxiliar de conferência foram efetivamente movidos para a pasta irmã `Auxiliares/AdventureWorks_Marco11_2026-11-22/antes/powerbi/`, fora do Git. A cópia preserva todos os recursos necessários à geração e foi testada: 94 saídas equivalentes, somente em memória. Ela é material opcional de produção, não a fonte de verdade do projeto final. Definições e contexto dos indicadores permanecem em `../docs/indicadores.md`.
 
 ## Páginas e interação
 
@@ -25,7 +27,7 @@ O arquivo salvo abre na página 1 com filtros em Todos. Ano, grupo e tipo de cli
 
 O Marco 10 abriu as quatro páginas, aplicou Europe, navegou para outra página e observou KPI 07 em +172,10%. O botão Limpar todos os filtros, ativado por `Ctrl+Enter` após selecionado, restaurou Todos e +38,18%. Ele limpa segmentadores; uma seleção cruzada pode ser desfeita clicando novamente na barra. Foram testados avanço ano → trimestre e retorno trimestre → ano. Outras hierarquias e todos os botões laterais ainda precisam de conferência manual completa; configuração não comprova clique.
 
-As consultas DAX foram executadas no modelo em memória via ADOMD.NET já instalado com o Desktop. Comparações numéricas usam duas casas de apresentação; expressões também foram comparadas. Resultados: `../docs/validacoes_marco10.json` e `../docs/marco10_auditoria.md`.
+As consultas DAX foram executadas no modelo em memória via ADOMD.NET já instalado com o Desktop. Comparações numéricas usam duas casas de apresentação; expressões também foram comparadas. A última coleta é identificada em `../docs/validacao.json`; testes do Marco 10 são históricos, não execuções novas.
 
 ## Atualização futura
 
