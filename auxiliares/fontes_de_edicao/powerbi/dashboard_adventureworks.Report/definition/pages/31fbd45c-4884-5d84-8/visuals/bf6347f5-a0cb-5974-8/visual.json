@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "bf6347f5-a0cb-5974-8",
   "position": {
     "x": 248,
     "y": 188,
     "z": 0,
     "height": 318,
-    "width": 752
+    "width": 752,
+    "tabOrder": 12
   },
   "visual": {
     "visualType": "lineChart",
@@ -22,12 +23,12 @@
                       "Entity": "dim_date"
                     }
                   },
-                  "Property": "AnoMes"
+                  "Property": "InicioMes"
                 }
               },
-              "queryRef": "dim_date.AnoMes",
-              "displayName": "Mês",
-              "active": true
+              "queryRef": "dim_date.InicioMes",
+              "active": true,
+              "displayName": "Mês"
             }
           ]
         },
@@ -60,7 +61,7 @@
                     "Entity": "dim_date"
                   }
                 },
-                "Property": "AnoMes"
+                "Property": "InicioMes"
               }
             },
             "direction": "Ascending"
@@ -72,17 +73,51 @@
       "categoryAxis": [
         {
           "properties": {
-            "preferredCategoryWidth": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "'Scalar'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "10D"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
@@ -104,7 +139,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Receita líquida por mês (US$)'"
+                  "Value": "'Receita líquida mensal · período completo na tela (US$)'"
                 }
               }
             }
@@ -124,14 +159,33 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Maio de 2022 começa em 30/05; junho de 2025, último mês da base, tem só pedidos pequenos'"
+                  "Value": "'Mai/2022 e jun/2025 são meses de borda; investigue a cobertura antes de comparar.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Evolução mensal da receita líquida em US$. Eixo contínuo de maio de 2022 a junho de 2025, sem rolagem. Maio de 2022 e junho de 2025 têm cobertura de borda; não se infere causa para a variação.'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

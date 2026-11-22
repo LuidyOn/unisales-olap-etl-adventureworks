@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "01053d43-2d4e-5048-9",
   "position": {
     "x": 630,
     "y": 188,
     "z": 0,
     "height": 262,
-    "width": 370
+    "width": 370,
+    "tabOrder": 13
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -26,8 +27,8 @@
                 }
               },
               "queryRef": "dim_product.product_name",
-              "displayName": "Produto",
-              "active": true
+              "active": true,
+              "displayName": "Produto"
             }
           ]
         },
@@ -82,7 +83,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000D"
+                  "Value": "0D"
                 }
               }
             },
@@ -90,6 +91,13 @@
               "expr": {
                 "Literal": {
                   "Value": "2L"
+                }
+              }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'OutsideEnd'"
                 }
               }
             }
@@ -102,7 +110,14 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "60D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
@@ -124,7 +139,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Os 5 produtos de maior receita (base do KPI 10, US$)'"
+                  "Value": "'Os 5 maiores produtos · receita (US$)'"
                 }
               }
             }
@@ -144,14 +159,33 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Todos são versões da bicicleta Mountain-200'"
+                  "Value": "'TOP 5 dinâmico · recorte atual'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cinco produtos de maior receita no recorte atual, em US$. Os nomes e valores mudam com Ano, Grupo, Tipo e Categoria. Os cinco valores somados divididos pela receita do recorte resultam no KPI 10.'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

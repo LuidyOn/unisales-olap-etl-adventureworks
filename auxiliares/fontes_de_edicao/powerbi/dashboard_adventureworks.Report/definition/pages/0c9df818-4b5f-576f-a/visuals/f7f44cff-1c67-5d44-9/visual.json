@@ -6,7 +6,8 @@
     "y": 552,
     "z": 0,
     "height": 34,
-    "width": 200
+    "width": 200,
+    "tabOrder": 5
   },
   "visual": {
     "visualType": "actionButton",
@@ -41,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Limpar todos os filtros'"
+                  "Value": "'Limpar segmentadores'"
                 }
               }
             },
@@ -226,6 +227,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'ClearAllSlicers'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ctrl+clique limpa os segmentadores desta página; os três gerais estão sincronizados. Não desfaz seleção de barras nem drill: clique novamente na barra ou use a seta para cima.'"
                 }
               }
             }

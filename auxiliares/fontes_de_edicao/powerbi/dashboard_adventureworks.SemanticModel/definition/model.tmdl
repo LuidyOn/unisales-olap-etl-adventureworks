@@ -6,11 +6,11 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-	annotation PBI_QueryOrder = ["PostgresServidor", "PostgresBanco", "dim_date", "dim_product", "dim_customer", "dim_territory", "fact_sales", "etl_control"]
+annotation PBI_QueryOrder = ["PostgresServidor", "PostgresBanco", "dim_date", "dim_product", "dim_customer", "dim_territory", "fact_sales", "etl_control"]
 
-	annotation __PBI_TimeIntelligenceEnabled = 0
+annotation __PBI_TimeIntelligenceEnabled = 0
 
-	annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table dim_date
 ref table dim_product

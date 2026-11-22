@@ -74,5 +74,57 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "45c404ae-0432-5421-8",
+      "target": "0c3176f5-12ab-57f9-8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "45c404ae-0432-5421-8",
+      "target": "66ac3c39-79a7-55d6-8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "45c404ae-0432-5421-8",
+      "target": "bf6347f5-a0cb-5974-8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "45c404ae-0432-5421-8",
+      "target": "ed124220-67bf-53a9-8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "45c404ae-0432-5421-8",
+      "target": "f42de1e8-db17-597d-8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bf6347f5-a0cb-5974-8",
+      "target": "0c3176f5-12ab-57f9-8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bf6347f5-a0cb-5974-8",
+      "target": "45c404ae-0432-5421-8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bf6347f5-a0cb-5974-8",
+      "target": "66ac3c39-79a7-55d6-8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bf6347f5-a0cb-5974-8",
+      "target": "ed124220-67bf-53a9-8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bf6347f5-a0cb-5974-8",
+      "target": "f42de1e8-db17-597d-8",
+      "type": "DataFilter"
+    }
+  ]
 }

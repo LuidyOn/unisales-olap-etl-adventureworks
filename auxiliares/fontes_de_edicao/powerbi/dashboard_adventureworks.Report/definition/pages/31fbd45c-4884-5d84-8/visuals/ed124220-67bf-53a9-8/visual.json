@@ -6,7 +6,8 @@
     "y": 84,
     "z": 0,
     "height": 92,
-    "width": 179
+    "width": 179,
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "card",
@@ -69,6 +70,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'KPI 06 · Clientes'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Indicador no recorte selecionado: KPI 06 · Clientes. Valores monetários em US$; pedidos e compradores são contagens distintas, unidades são somadas.'"
                 }
               }
             }

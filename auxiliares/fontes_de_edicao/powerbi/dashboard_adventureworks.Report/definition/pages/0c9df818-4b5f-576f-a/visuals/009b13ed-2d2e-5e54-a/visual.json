@@ -6,7 +6,8 @@
     "y": 84,
     "z": 0,
     "height": 92,
-    "width": 242
+    "width": 242,
+    "tabOrder": 8
   },
   "visual": {
     "visualType": "card",
@@ -46,7 +47,47 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI 10 · 5 maiores produtos'"
+                  "Value": "'KPI 10 · TOP 5 na receita (%)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'5 produtos / receita do recorte'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Participação dos cinco maiores produtos na receita líquida do recorte atual. Ranking por receita decrescente, com desempate pelo nome em ordem crescente. Os filtros recalculam o TOP 5 e seu denominador.'"
                 }
               }
             }

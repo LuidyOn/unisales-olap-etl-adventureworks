@@ -6,7 +6,8 @@
     "y": 242,
     "z": 0,
     "height": 150,
-    "width": 370
+    "width": 370,
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "tableEx",
@@ -40,7 +41,7 @@
                 }
               },
               "queryRef": "fact_sales.Clientes Distintos",
-              "displayName": "Clientes"
+              "displayName": "Compradores"
             },
             {
               "field": {
@@ -55,20 +56,6 @@
               },
               "queryRef": "fact_sales.Ticket Médio",
               "displayName": "Ticket (US$)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_sales"
-                    }
-                  },
-                  "Property": "Receita Líquida"
-                }
-              },
-              "queryRef": "fact_sales.Receita Líquida",
-              "displayName": "Receita (US$)"
             }
           ]
         }
@@ -77,16 +64,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "fact_sales"
+                    "Entity": "dim_customer"
                   }
                 },
-                "Property": "Receita Líquida"
+                "Property": "customer_type"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -98,7 +85,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10.5D"
                 }
               }
             }
@@ -111,7 +98,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10.5D"
                 }
               }
             }
@@ -124,7 +111,20 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -146,7 +146,54 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lojas (revendedores) e pessoas físicas'"
+                  "Value": "'Compradores e ticket por pedido'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Compradores distintos e ticket médio em US$ por pedido para Loja e Pessoa. Comprador distinto não é quantidade de pedidos. Totais são recalculados sobre todos os itens selecionados.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }

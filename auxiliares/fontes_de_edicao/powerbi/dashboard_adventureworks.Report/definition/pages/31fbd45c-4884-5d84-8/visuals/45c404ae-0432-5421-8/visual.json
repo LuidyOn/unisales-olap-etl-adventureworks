@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "45c404ae-0432-5421-8",
   "position": {
     "x": 248,
     "y": 518,
     "z": 0,
     "height": 190,
-    "width": 752
+    "width": 752,
+    "tabOrder": 14
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -26,8 +27,8 @@
                 }
               },
               "queryRef": "dim_date.year",
-              "displayName": "Ano",
-              "active": true
+              "active": true,
+              "displayName": "Ano"
             },
             {
               "field": {
@@ -41,8 +42,8 @@
                 }
               },
               "queryRef": "dim_date.quarter",
-              "displayName": "Trimestre",
-              "active": false
+              "active": false,
+              "displayName": "Trimestre"
             },
             {
               "field": {
@@ -56,8 +57,8 @@
                 }
               },
               "queryRef": "dim_date.NomeMes",
-              "displayName": "Mês",
-              "active": false
+              "active": false,
+              "displayName": "Mês"
             }
           ]
         },
@@ -138,6 +139,90 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7B8794'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_date"
+                          }
+                        },
+                        "Property": "year"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "2022L"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7B8794'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_date"
+                          }
+                        },
+                        "Property": "year"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "2025L"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -154,7 +239,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Receita líquida por ano (US$): use ↓ no cabeçalho para ver trimestres e meses'"
+                  "Value": "'Receita no tempo (US$) · Ano → trimestre → mês'"
                 }
               }
             }
@@ -174,14 +259,93 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'2022 (desde 30/05) e 2025 (até 29/06) são anos parciais'"
+                  "Value": "'2022: 8 meses com vendas · 2025: 6 meses · comparação completa: 2023 × 2024'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Receita anual em US$. 2022 e 2025 são anos parciais e não devem ser comparados diretamente aos anos completos. Use os controles do cabeçalho para detalhar trimestre e mês ou retornar ao ano.'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "386d02762a9ef8961928",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "year"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9a4b9110e61cdd40e676",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "quarter"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2dc49c1f3eeaf6ac5994",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "NomeMes"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "944af65045830d12764e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_sales"
+              }
+            },
+            "Property": "Receita Líquida"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

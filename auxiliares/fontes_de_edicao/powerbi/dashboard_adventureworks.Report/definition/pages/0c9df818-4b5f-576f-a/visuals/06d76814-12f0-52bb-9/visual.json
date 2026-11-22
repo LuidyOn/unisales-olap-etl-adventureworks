@@ -6,7 +6,8 @@
     "y": 84,
     "z": 0,
     "height": 92,
-    "width": 242
+    "width": 242,
+    "tabOrder": 9
   },
   "visual": {
     "visualType": "card",
@@ -47,6 +48,46 @@
               "expr": {
                 "Literal": {
                   "Value": "'KPI 05 · Desconto total (US$)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Soma dos descontos concedidos'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Valor absoluto dos descontos concedidos, soma de discount_amount dos itens de pedido no recorte. A taxa efetiva ao lado oferece comparação relativa.'"
                 }
               }
             }

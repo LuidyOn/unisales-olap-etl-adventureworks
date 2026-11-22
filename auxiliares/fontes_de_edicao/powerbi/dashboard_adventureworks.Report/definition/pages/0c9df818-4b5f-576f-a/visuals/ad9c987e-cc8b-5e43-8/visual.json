@@ -6,7 +6,8 @@
     "y": 84,
     "z": 0,
     "height": 92,
-    "width": 244
+    "width": 244,
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "card",
@@ -46,7 +47,47 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Taxa de desconto (apoio ao KPI 05)'"
+                  "Value": "'Apoio · Taxa efetiva (%)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Desconto / receita bruta'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Indicador de apoio, sem substituir o KPI 05: desconto total dividido pela receita bruta antes de descontos. Não é a média simples dos percentuais de desconto dos itens.'"
                 }
               }
             }

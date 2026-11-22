@@ -6,7 +6,8 @@
     "y": 400,
     "z": 0,
     "height": 56,
-    "width": 200
+    "width": 200,
+    "tabOrder": 3
   },
   "visual": {
     "visualType": "slicer",
@@ -58,6 +59,21 @@
       "fieldChanges": true,
       "filterChanges": true
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segmentador customer_type. Sincronizado nas quatro páginas.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

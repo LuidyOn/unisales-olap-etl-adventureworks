@@ -6,7 +6,8 @@
     "y": 94,
     "z": 0,
     "height": 604,
-    "width": 230
+    "width": 230,
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "textbox",
@@ -21,8 +22,92 @@
                     "value": "O QUE OS DADOS MOSTRAM",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt",
+                      "color": "#1B3C73"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "BASE COMPLETA · sem filtros",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "9.5pt",
+                      "color": "#5B6675"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "US$ 109,85 milhões em 31.465 pedidos de 19.119 compradores, de 30/05/2022 a 29/06/2025.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2024 é o maior ano completo: US$ 43,67 milhões, ante US$ 31,60 milhões em 2023.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "O QUE ISSO SUGERE",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
-                      "color": "#1b3c73"
+                      "color": "#1B3C73"
                     }
                   }
                 ]
@@ -30,12 +115,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Período completo, sem filtros.",
+                    "value": "Acompanhar escala e evolução, comparando períodos com a mesma cobertura.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#5b6675",
-                      "fontStyle": "italic"
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -46,8 +130,8 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -55,107 +139,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "• De 30/05/2022 a 29/06/2025: US$ 109,85 milhões em 31.465 pedidos de 19.119 clientes.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• Cada pedido tem, em média, 8,7 itens.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• 2024 é o maior ano completo: US$ 43,67 milhões, contra US$ 31,60 milhões em 2023.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• Junho de 2025 não é queda: é o último mês da base, com 905 pedidos só de acessórios e vestuário.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "DECISÃO POSSÍVEL",
+                    "value": "ATENÇÃO",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9pt",
-                      "color": "#1b3c73"
+                      "fontSize": "10pt",
+                      "color": "#1B3C73"
                     }
                   }
                 ]
@@ -163,11 +151,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Acompanhar receita, pedidos e clientes mês a mês, conferindo sempre os filtros ativos.",
+                    "value": "2022 e 2025 são parciais. Junho/2025 encerra a base: sua queda exige cautela, sem provar a causa. Receita não é lucro; não há custos no DW.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1f2933"
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -178,8 +166,8 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -187,11 +175,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "LIMITE",
+                    "value": "COMO EXPLORAR",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9pt",
-                      "color": "#1b3c73"
+                      "fontSize": "10pt",
+                      "color": "#1B3C73"
                     }
                   }
                 ]
@@ -199,47 +187,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Receita não é lucro: o DW não tem custo. A AdventureWorks é fictícia.",
+                    "value": "Filtros gerais alteram os gráficos; o drill detalha só o visual. ↓ desce a trimestre e mês; ↑ retorna.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "COMO INTERAGIR",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9pt",
-                      "color": "#1b3c73"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Os filtros da barra lateral valem para todas as páginas. No gráfico por ano, ↓ desce a trimestres e meses; ↑ volta.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1f2933"
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -257,6 +209,53 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Narrativa da base completa, sem filtros. Os números deste texto são fixos; os gráficos respondem aos filtros. Observações, decisões condicionais e limitações estão separadas.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

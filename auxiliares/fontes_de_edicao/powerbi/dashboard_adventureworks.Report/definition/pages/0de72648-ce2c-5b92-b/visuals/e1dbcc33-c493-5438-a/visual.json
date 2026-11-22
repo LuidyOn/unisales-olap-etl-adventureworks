@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "e1dbcc33-c493-5438-a",
   "position": {
     "x": 630,
     "y": 84,
     "z": 0,
     "height": 146,
-    "width": 370
+    "width": 370,
+    "tabOrder": 8
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -26,8 +27,8 @@
                 }
               },
               "queryRef": "dim_customer.customer_type",
-              "displayName": "Tipo de cliente",
-              "active": true
+              "active": true,
+              "displayName": "Tipo de cliente"
             }
           ]
         },
@@ -92,6 +93,13 @@
                   "Value": "2L"
                 }
               }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'OutsideEnd'"
+                }
+              }
             }
           }
         }
@@ -111,14 +119,26 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Receita líquida por tipo de cliente (US$)'"
+                  "Value": "'Receita por tipo de cliente (US$)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Receita líquida de compradores do tipo Loja e Pessoa no recorte atual, em US$. O gráfico compara faturamento, não lucro ou quantidade de clientes.'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

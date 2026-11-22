@@ -6,7 +6,8 @@
     "y": 84,
     "z": 0,
     "height": 92,
-    "width": 370
+    "width": 370,
+    "tabOrder": 7
   },
   "visual": {
     "visualType": "card",
@@ -61,7 +62,47 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI 07 · Crescimento da receita em 2024 (× 2023)'"
+                  "Value": "'KPI 07 · Receita: 2024 × 2023 (%)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Anos fixos · Grupo e Tipo filtram · ignora Ano'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Crescimento anual da receita: 2024 dividido por 2023 menos 1. A seleção Ano não altera este cartão; Grupo e Tipo de cliente alteram ambos os anos.'"
                 }
               }
             }

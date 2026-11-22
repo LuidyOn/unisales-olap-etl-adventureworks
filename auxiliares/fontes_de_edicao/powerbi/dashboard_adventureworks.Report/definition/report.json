@@ -37,16 +37,6 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "TemaSalesiano.json",
-          "path": "TemaSalesiano.json",
-          "type": "CustomTheme"
-        },
-        {
-          "name": "logo_salesiano_dom_bosco.png",
-          "path": "logo_salesiano_dom_bosco.png",
-          "type": "Image"
-        },
-        {
           "name": "fundo_1_visao_executiva.png",
           "path": "fundo_1_visao_executiva.png",
           "type": "Image"
@@ -65,6 +55,16 @@
           "name": "fundo_4_territorios_clientes.png",
           "path": "fundo_4_territorios_clientes.png",
           "type": "Image"
+        },
+        {
+          "name": "logo_salesiano_dom_bosco.png",
+          "path": "logo_salesiano_dom_bosco.png",
+          "type": "Image"
+        },
+        {
+          "name": "TemaSalesiano.json",
+          "path": "TemaSalesiano.json",
+          "type": "CustomTheme"
         }
       ]
     }

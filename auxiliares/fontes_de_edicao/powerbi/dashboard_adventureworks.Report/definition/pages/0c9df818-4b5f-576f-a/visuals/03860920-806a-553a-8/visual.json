@@ -6,7 +6,8 @@
     "y": 94,
     "z": 0,
     "height": 604,
-    "width": 230
+    "width": 230,
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "textbox",
@@ -21,8 +22,92 @@
                     "value": "O QUE OS DADOS MOSTRAM",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt",
+                      "color": "#1B3C73"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "BASE COMPLETA · sem filtros",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "9.5pt",
+                      "color": "#5B6675"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Bikes representa 86,17% da receita. Os cinco maiores produtos somam 17,28% do total; todos são Mountain-200 nesta base.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Foram concedidos US$ 527,51 mil em descontos: 0,48% da receita bruta.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "O QUE ISSO SUGERE",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
-                      "color": "#1b3c73"
+                      "color": "#1B3C73"
                     }
                   }
                 ]
@@ -30,12 +115,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Período completo, sem filtros.",
+                    "value": "Examinar a dependência de Bikes e a composição do portfólio antes de decidir sua diversificação.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#5b6675",
-                      "fontStyle": "italic"
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -46,8 +130,8 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -55,83 +139,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Bicicletas geram 86,17% da receita; vestuário e acessórios estão em 74,82% dos pedidos, mas somam 3,09%.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• Os 5 maiores produtos, todos da linha Mountain-200, concentram 17,28% da receita (KPI 10); dentro de Bikes, 20,05%.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• Descontos são raros: 0,48% da receita bruta, em 2,71% dos itens; bicicletas recebem 93,77% do valor.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "DECISÃO POSSÍVEL",
+                    "value": "ATENÇÃO",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9pt",
-                      "color": "#1b3c73"
+                      "fontSize": "10pt",
+                      "color": "#1B3C73"
                     }
                   }
                 ]
@@ -139,11 +151,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Proteger a disponibilidade da Mountain-200 e usar vestuário e acessórios como venda complementar.",
+                    "value": "Concentração não demonstra margem nem falta de estoque. Percentuais e TOP 5 usam a receita do recorte atual.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1f2933"
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -154,8 +166,8 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -163,11 +175,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "LIMITE",
+                    "value": "COMO EXPLORAR",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9pt",
-                      "color": "#1b3c73"
+                      "fontSize": "10pt",
+                      "color": "#1B3C73"
                     }
                   }
                 ]
@@ -175,47 +187,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sem custo e margem, não se sabe se as bicicletas são as mais lucrativas.",
+                    "value": "Categoria é local. ↓ detalha só o gráfico; ↑ retorna. Clique de novo na barra para desfazer a seleção.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "COMO INTERAGIR",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9pt",
-                      "color": "#1b3c73"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "O filtro de categoria vale só aqui. No KPI 08, ↓ desce a subcategoria e produto; clique em Bikes: o KPI 10 vai a 20,05%.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1f2933"
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -233,6 +209,53 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Narrativa da base completa, sem filtros. Os números deste texto são fixos; os gráficos respondem aos filtros. Observações, decisões condicionais e limitações estão separadas.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

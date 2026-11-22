@@ -6,7 +6,8 @@
     "y": 662,
     "z": 0,
     "height": 40,
-    "width": 200
+    "width": 200,
+    "tabOrder": 16
   },
   "visual": {
     "visualType": "textbox",
@@ -18,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fonte: Data Warehouse PostgreSQL (dw)",
+                    "value": "Fonte: DW AdventureWorks",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
-                      "color": "#5b6675"
+                      "fontSize": "8.5pt",
+                      "color": "#5B6675"
                     }
                   }
                 ]
@@ -30,11 +31,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Valores em US$ · empresa fictícia",
+                    "value": "US$ · dados fictícios · Importação",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
-                      "color": "#5b6675"
+                      "fontSize": "8.5pt",
+                      "color": "#5B6675"
                     }
                   }
                 ]
@@ -52,6 +53,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

@@ -6,7 +6,8 @@
     "y": 594,
     "z": 0,
     "height": 62,
-    "width": 200
+    "width": 200,
+    "tabOrder": 13
   },
   "visual": {
     "visualType": "card",
@@ -61,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Última carga do DW (UTC)'"
+                  "Value": "'Carga incorporada (UTC)'"
                 }
               }
             },
@@ -69,6 +70,19 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Horário UTC da última carga incorporada ao PBIX, não uma consulta ao servidor em tempo real.'"
                 }
               }
             }

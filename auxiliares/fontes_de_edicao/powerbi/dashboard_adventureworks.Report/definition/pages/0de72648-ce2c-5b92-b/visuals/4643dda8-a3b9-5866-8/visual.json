@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "4643dda8-a3b9-5866-8",
   "position": {
     "x": 248,
     "y": 84,
     "z": 0,
     "height": 308,
-    "width": 370
+    "width": 370,
+    "tabOrder": 7
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -26,8 +27,8 @@
                 }
               },
               "queryRef": "dim_territory.territory_group",
-              "displayName": "Grupo de territórios",
-              "active": true
+              "active": false,
+              "displayName": "Grupo de territórios"
             },
             {
               "field": {
@@ -41,8 +42,8 @@
                 }
               },
               "queryRef": "dim_territory.territory_name",
-              "displayName": "Território",
-              "active": false
+              "active": true,
+              "displayName": "Território"
             }
           ]
         },
@@ -93,6 +94,53 @@
                   "Value": "true"
                 }
               }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'OutsideEnd'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "55D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "responsive": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -112,7 +160,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI 09 · Participação na receita: grupo → território'"
+                  "Value": "'KPI 09 · Receita geográfica (%)'"
                 }
               }
             }
@@ -132,14 +180,79 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Use ↓ para ver os territórios; a tabela abaixo mostra os dez'"
+                  "Value": "'% do recorte · Grupo → território (↑/↓)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Distribuição da receita entre os territórios selecionados. Grupo muda o denominador: em Europe, os territórios europeus somam 100%. Use subir para ver grupos e próximo nível para voltar aos territórios.'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "88dab6292a36651ea5ca",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_territory"
+              }
+            },
+            "Property": "territory_group"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3a80dae7732edfd49720",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_territory"
+              }
+            },
+            "Property": "territory_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f18cf4b5a63cc379d688",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_sales"
+              }
+            },
+            "Property": "Participação na Receita (Território)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

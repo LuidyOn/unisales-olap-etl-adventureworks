@@ -6,7 +6,8 @@
     "y": 486,
     "z": 0,
     "height": 56,
-    "width": 200
+    "width": 200,
+    "tabOrder": 4
   },
   "visual": {
     "visualType": "slicer",
@@ -53,6 +54,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segmentador category_name. Local à página Produtos.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

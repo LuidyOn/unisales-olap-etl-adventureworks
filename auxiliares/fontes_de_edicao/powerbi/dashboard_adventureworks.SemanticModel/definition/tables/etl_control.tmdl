@@ -1,6 +1,12 @@
 table etl_control
 	lineageTag: 419536f0-f386-554b-989d-b8b282546d6b
 
+	/// Data e hora da última execução bem-sucedida da DAG adventureworks_sales_dw (UTC).
+	measure 'Última Carga do DW' = MAX ( etl_control[last_run_at] )
+		formatString: dd/mm/yyyy hh:nn
+		displayFolder: 3. Controle
+		lineageTag: 01facd8a-e4fa-5388-b5ee-4354dafd7da7
+
 	column process_name
 		dataType: string
 		lineageTag: d50dbf19-36e2-531d-9665-9c533ec7a899
@@ -39,12 +45,6 @@ table etl_control
 		sourceColumn: last_rows_processed
 
 		annotation SummarizationSetBy = User
-
-	/// Data e hora da última execução bem-sucedida da DAG adventureworks_sales_dw (UTC).
-	measure 'Última Carga do DW' = MAX ( etl_control[last_run_at] )
-		formatString: dd/mm/yyyy hh:nn
-		displayFolder: 3. Controle
-		lineageTag: 01facd8a-e4fa-5388-b5ee-4354dafd7da7
 
 	partition etl_control = m
 		mode: import

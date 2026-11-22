@@ -6,7 +6,8 @@
     "y": 188,
     "z": 0,
     "height": 196,
-    "width": 752
+    "width": 752,
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "tableEx",
@@ -40,7 +41,7 @@
                 }
               },
               "queryRef": "fact_sales.Meses com Venda",
-              "displayName": "Meses com venda"
+              "displayName": "Meses na base"
             },
             {
               "field": {
@@ -82,7 +83,7 @@
                 }
               },
               "queryRef": "fact_sales.Crescimento Anual da Receita",
-              "displayName": "Crescimento (KPI 07)"
+              "displayName": "Variação anual (%)"
             }
           ]
         }
@@ -115,6 +116,52 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
             }
           }
         }
@@ -134,7 +181,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI 07 · Crescimento anual da receita, ano a ano'"
+                  "Value": "'Receita e cobertura anual'"
                 }
               }
             }
@@ -154,7 +201,61 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Só há comparação válida entre dois anos completos (12 meses com venda): 2024 × 2023'"
+                  "Value": "'Crescimento só em 2024 × 2023; demais comparações anuais ficam vazias.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Receita e cobertura de cada ano. Apenas 2023 e 2024 têm 12 meses na base. A variação anual aparece somente quando os dois anos são completos; ausência não significa crescimento zero.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }

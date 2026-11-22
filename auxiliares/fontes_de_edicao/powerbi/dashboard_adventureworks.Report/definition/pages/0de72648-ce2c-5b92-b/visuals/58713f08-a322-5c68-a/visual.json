@@ -3,10 +3,11 @@
   "name": "58713f08-a322-5c68-a",
   "position": {
     "x": 262,
-    "y": 12,
+    "y": 8,
     "z": 0,
-    "height": 66,
-    "width": 1006
+    "height": 70,
+    "width": 1006,
+    "tabOrder": 5
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "18pt",
-                      "color": "#1b3c73"
+                      "color": "#1B3C73"
                     }
                   }
                 ]
@@ -30,11 +31,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "Pergunta: onde e para quem a empresa vende?",
+                    "value": "Onde está a receita e quem a gera?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#5b6675"
+                      "color": "#5B6675"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Gráficos: recorte atual · Texto lateral: base completa · Menu e limpar: Ctrl+clique",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#5B6675"
                     }
                   }
                 ]
@@ -52,6 +65,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

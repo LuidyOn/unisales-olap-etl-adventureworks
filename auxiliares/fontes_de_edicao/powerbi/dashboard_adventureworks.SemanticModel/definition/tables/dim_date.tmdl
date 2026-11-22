@@ -45,9 +45,9 @@ table dim_date
 	column month_name
 		dataType: string
 		lineageTag: 914a4c85-d6d0-5add-b1e5-582b237fd4fd
-		sortByColumn: month
 		summarizeBy: none
 		sourceColumn: month_name
+		sortByColumn: month
 
 		annotation SummarizationSetBy = User
 
@@ -70,21 +70,28 @@ table dim_date
 		annotation SummarizationSetBy = User
 
 	column AnoMes = FORMAT ( [full_date], "yyyy-MM" )
-		dataType: string
-		isDataTypeInferred
 		lineageTag: 8b525bad-dc87-5acc-a6a7-a43c6d60fb19
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
 	column NomeMes = FORMAT ( [full_date], "mmm" )
-		dataType: string
-		isDataTypeInferred
 		lineageTag: 249d2e6c-e153-56bb-ad91-65ee4c8bd977
-		sortByColumn: month
 		summarizeBy: none
+		sortByColumn: month
 
 		annotation SummarizationSetBy = Automatic
+
+	/// Primeiro dia de cada mês para eixo contínuo mensal, preservando o grão diário da dimensão.
+	column InicioMes = DATE ( YEAR ( [full_date] ), MONTH ( [full_date] ), 1 )
+		dataType: dateTime
+		formatString: mmm/yy
+		lineageTag: 4719bc93-b1bf-47c5-a62d-f675aba3abf7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition dim_date = m
 		mode: import

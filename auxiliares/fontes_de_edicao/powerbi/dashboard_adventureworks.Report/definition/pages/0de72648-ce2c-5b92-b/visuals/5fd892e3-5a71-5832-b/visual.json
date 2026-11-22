@@ -6,7 +6,8 @@
     "y": 22,
     "z": 0,
     "height": 54,
-    "width": 192
+    "width": 192,
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "image",
@@ -48,6 +49,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Logomarca oficial Salesiano Dom Bosco.'"
                 }
               }
             }

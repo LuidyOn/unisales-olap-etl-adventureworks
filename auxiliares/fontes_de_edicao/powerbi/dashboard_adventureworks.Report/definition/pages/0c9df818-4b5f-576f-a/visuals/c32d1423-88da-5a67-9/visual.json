@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "c32d1423-88da-5a67-9",
   "position": {
     "x": 248,
     "y": 462,
     "z": 0,
     "height": 246,
-    "width": 752
+    "width": 752,
+    "tabOrder": 16
   },
   "visual": {
     "visualType": "pivotTable",
@@ -26,8 +27,8 @@
                 }
               },
               "queryRef": "dim_product.category_name",
-              "displayName": "Categoria",
-              "active": true
+              "active": true,
+              "displayName": "Categoria"
             },
             {
               "field": {
@@ -41,8 +42,8 @@
                 }
               },
               "queryRef": "dim_product.subcategory_name",
-              "displayName": "Subcategoria",
-              "active": false
+              "active": false,
+              "displayName": "Subcategoria"
             }
           ]
         },
@@ -74,7 +75,7 @@
                 }
               },
               "queryRef": "fact_sales.Participação na Receita (Categoria)",
-              "displayName": "Participação (KPI 08)"
+              "displayName": "% do recorte"
             },
             {
               "field": {
@@ -98,25 +99,11 @@
                       "Entity": "fact_sales"
                     }
                   },
-                  "Property": "Desconto Total"
-                }
-              },
-              "queryRef": "fact_sales.Desconto Total",
-              "displayName": "Desconto (US$)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_sales"
-                    }
-                  },
                   "Property": "Taxa de Desconto"
                 }
               },
               "queryRef": "fact_sales.Taxa de Desconto",
-              "displayName": "Taxa de desconto"
+              "displayName": "Taxa efetiva (%)"
             }
           ]
         }
@@ -139,6 +126,109 @@
         ]
       }
     },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "dim_product.category_name"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_product"
+                    }
+                  },
+                  "Property": "category_name"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "dim_product.subcategory_name"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -153,14 +243,60 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorias e subcategorias: clique em + para expandir'"
+                  "Value": "'Receita, volume e desconto · + abre subcategorias'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Matriz por categoria e subcategoria: receita em US$, participação na receita do recorte, unidades vendidas e taxa efetiva de desconto sobre receita bruta. Expanda pelo sinal de mais; recolha pelo sinal de menos.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

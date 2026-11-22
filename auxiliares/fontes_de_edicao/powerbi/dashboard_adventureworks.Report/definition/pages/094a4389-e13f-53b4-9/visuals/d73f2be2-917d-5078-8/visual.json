@@ -6,7 +6,8 @@
     "y": 94,
     "z": 0,
     "height": 604,
-    "width": 230
+    "width": 230,
+    "tabOrder": 9
   },
   "visual": {
     "visualType": "textbox",
@@ -21,8 +22,92 @@
                     "value": "O QUE OS DADOS MOSTRAM",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10.5pt",
+                      "color": "#1B3C73"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "BASE COMPLETA · sem filtros",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "9.5pt",
+                      "color": "#5B6675"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "De 2023 para 2024, a receita cresceu 38,18%. Os pedidos passaram de 3.830 para 14.244.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "O ticket caiu de US$ 8.251,94 para US$ 3.065,98. Junho liderou a receita mensal nos dois anos completos.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "O QUE ISSO SUGERE",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
-                      "color": "#1b3c73"
+                      "color": "#1B3C73"
                     }
                   }
                 ]
@@ -30,12 +115,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Período completo, sem filtros.",
+                    "value": "Investigar demanda e disponibilidade em fonte operacional antes de planejar capacidade ou estoque.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#5b6675",
-                      "fontStyle": "italic"
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -46,8 +130,8 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -55,83 +139,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Em 2024 a receita cresceu 38,18% (de US$ 31,60 para 43,67 milhões): a única comparação entre anos completos.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• O crescimento veio de volume: pedidos de 3.830 para 14.244; ticket médio de US$ 8.251,94 para 3.065,98.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• Junho teve a maior receita nos dois anos completos; julho ficou entre os três maiores em ambos.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "DECISÃO POSSÍVEL",
+                    "value": "ATENÇÃO",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9pt",
-                      "color": "#1b3c73"
+                      "fontSize": "10pt",
+                      "color": "#1B3C73"
                     }
                   }
                 ]
@@ -139,11 +151,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Reforçar estoque para junho e julho e acompanhar pedidos e ticket médio em separado.",
+                    "value": "Mais pedidos e menor ticket coexistem com o crescimento; a causa não está demonstrada. Dois anos não sustentam uma previsão.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1f2933"
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -154,8 +166,8 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
+                      "fontSize": "3pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -163,11 +175,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "LIMITE",
+                    "value": "COMO EXPLORAR",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9pt",
-                      "color": "#1b3c73"
+                      "fontSize": "10pt",
+                      "color": "#1B3C73"
                     }
                   }
                 ]
@@ -175,47 +187,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "A base não informa a causa do aumento de pedidos.",
+                    "value": "KPI 07 e sazonalidade fixam 2023/2024; Grupo e Tipo os filtram. Ano vale para os demais visuais.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#1f2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "COMO INTERAGIR",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9pt",
-                      "color": "#1b3c73"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "O cartão do KPI 07 ignora o filtro de ano. Com Grupo = Europe, ele mostra +172,10%; com Pacific, +100,87%.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1f2933"
+                      "fontSize": "10.5pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -233,6 +209,53 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Narrativa da base completa, sem filtros. Os números deste texto são fixos; os gráficos respondem aos filtros. Observações, decisões condicionais e limitações estão separadas.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

@@ -74,5 +74,82 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "01053d43-2d4e-5048-9",
+      "target": "009b13ed-2d2e-5e54-a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "01053d43-2d4e-5048-9",
+      "target": "06d76814-12f0-52bb-9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "01053d43-2d4e-5048-9",
+      "target": "8dc2e292-7167-5b44-9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "01053d43-2d4e-5048-9",
+      "target": "ad9c987e-cc8b-5e43-8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "01053d43-2d4e-5048-9",
+      "target": "c32d1423-88da-5a67-9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8dc2e292-7167-5b44-9",
+      "target": "009b13ed-2d2e-5e54-a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8dc2e292-7167-5b44-9",
+      "target": "01053d43-2d4e-5048-9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8dc2e292-7167-5b44-9",
+      "target": "06d76814-12f0-52bb-9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8dc2e292-7167-5b44-9",
+      "target": "ad9c987e-cc8b-5e43-8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8dc2e292-7167-5b44-9",
+      "target": "c32d1423-88da-5a67-9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c32d1423-88da-5a67-9",
+      "target": "009b13ed-2d2e-5e54-a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c32d1423-88da-5a67-9",
+      "target": "01053d43-2d4e-5048-9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c32d1423-88da-5a67-9",
+      "target": "06d76814-12f0-52bb-9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c32d1423-88da-5a67-9",
+      "target": "8dc2e292-7167-5b44-9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c32d1423-88da-5a67-9",
+      "target": "ad9c987e-cc8b-5e43-8",
+      "type": "DataFilter"
+    }
+  ]
 }

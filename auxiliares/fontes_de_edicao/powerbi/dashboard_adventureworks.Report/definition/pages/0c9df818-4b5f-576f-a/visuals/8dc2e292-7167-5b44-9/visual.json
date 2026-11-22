@@ -1,12 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "8dc2e292-7167-5b44-9",
   "position": {
     "x": 248,
     "y": 188,
     "z": 0,
     "height": 262,
-    "width": 370
+    "width": 370,
+    "tabOrder": 12
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -26,8 +27,8 @@
                 }
               },
               "queryRef": "dim_product.category_name",
-              "displayName": "Categoria",
-              "active": true
+              "active": true,
+              "displayName": "Categoria"
             },
             {
               "field": {
@@ -41,8 +42,8 @@
                 }
               },
               "queryRef": "dim_product.subcategory_name",
-              "displayName": "Subcategoria",
-              "active": false
+              "active": false,
+              "displayName": "Subcategoria"
             },
             {
               "field": {
@@ -56,8 +57,8 @@
                 }
               },
               "queryRef": "dim_product.product_name",
-              "displayName": "Produto",
-              "active": false
+              "active": false,
+              "displayName": "Produto"
             }
           ]
         },
@@ -108,6 +109,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'OutsideEnd'"
+                }
+              }
             }
           }
         }
@@ -127,7 +135,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI 08 · Participação na receita: categoria → subcategoria → produto'"
+                  "Value": "'KPI 08 · Receita do portfólio (%)'"
                 }
               }
             }
@@ -147,14 +155,93 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Use ↓ para detalhar; clique numa barra para filtrar a página'"
+                  "Value": "'% do recorte · Categoria → produto (↑/↓)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Participação de categoria, subcategoria ou produto na receita do conjunto de produtos selecionado. A soma das categorias visíveis é 100%; em drill por uma categoria, a seleção pode redefinir o universo. Use subir para retornar.'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "402ed83c8865b783945c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_product"
+              }
+            },
+            "Property": "category_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "25e7ad710d30b831be23",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_product"
+              }
+            },
+            "Property": "subcategory_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b63b861a5c5f3877b9d6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_product"
+              }
+            },
+            "Property": "product_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4bc8625cc0b7ce2e4027",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_sales"
+              }
+            },
+            "Property": "Participação na Receita (Categoria)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

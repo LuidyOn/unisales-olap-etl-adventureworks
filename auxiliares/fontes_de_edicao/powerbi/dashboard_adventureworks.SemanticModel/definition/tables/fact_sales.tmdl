@@ -1,6 +1,130 @@
 table fact_sales
 	lineageTag: 3a9ee053-cb62-5b4e-a5f7-eedf3457e8aa
 
+	/// KPI 01 - Receita líquida: soma de net_amount (dólar, moeda do AdventureWorks).
+	measure 'Receita Líquida' = SUM ( fact_sales[net_amount] )
+		formatString: #,0.00
+		displayFolder: 1. KPIs
+		lineageTag: 1b6ccc58-6f6a-5eb5-8e3a-9a8c7a81bb2d
+
+	/// KPI 02 - Total de pedidos: contagem distinta de sales_order_id (um pedido tem vários itens).
+	measure 'Total de Pedidos' = DISTINCTCOUNT ( fact_sales[sales_order_id] )
+		formatString: #,0
+		displayFolder: 1. KPIs
+		lineageTag: 201f0123-b7c6-5118-855d-f76d0fdb16e1
+
+	/// KPI 03 - Itens vendidos: soma das unidades (order_qty).
+	measure 'Itens Vendidos' = SUM ( fact_sales[order_qty] )
+		formatString: #,0
+		displayFolder: 1. KPIs
+		lineageTag: d980d55e-df90-52d7-a5da-eba388c1c694
+
+	/// KPI 04 - Ticket médio por pedido: receita líquida / total de pedidos.
+	measure 'Ticket Médio' = DIVIDE ( [Receita Líquida], [Total de Pedidos] )
+		formatString: #,0.00
+		displayFolder: 1. KPIs
+		lineageTag: 63746047-3fa8-5aa1-bd7d-f303c9eab7d9
+
+	/// KPI 05 - Desconto total concedido: soma de discount_amount.
+	measure 'Desconto Total' = SUM ( fact_sales[discount_amount] )
+		formatString: #,0.00
+		displayFolder: 1. KPIs
+		lineageTag: eb21db6d-8cd6-5aa6-ab70-feaa361e9e7e
+
+	/// KPI 06 - Clientes compradores distintos no período e filtros selecionados.
+	measure 'Clientes Distintos' = DISTINCTCOUNT ( fact_sales[customer_key] )
+		formatString: #,0
+		displayFolder: 1. KPIs
+		lineageTag: e52366f6-4cc3-5cf9-9a77-1f32b8409d75
+
+	/// KPI 07 - Receita do ano / receita do ano anterior - 1, somente entre anos completos (12 meses com venda); exige um ano no contexto.
+	measure 'Crescimento Anual da Receita' =
+			VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )
+			VAR MesesAno =
+			    CALCULATE ( DISTINCTCOUNT ( dim_date[month] ), REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual )
+			VAR MesesAnoAnterior =
+			    CALCULATE ( DISTINCTCOUNT ( dim_date[month] ), REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual - 1 )
+			VAR ReceitaAno =
+			    CALCULATE ( [Receita Líquida], REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual )
+			VAR ReceitaAnoAnterior =
+			    CALCULATE ( [Receita Líquida], REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual - 1 )
+			RETURN
+			    IF (
+			        MesesAno = 12 && MesesAnoAnterior = 12 && ReceitaAnoAnterior > 0,
+			        DIVIDE ( ReceitaAno, ReceitaAnoAnterior ) - 1
+			    )
+		formatString: 0.00%
+		displayFolder: 1. KPIs
+		lineageTag: 536533f6-6aff-5ae8-b970-da9c697408e2
+
+	/// KPI 08 - Participação da categoria (ou subcategoria) na receita dos produtos selecionados.
+	measure 'Participação na Receita (Categoria)' = DIVIDE ( [Receita Líquida], CALCULATE ( [Receita Líquida], ALLSELECTED ( dim_product ) ) )
+		formatString: 0.00%
+		displayFolder: 1. KPIs
+		lineageTag: 0452f62e-a710-5a73-a554-632e05f2dd56
+
+	/// KPI 09 - Participação do território (ou grupo) na receita dos territórios selecionados.
+	measure 'Participação na Receita (Território)' = DIVIDE ( [Receita Líquida], CALCULATE ( [Receita Líquida], ALLSELECTED ( dim_territory ) ) )
+		formatString: 0.00%
+		displayFolder: 1. KPIs
+		lineageTag: dae9aa44-cb12-5fb5-9399-9f202cd91a3b
+
+	/// KPI 10 - Receita de exatamente 5 produtos / receita do recorte; receita DESC e nome ASC no desempate.
+	measure 'Participação dos 5 Maiores Produtos' =
+			VAR Produtos = ALLSELECTED ( dim_product[product_name] )
+			VAR CincoMaiores = TOPN ( 5, Produtos, [Receita Líquida], DESC, dim_product[product_name], ASC )
+			RETURN
+			    DIVIDE (
+			        SUMX ( CincoMaiores, [Receita Líquida] ),
+			        CALCULATE ( [Receita Líquida], Produtos )
+			    )
+		formatString: 0.00%
+		displayFolder: 1. KPIs
+		lineageTag: f2a0f322-7c9c-5ac8-87d4-9e95e8486622
+
+	/// Receita do ano anterior ao ano no contexto (apoio ao KPI 07).
+	measure 'Receita Ano Anterior' =
+			VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )
+			RETURN
+			    CALCULATE ( [Receita Líquida], REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual - 1 )
+		formatString: #,0.00
+		displayFolder: 2. Apoio
+		lineageTag: 184a56e1-ed56-5b61-bca1-763e809ed6a1
+
+	/// Meses do ano com vendas na base; 12 indica ano completo (apoio ao KPI 07).
+	measure 'Meses com Venda' =
+			VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )
+			RETURN
+			    CALCULATE ( DISTINCTCOUNT ( dim_date[month] ), REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual )
+		formatString: 0
+		displayFolder: 2. Apoio
+		lineageTag: 989e8eff-d533-5b92-834c-b8f60694e6af
+
+	/// Receita antes dos descontos (order_qty * unit_price).
+	measure 'Receita Bruta' = SUM ( fact_sales[gross_amount] )
+		formatString: #,0.00
+		displayFolder: 2. Apoio
+		lineageTag: 56c9eb65-8bb8-5583-b584-cfba86a454eb
+
+	/// Desconto total / receita bruta (apoio ao KPI 05).
+	measure 'Taxa de Desconto' = DIVIDE ( [Desconto Total], [Receita Bruta] )
+		formatString: 0.00%
+		displayFolder: 2. Apoio
+		lineageTag: 7c269fff-94f9-501d-b539-f5a9edd7d113
+
+	/// Mesmo conjunto TOP 5 do KPI 10; desempate pelo nome e demais produtos vazios.
+	measure 'Receita dos 5 Maiores Produtos' =
+			VAR Produtos = ALLSELECTED ( dim_product[product_name] )
+			VAR CincoMaiores = TOPN ( 5, Produtos, [Receita Líquida], DESC, dim_product[product_name], ASC )
+			RETURN
+			    IF (
+			        CONTAINS ( CincoMaiores, dim_product[product_name], SELECTEDVALUE ( dim_product[product_name] ) ),
+			        [Receita Líquida]
+			    )
+		formatString: #,0.00
+		displayFolder: 2. Apoio
+		lineageTag: 0334990f-b556-5f60-966c-4d274bdcc8b9
+
 	column sales_order_detail_id
 		dataType: int64
 		isHidden
@@ -132,127 +256,6 @@ table fact_sales
 		annotation SummarizationSetBy = User
 
 		annotation UnderlyingDateTimeDataType = DateTime
-
-	/// KPI 01 - Receita líquida: soma de net_amount (dólar, moeda do AdventureWorks).
-	measure 'Receita Líquida' = SUM ( fact_sales[net_amount] )
-		formatString: #,0.00
-		displayFolder: 1. KPIs
-		lineageTag: 1b6ccc58-6f6a-5eb5-8e3a-9a8c7a81bb2d
-
-	/// KPI 02 - Total de pedidos: contagem distinta de sales_order_id (um pedido tem vários itens).
-	measure 'Total de Pedidos' = DISTINCTCOUNT ( fact_sales[sales_order_id] )
-		formatString: #,0
-		displayFolder: 1. KPIs
-		lineageTag: 201f0123-b7c6-5118-855d-f76d0fdb16e1
-
-	/// KPI 03 - Itens vendidos: soma das unidades (order_qty).
-	measure 'Itens Vendidos' = SUM ( fact_sales[order_qty] )
-		formatString: #,0
-		displayFolder: 1. KPIs
-		lineageTag: d980d55e-df90-52d7-a5da-eba388c1c694
-
-	/// KPI 04 - Ticket médio por pedido: receita líquida / total de pedidos.
-	measure 'Ticket Médio' = DIVIDE ( [Receita Líquida], [Total de Pedidos] )
-		formatString: #,0.00
-		displayFolder: 1. KPIs
-		lineageTag: 63746047-3fa8-5aa1-bd7d-f303c9eab7d9
-
-	/// KPI 05 - Desconto total concedido: soma de discount_amount.
-	measure 'Desconto Total' = SUM ( fact_sales[discount_amount] )
-		formatString: #,0.00
-		displayFolder: 1. KPIs
-		lineageTag: eb21db6d-8cd6-5aa6-ab70-feaa361e9e7e
-
-	/// KPI 06 - Clientes compradores distintos no período e filtros selecionados.
-	measure 'Clientes Distintos' = DISTINCTCOUNT ( fact_sales[customer_key] )
-		formatString: #,0
-		displayFolder: 1. KPIs
-		lineageTag: e52366f6-4cc3-5cf9-9a77-1f32b8409d75
-
-	/// KPI 07 - Receita do ano / receita do ano anterior - 1, somente entre anos completos (12 meses com venda); exige um ano no contexto.
-	measure 'Crescimento Anual da Receita' =
-			VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )
-			VAR MesesAno =
-			    CALCULATE ( DISTINCTCOUNT ( dim_date[month] ), REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual )
-			VAR MesesAnoAnterior =
-			    CALCULATE ( DISTINCTCOUNT ( dim_date[month] ), REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual - 1 )
-			VAR ReceitaAno =
-			    CALCULATE ( [Receita Líquida], REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual )
-			VAR ReceitaAnoAnterior =
-			    CALCULATE ( [Receita Líquida], REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual - 1 )
-			RETURN
-			    IF (
-			        MesesAno = 12 && MesesAnoAnterior = 12 && ReceitaAnoAnterior > 0,
-			        DIVIDE ( ReceitaAno, ReceitaAnoAnterior ) - 1
-			    )
-		formatString: 0.00%
-		displayFolder: 1. KPIs
-		lineageTag: 536533f6-6aff-5ae8-b970-da9c697408e2
-
-	/// KPI 08 - Participação da categoria (ou subcategoria) na receita dos produtos selecionados.
-	measure 'Participação na Receita (Categoria)' = DIVIDE ( [Receita Líquida], CALCULATE ( [Receita Líquida], ALLSELECTED ( dim_product ) ) )
-		formatString: 0.00%
-		displayFolder: 1. KPIs
-		lineageTag: 0452f62e-a710-5a73-a554-632e05f2dd56
-
-	/// KPI 09 - Participação do território (ou grupo) na receita dos territórios selecionados.
-	measure 'Participação na Receita (Território)' = DIVIDE ( [Receita Líquida], CALCULATE ( [Receita Líquida], ALLSELECTED ( dim_territory ) ) )
-		formatString: 0.00%
-		displayFolder: 1. KPIs
-		lineageTag: dae9aa44-cb12-5fb5-9399-9f202cd91a3b
-
-	/// KPI 10 - Receita dos 5 produtos de maior receita / receita dos produtos selecionados (concentração).
-	measure 'Participação dos 5 Maiores Produtos' =
-			VAR Produtos = ALLSELECTED ( dim_product[product_name] )
-			VAR CincoMaiores = TOPN ( 5, Produtos, [Receita Líquida], DESC )
-			RETURN
-			    DIVIDE (
-			        SUMX ( CincoMaiores, [Receita Líquida] ),
-			        CALCULATE ( [Receita Líquida], Produtos )
-			    )
-		formatString: 0.00%
-		displayFolder: 1. KPIs
-		lineageTag: f2a0f322-7c9c-5ac8-87d4-9e95e8486622
-
-	/// Receita do ano anterior ao ano no contexto (apoio ao KPI 07).
-	measure 'Receita Ano Anterior' =
-			VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )
-			RETURN
-			    CALCULATE ( [Receita Líquida], REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual - 1 )
-		formatString: #,0.00
-		displayFolder: 2. Apoio
-		lineageTag: 184a56e1-ed56-5b61-bca1-763e809ed6a1
-
-	/// Meses do ano com vendas na base; 12 indica ano completo (apoio ao KPI 07).
-	measure 'Meses com Venda' =
-			VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )
-			RETURN
-			    CALCULATE ( DISTINCTCOUNT ( dim_date[month] ), REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual )
-		formatString: 0
-		displayFolder: 2. Apoio
-		lineageTag: 989e8eff-d533-5b92-834c-b8f60694e6af
-
-	/// Receita antes dos descontos (order_qty * unit_price).
-	measure 'Receita Bruta' = SUM ( fact_sales[gross_amount] )
-		formatString: #,0.00
-		displayFolder: 2. Apoio
-		lineageTag: 56c9eb65-8bb8-5583-b584-cfba86a454eb
-
-	/// Desconto total / receita bruta (apoio ao KPI 05).
-	measure 'Taxa de Desconto' = DIVIDE ( [Desconto Total], [Receita Bruta] )
-		formatString: 0.00%
-		displayFolder: 2. Apoio
-		lineageTag: 7c269fff-94f9-501d-b539-f5a9edd7d113
-
-	/// Receita apenas dos 5 produtos de maior receita; os demais ficam vazios (gráfico do KPI 10).
-	measure 'Receita dos 5 Maiores Produtos' =
-			IF (
-			    RANKX ( ALLSELECTED ( dim_product[product_name] ), [Receita Líquida], , DESC ) <= 5,
-			    [Receita Líquida]
-			)
-		formatString: #,0.00
-		displayFolder: 2. Apoio
-		lineageTag: 0334990f-b556-5f60-966c-4d274bdcc8b9
 
 	partition fact_sales = m
 		mode: import

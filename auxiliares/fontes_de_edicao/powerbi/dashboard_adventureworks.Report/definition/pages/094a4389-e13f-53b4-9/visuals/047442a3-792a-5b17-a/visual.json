@@ -6,7 +6,8 @@
     "y": 84,
     "z": 0,
     "height": 92,
-    "width": 370
+    "width": 370,
+    "tabOrder": 8
   },
   "visual": {
     "visualType": "card",
@@ -69,6 +70,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'KPI 04 · Ticket médio (US$ por pedido)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Indicador no recorte selecionado: KPI 04 · Ticket médio (US$ por pedido). Valores monetários em US$; pedidos e compradores são contagens distintas, unidades são somadas.'"
                 }
               }
             }
