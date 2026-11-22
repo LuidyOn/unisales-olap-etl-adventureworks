@@ -5,6 +5,7 @@ x-airflow-common: &airflow-common
   env_file:
     - .env
   environment: &airflow-common-env
+    PYTHONDONTWRITEBYTECODE: "1"
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__CORE__PARALLELISM: "${AIRFLOW_PARALLELISM:-4}"
     AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "${AIRFLOW_MAX_ACTIVE_TASKS_PER_DAG:-2}"
@@ -23,9 +24,7 @@ x-airflow-common: &airflow-common
   volumes:
     - ./dags:/opt/airflow/dags
     - ./sql:/opt/airflow/sql
-    - ./logs:/opt/airflow/logs
-    - ./plugins:/opt/airflow/plugins
-    - ./config:/opt/airflow/config
+    - airflow-logs:/opt/airflow/logs
     - ./data:/opt/airflow/data
     - ./scripts:/opt/airflow/scripts:ro
   user: "${AIRFLOW_UID:-50000}:0"
@@ -127,3 +126,4 @@ services:
 
 volumes:
   postgres-db-volume:
+  airflow-logs:
