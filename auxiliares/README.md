@@ -8,6 +8,7 @@ Esta pasta acompanha o Git e permite continuar a edicao em outro PC. Nenhum serv
 - `documentacao/`: dicionario, indicadores e matriz historica do Marco 11. Sua preservacao nao constitui nova revisao dos 22 requisitos.
 - `dados_bootstrap.json`: fontes publicas, hashes e lista dos 69 CSVs/68 cargas do instalador.
 - `verificacoes_marco11.json` e `verificacoes_marco13.json`: resultados datados e limites de verificacao, sem credenciais ou caminhos de sessoes locais.
+- [Auditoria do Marco 14](auditoria_marco14.md): matriz atual dos 22 pontos, publicacao, testes e pendencias; registros anteriores permanecem historicos.
 - `inventario_portabilidade.json`: decisao, motivo e alternativa transportavel para cada um dos 312 originais externos. Todos continuam preservados no backup externo.
 
 Os assets Salesiano e os temas fazem parte do projeto de relatorio existente e foram mantidos para a reproducao academica, sem ampliacao de direitos sobre marcas. Nao foi localizado um template institucional separado entre os originais: o DOCX principal preserva o artigo editavel e a formatacao usada.
@@ -16,7 +17,7 @@ DLLs, executaveis, caches, logs brutos, bundles, ZIPs de backups e copias repeti
 
 ## Arvore versionada completa
 
-130 arquivos: 17 funcionais/de entrega e 113 auxiliares. `.env`, `data/`, volumes, logs e `.git/` nao estao nesta arvore de entrega.
+131 arquivos: 17 funcionais/de entrega e 114 auxiliares. `.env`, `data/`, volumes, logs e `.git/` nao estao nesta arvore de entrega.
 
 ```text
 unisales-olap-etl-adventureworks/
@@ -219,6 +220,7 @@ unisales-olap-etl-adventureworks/
 │   │   │   │   └── definition.pbism
 │   │   │   └── dashboard_adventureworks.pbip
 │   │   └── star_schema.dbml
+│   ├── auditoria_marco14.md
 │   ├── dados_bootstrap.json
 │   ├── inventario_portabilidade.json
 │   ├── README.md

@@ -125,3 +125,5 @@ Pare com `docker compose stop` e retome com `docker compose up -d`. Dados e logs
 ## Limites
 
 O watermark não detecta exclusões físicas, mudanças sem `modifieddate` atualizado nem datas iguais/anteriores à marca global. Dimensões são tipo 1. Tasks usam transações separadas: falhas podem deixar gravações parciais, sem avanço da marca. Reexecute a DAG inteira, sem sobrepor runs ou limpar tasks antigas durante outra carga.
+
+Um commit tardio na origem também pode tornar uma alteração visível somente depois da extração, com timestamp anterior à marca já avançada. As validações conferem o lote extraído e a integridade da fato; esse cenário exige reconciliação adicional se fizer parte do uso da origem. O ensaio e a pendência estão registrados na [auditoria do Marco 14](auxiliares/auditoria_marco14.md).
