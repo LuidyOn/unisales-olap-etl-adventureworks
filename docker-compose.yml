@@ -5,7 +5,6 @@ x-airflow-common: &airflow-common
   env_file:
     - .env
   environment: &airflow-common-env
-    PYTHONDONTWRITEBYTECODE: "1"
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__CORE__PARALLELISM: "${AIRFLOW_PARALLELISM:-4}"
     AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "${AIRFLOW_MAX_ACTIVE_TASKS_PER_DAG:-2}"
@@ -22,7 +21,7 @@ x-airflow-common: &airflow-common
     AIRFLOW__LOGGING__LOGGING_LEVEL: "${AIRFLOW_LOGGING_LEVEL:-INFO}"
     _PIP_ADDITIONAL_REQUIREMENTS: ${_PIP_ADDITIONAL_REQUIREMENTS:-}
   volumes:
-    - ./dags:/opt/airflow/dags
+    - ./dags:/opt/airflow/dags:ro
     - ./sql:/opt/airflow/sql
     - airflow-logs:/opt/airflow/logs
     - ./data:/opt/airflow/data
@@ -97,7 +96,7 @@ services:
     <<: *airflow-common
     command: scheduler
     healthcheck:
-      test: ["CMD", "airflow", "jobs", "check", "--job-type", "SchedulerJob", "--local"]
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://localhost:8974/health"]
       interval: 30s
       timeout: 10s
       retries: 5
