@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import re
 import urllib.request
 import zipfile
@@ -10,19 +11,27 @@ URL_CSV_ZIP = (
     "adventureworks/AdventureWorks-oltp-install-script.zip"
 )
 URL_INSTALL_SQL = (
-    "https://raw.githubusercontent.com/lorint/AdventureWorks-for-Postgres/master/install.sql"
+    "https://raw.githubusercontent.com/lorint/AdventureWorks-for-Postgres/"
+    "b474991f0df1c4bf55ca4735eb0254ca0709eed2/install.sql"
 )
+SHA256_CSV_ZIP = "58962e94ea386ef7cd3d8a08211bfd42a79d9b81bdd68fd4b6b0051de6c5bd42"
+SHA256_INSTALL_SQL = "27f71c99365aa5f44dba5d3b7ca092a654fcf50e6931c4dbe96ba2a13f8b7e0e"
 DESTINO = Path(__file__).resolve().parent.parent / "data" / "adventureworks"
 
 
-def baixar(url: str, destino: Path) -> None:
+def baixar(url: str, destino: Path, sha256_esperado: str) -> None:
     if destino.exists():
-        print(f"ja existe, pulando download: {destino.name}")
+        if hashlib.sha256(destino.read_bytes()).hexdigest() != sha256_esperado:
+            raise ValueError(f"SHA-256 divergente em {destino.name}; preserve o arquivo e confira sua origem.")
+        print(f"ja existe e SHA-256 confere: {destino.name}")
         return
     print(f"baixando {url}")
     requisicao = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(requisicao, timeout=300) as resposta:
-        destino.write_bytes(resposta.read())
+        dados = resposta.read()
+    if hashlib.sha256(dados).hexdigest() != sha256_esperado:
+        raise ValueError(f"SHA-256 divergente no download de {destino.name}.")
+    destino.write_bytes(dados)
 
 
 def ajustar_csv(caminho: Path) -> bool:
@@ -92,11 +101,13 @@ def ajustar_csv(caminho: Path) -> bool:
 def main() -> None:
     DESTINO.mkdir(parents=True, exist_ok=True)
     zip_csv = DESTINO / "AdventureWorks-oltp-install-script.zip"
-    baixar(URL_CSV_ZIP, zip_csv)
-    baixar(URL_INSTALL_SQL, DESTINO / "install.sql")
+    baixar(URL_CSV_ZIP, zip_csv, SHA256_CSV_ZIP)
+    baixar(URL_INSTALL_SQL, DESTINO / "install.sql", SHA256_INSTALL_SQL)
 
     with zipfile.ZipFile(zip_csv) as pacote:
         nomes = [n for n in pacote.namelist() if n.lower().endswith(".csv")]
+        if len(nomes) != 69 or any(Path(n).name != n for n in nomes):
+            raise ValueError("O pacote deve conter os 69 CSVs esperados na raiz.")
         pacote.extractall(DESTINO, members=nomes)
     print(f"{len(nomes)} arquivos CSV extraidos em {DESTINO}")
 

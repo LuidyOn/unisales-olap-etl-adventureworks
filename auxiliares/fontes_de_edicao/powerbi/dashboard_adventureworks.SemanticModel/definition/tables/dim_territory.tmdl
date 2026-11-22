@@ -1,0 +1,58 @@
+table dim_territory
+	lineageTag: 82e85c0a-2688-5c00-b33e-ec5807019437
+
+	column territory_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 922f72e5-fed2-58c4-8a4c-7523dbef4c71
+		summarizeBy: none
+		sourceColumn: territory_key
+
+		annotation SummarizationSetBy = User
+
+	column territory_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b54fdb5f-4806-5bbf-aad9-5f47089466d9
+		summarizeBy: none
+		sourceColumn: territory_id
+
+		annotation SummarizationSetBy = User
+
+	column territory_name
+		dataType: string
+		lineageTag: 52af3ffb-2227-5bd1-a47c-874816c65ce9
+		summarizeBy: none
+		sourceColumn: territory_name
+
+		annotation SummarizationSetBy = User
+
+	column country_region_code
+		dataType: string
+		lineageTag: ce7c3ca8-3c14-5b3e-965d-ee4bacda8a47
+		summarizeBy: none
+		sourceColumn: country_region_code
+
+		annotation SummarizationSetBy = User
+
+	column territory_group
+		dataType: string
+		lineageTag: 62dec0ef-4aa2-5040-9a93-3fdaa591aecf
+		summarizeBy: none
+		sourceColumn: territory_group
+
+		annotation SummarizationSetBy = User
+
+	partition dim_territory = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(PostgresServidor, PostgresBanco),
+				    Tabela = Fonte{[Schema="dw",Item="dim_territory"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"territory_key", Int64.Type}, {"territory_id", Int64.Type}, {"territory_name", type text}, {"country_region_code", type text}, {"territory_group", type text}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

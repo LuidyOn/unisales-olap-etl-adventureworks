@@ -1,0 +1,267 @@
+table fact_sales
+	lineageTag: 3a9ee053-cb62-5b4e-a5f7-eedf3457e8aa
+
+	column sales_order_detail_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4d78e271-953a-51df-8579-43a2b5574c33
+		summarizeBy: none
+		sourceColumn: sales_order_detail_id
+
+		annotation SummarizationSetBy = User
+
+	column sales_order_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 81096eca-a881-5688-a49c-43e0f64b70b0
+		summarizeBy: none
+		sourceColumn: sales_order_id
+
+		annotation SummarizationSetBy = User
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bbc6a5b8-6f7a-5824-aba0-1d7b0cdaf192
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aef26956-5720-5644-b618-24a10df95159
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = User
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e36b9e6d-d75d-5ffe-892b-bea635f2cc48
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = User
+
+	column territory_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: da38848b-ec6a-5e6e-a1c0-9ebec9e2a4cf
+		summarizeBy: none
+		sourceColumn: territory_key
+
+		annotation SummarizationSetBy = User
+
+	column order_qty
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6f7a7baa-de53-5cce-8180-e6e4ee812dfc
+		summarizeBy: sum
+		sourceColumn: order_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 4a2d23b1-abfe-5858-937f-3251e5dc6c7f
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = User
+
+	column unit_price_discount
+		dataType: double
+		isHidden
+		formatString: 0.0000
+		lineageTag: 0e2fd678-6e4b-562c-a43d-70b5b01b4b95
+		summarizeBy: none
+		sourceColumn: unit_price_discount
+
+		annotation SummarizationSetBy = User
+
+	column gross_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 6a692e38-8674-5409-882e-abb880a7f405
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 4f7fc9f8-4bf1-5d2b-94bd-0ba1c4484201
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: fbab70d6-c14a-5e51-bfdc-43efd63fc318
+		summarizeBy: sum
+		sourceColumn: net_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_modified_at
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: ce5ce410-df79-515d-a357-85f412ec5628
+		summarizeBy: none
+		sourceColumn: source_modified_at
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = DateTime
+
+	/// KPI 01 - Receita líquida: soma de net_amount (dólar, moeda do AdventureWorks).
+	measure 'Receita Líquida' = SUM ( fact_sales[net_amount] )
+		formatString: #,0.00
+		displayFolder: 1. KPIs
+		lineageTag: 1b6ccc58-6f6a-5eb5-8e3a-9a8c7a81bb2d
+
+	/// KPI 02 - Total de pedidos: contagem distinta de sales_order_id (um pedido tem vários itens).
+	measure 'Total de Pedidos' = DISTINCTCOUNT ( fact_sales[sales_order_id] )
+		formatString: #,0
+		displayFolder: 1. KPIs
+		lineageTag: 201f0123-b7c6-5118-855d-f76d0fdb16e1
+
+	/// KPI 03 - Itens vendidos: soma das unidades (order_qty).
+	measure 'Itens Vendidos' = SUM ( fact_sales[order_qty] )
+		formatString: #,0
+		displayFolder: 1. KPIs
+		lineageTag: d980d55e-df90-52d7-a5da-eba388c1c694
+
+	/// KPI 04 - Ticket médio por pedido: receita líquida / total de pedidos.
+	measure 'Ticket Médio' = DIVIDE ( [Receita Líquida], [Total de Pedidos] )
+		formatString: #,0.00
+		displayFolder: 1. KPIs
+		lineageTag: 63746047-3fa8-5aa1-bd7d-f303c9eab7d9
+
+	/// KPI 05 - Desconto total concedido: soma de discount_amount.
+	measure 'Desconto Total' = SUM ( fact_sales[discount_amount] )
+		formatString: #,0.00
+		displayFolder: 1. KPIs
+		lineageTag: eb21db6d-8cd6-5aa6-ab70-feaa361e9e7e
+
+	/// KPI 06 - Clientes compradores distintos no período e filtros selecionados.
+	measure 'Clientes Distintos' = DISTINCTCOUNT ( fact_sales[customer_key] )
+		formatString: #,0
+		displayFolder: 1. KPIs
+		lineageTag: e52366f6-4cc3-5cf9-9a77-1f32b8409d75
+
+	/// KPI 07 - Receita do ano / receita do ano anterior - 1, somente entre anos completos (12 meses com venda); exige um ano no contexto.
+	measure 'Crescimento Anual da Receita' =
+			VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )
+			VAR MesesAno =
+			    CALCULATE ( DISTINCTCOUNT ( dim_date[month] ), REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual )
+			VAR MesesAnoAnterior =
+			    CALCULATE ( DISTINCTCOUNT ( dim_date[month] ), REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual - 1 )
+			VAR ReceitaAno =
+			    CALCULATE ( [Receita Líquida], REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual )
+			VAR ReceitaAnoAnterior =
+			    CALCULATE ( [Receita Líquida], REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual - 1 )
+			RETURN
+			    IF (
+			        MesesAno = 12 && MesesAnoAnterior = 12 && ReceitaAnoAnterior > 0,
+			        DIVIDE ( ReceitaAno, ReceitaAnoAnterior ) - 1
+			    )
+		formatString: 0.00%
+		displayFolder: 1. KPIs
+		lineageTag: 536533f6-6aff-5ae8-b970-da9c697408e2
+
+	/// KPI 08 - Participação da categoria (ou subcategoria) na receita dos produtos selecionados.
+	measure 'Participação na Receita (Categoria)' = DIVIDE ( [Receita Líquida], CALCULATE ( [Receita Líquida], ALLSELECTED ( dim_product ) ) )
+		formatString: 0.00%
+		displayFolder: 1. KPIs
+		lineageTag: 0452f62e-a710-5a73-a554-632e05f2dd56
+
+	/// KPI 09 - Participação do território (ou grupo) na receita dos territórios selecionados.
+	measure 'Participação na Receita (Território)' = DIVIDE ( [Receita Líquida], CALCULATE ( [Receita Líquida], ALLSELECTED ( dim_territory ) ) )
+		formatString: 0.00%
+		displayFolder: 1. KPIs
+		lineageTag: dae9aa44-cb12-5fb5-9399-9f202cd91a3b
+
+	/// KPI 10 - Receita dos 5 produtos de maior receita / receita dos produtos selecionados (concentração).
+	measure 'Participação dos 5 Maiores Produtos' =
+			VAR Produtos = ALLSELECTED ( dim_product[product_name] )
+			VAR CincoMaiores = TOPN ( 5, Produtos, [Receita Líquida], DESC )
+			RETURN
+			    DIVIDE (
+			        SUMX ( CincoMaiores, [Receita Líquida] ),
+			        CALCULATE ( [Receita Líquida], Produtos )
+			    )
+		formatString: 0.00%
+		displayFolder: 1. KPIs
+		lineageTag: f2a0f322-7c9c-5ac8-87d4-9e95e8486622
+
+	/// Receita do ano anterior ao ano no contexto (apoio ao KPI 07).
+	measure 'Receita Ano Anterior' =
+			VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )
+			RETURN
+			    CALCULATE ( [Receita Líquida], REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual - 1 )
+		formatString: #,0.00
+		displayFolder: 2. Apoio
+		lineageTag: 184a56e1-ed56-5b61-bca1-763e809ed6a1
+
+	/// Meses do ano com vendas na base; 12 indica ano completo (apoio ao KPI 07).
+	measure 'Meses com Venda' =
+			VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )
+			RETURN
+			    CALCULATE ( DISTINCTCOUNT ( dim_date[month] ), REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual )
+		formatString: 0
+		displayFolder: 2. Apoio
+		lineageTag: 989e8eff-d533-5b92-834c-b8f60694e6af
+
+	/// Receita antes dos descontos (order_qty * unit_price).
+	measure 'Receita Bruta' = SUM ( fact_sales[gross_amount] )
+		formatString: #,0.00
+		displayFolder: 2. Apoio
+		lineageTag: 56c9eb65-8bb8-5583-b584-cfba86a454eb
+
+	/// Desconto total / receita bruta (apoio ao KPI 05).
+	measure 'Taxa de Desconto' = DIVIDE ( [Desconto Total], [Receita Bruta] )
+		formatString: 0.00%
+		displayFolder: 2. Apoio
+		lineageTag: 7c269fff-94f9-501d-b539-f5a9edd7d113
+
+	/// Receita apenas dos 5 produtos de maior receita; os demais ficam vazios (gráfico do KPI 10).
+	measure 'Receita dos 5 Maiores Produtos' =
+			IF (
+			    RANKX ( ALLSELECTED ( dim_product[product_name] ), [Receita Líquida], , DESC ) <= 5,
+			    [Receita Líquida]
+			)
+		formatString: #,0.00
+		displayFolder: 2. Apoio
+		lineageTag: 0334990f-b556-5f60-966c-4d274bdcc8b9
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database(PostgresServidor, PostgresBanco),
+				    Tabela = Fonte{[Schema="dw",Item="fact_sales"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"sales_order_detail_id", Int64.Type}, {"sales_order_id", Int64.Type}, {"date_key", Int64.Type}, {"product_key", Int64.Type}, {"customer_key", Int64.Type}, {"territory_key", Int64.Type}, {"order_qty", Int64.Type}, {"unit_price", Currency.Type}, {"unit_price_discount", type number}, {"gross_amount", Currency.Type}, {"discount_amount", Currency.Type}, {"net_amount", Currency.Type}, {"source_modified_at", type datetime}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

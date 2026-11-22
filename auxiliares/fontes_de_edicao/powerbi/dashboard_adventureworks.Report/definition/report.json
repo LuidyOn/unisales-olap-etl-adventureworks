@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU08",
+      "reportVersionAtImport": {
+        "visual": "2.12.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "TemaSalesiano.json",
+      "reportVersionAtImport": {
+        "visual": "2.12.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU08",
+          "path": "BaseThemes/CY26SU08.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "TemaSalesiano.json",
+          "path": "TemaSalesiano.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "logo_salesiano_dom_bosco.png",
+          "path": "logo_salesiano_dom_bosco.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_1_visao_executiva.png",
+          "path": "fundo_1_visao_executiva.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_2_evolucao_vendas.png",
+          "path": "fundo_2_evolucao_vendas.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_3_produtos_categorias.png",
+          "path": "fundo_3_produtos_categorias.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_4_territorios_clientes.png",
+          "path": "fundo_4_territorios_clientes.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true
+  }
+}

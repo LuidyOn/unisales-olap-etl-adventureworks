@@ -17,12 +17,16 @@ AdventureWorks OLTP no PostgreSQL → staging `stg` → Star Schema em `dw` → 
 | `docker-compose.yml`, `docker/postgres-init/` | Serviços, volumes e criação inicial do banco |
 | [Artigo OLAP/ETL](docs/artigo_olap_etl_adventureworks.docx) | Artigo editável com diagrama e evidências incorporados |
 | [Dashboard](powerbi/dashboard_adventureworks.pbix) | Quatro páginas com modelo, visuais e dados incorporados |
+| [Auxiliares](auxiliares/README.md) | PBIP editável, DBML, evidências históricas e verificações transportáveis |
+| [Licenças do bootstrap](scripts/LICENCAS_BOOTSTRAP.txt) | Atribuições e avisos dos insumos públicos e da adaptação do preparador |
+
+`auxiliares/` é versionada e acompanha o clone, mas não participa da execução. Pode ser retirada da entrega após a edição; removê-la num commit futuro não apaga seu conteúdo do histórico público.
 
 ## Preparar o ambiente
 
-Requisitos: Docker Desktop em execução, Python 3 e PowerShell. Power BI Desktop abre e edita o dashboard. A preparação usa a biblioteca padrão do Python; a imagem `apache/airflow:3.3.1` contém o provider PostgreSQL 7.0.1. O banco usa `postgres:16-alpine`.
+Requisitos: Git, Docker Desktop em execução e PowerShell. Power BI Desktop abre e edita o dashboard. O preparo abaixo usa o Python da imagem `apache/airflow:3.3.1`, que contém o provider PostgreSQL 7.0.1; Python local é opcional. O banco usa `postgres:16-alpine`.
 
-Copie `.env.example` para `.env` e preencha as duas senhas e as três chaves antes de iniciar. Para senha PostgreSQL e segredos API/JWT, use valores aleatórios hexadecimais, evitando caracteres reservados na URL SQLAlchemy. Gere Fernet com `base64.urlsafe_b64encode(secrets.token_bytes(32)).decode()`; os módulos `base64` e `secrets` são da biblioteca padrão. Preserve `.env` local e a chave Fernet usada no volume existente.
+Num PC novo, faça o clone, copie `.env.example` para `.env` e preencha as duas senhas e as três chaves antes de iniciar. `.env` e volumes Docker não acompanham o Git. Para senha PostgreSQL e segredos API/JWT, use valores aleatórios hexadecimais, evitando caracteres reservados na URL SQLAlchemy. Gere Fernet com o comando abaixo; os módulos `base64` e `secrets` são da biblioteca padrão. Preserve `.env` local e a chave Fernet usada no volume existente.
 
 | Parâmetros | Papel |
 |---|---|
@@ -38,6 +42,7 @@ Na raiz do projeto:
 
 ~~~powershell
 Copy-Item .env.example .env
+docker run --rm --entrypoint python apache/airflow:3.3.1 -c 'import base64,secrets; print(base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())'
 ~~~
 
 Depois de configurar os valores:
@@ -54,11 +59,13 @@ A inicialização migra os metadados, cadastra `adventureworks_db` e cria o admi
 **Somente em banco novo e vazio**, prepare e importe a origem:
 
 ~~~powershell
-python scripts/prepare_adventureworks.py
+docker compose run --rm --no-deps --entrypoint python airflow-init /opt/airflow/scripts/prepare_adventureworks.py
 docker compose exec -T postgres sh -c 'cd /data/adventureworks && psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d Adventureworks -f install.sql'
 ~~~
 
-O pacote Microsoft e o instalador AdventureWorks for Postgres servem apenas ao bootstrap. Os arquivos ficam em `data/adventureworks`, fora do Git. Não repita o instalador sobre uma origem existente. Computadores novos precisam de internet para baixar a imagem e o pacote público.
+O [pacote Microsoft](https://github.com/microsoft/sql-server-samples/releases/tag/adventureworks) fornece 69 CSVs para o bootstrap OLTP. O [instalador PostgreSQL fixado](https://github.com/lorint/AdventureWorks-for-Postgres/blob/b474991f0df1c4bf55ca4735eb0254ca0709eed2/install.sql) carrega 68 tabelas e não usa `AWBuildVersion.csv`. O preparador confere SHA-256 do ZIP e do instalador e adapta 15 CSVs; constantes e URLs ficam no próprio script, sem depender de auxiliares. O inventário completo está em [dados_bootstrap.json](auxiliares/dados_bootstrap.json).
+
+Os downloads ficam em `data/adventureworks`, fora do Git. Não repita o instalador sobre uma origem existente. Computadores novos precisam de internet para baixar imagens e insumos públicos, sem depender dos CSVs desta máquina. Se usar Python local e houver erro de certificados, utilize o comando Docker acima, mantendo a verificação TLS ativa.
 
 ## Executar e conferir
 

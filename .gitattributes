@@ -4,7 +4,15 @@
 *.yml text eol=lf
 *.md text eol=lf
 *.dax text eol=lf
+*.json text eol=lf
+*.tmdl text eol=lf
+*.pbip text eol=lf
+*.pbir text eol=lf
+*.pbism text eol=lf
+*.dbml text eol=lf
+*.txt text eol=lf
 .env.example text eol=lf
 *.pbix binary
 *.docx binary
 *.png binary
+*.jpg binary

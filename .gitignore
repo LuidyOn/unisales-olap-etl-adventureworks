@@ -11,3 +11,10 @@ data/*
 *.log
 .idea/
 .vscode/
+auxiliares/**/.pbi/
+auxiliares/**/*.abf
+auxiliares/**/localSettings.json
+auxiliares/**/*.dll
+auxiliares/**/*.exe
+auxiliares/**/*.zip
+auxiliares/**/*.bundle
