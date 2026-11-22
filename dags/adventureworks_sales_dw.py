@@ -178,7 +178,16 @@ SQL_VALIDATIONS = {
         SELECT COUNT(*)
         FROM stg.sales_incremental s
         JOIN dw.fact_sales f ON f.sales_order_detail_id = s.sales_order_detail_id
-        WHERE f.order_qty <> s.order_qty
+        JOIN dw.dim_date d ON d.date_key = f.date_key
+        JOIN dw.dim_product p ON p.product_key = f.product_key
+        JOIN dw.dim_customer c ON c.customer_key = f.customer_key
+        JOIN dw.dim_territory t ON t.territory_key = f.territory_key
+        WHERE f.sales_order_id <> s.sales_order_id
+           OR d.full_date <> s.order_date
+           OR p.product_id <> s.product_id
+           OR c.customer_id <> s.customer_id
+           OR t.territory_id <> s.territory_id
+           OR f.order_qty <> s.order_qty
            OR f.unit_price <> s.unit_price
            OR f.unit_price_discount <> s.unit_price_discount
            OR f.source_modified_at <> s.source_modified_at
@@ -201,6 +210,7 @@ SQL_VALIDATIONS = {
         SELECT COUNT(*)
         FROM dw.fact_sales
         WHERE gross_amount <> order_qty * unit_price
+           OR discount_amount <> ROUND(order_qty * unit_price * unit_price_discount, 4)
            OR net_amount   <> gross_amount - discount_amount
     """,
 }

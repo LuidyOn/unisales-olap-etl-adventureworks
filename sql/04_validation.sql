@@ -30,6 +30,7 @@ JOIN dw.dim_date d ON d.date_key = f.date_key;
 SELECT COUNT(*) AS linhas_com_calculo_incoerente
 FROM dw.fact_sales
 WHERE gross_amount <> order_qty * unit_price
+   OR discount_amount <> ROUND(order_qty * unit_price * unit_price_discount, 4)
    OR net_amount   <> gross_amount - discount_amount;
 
 SELECT process_name, last_successful_modified_at, last_run_at, last_rows_processed
