@@ -1,42 +1,21 @@
-// =============================================================================
-// Medidas DAX do dashboard AdventureWorks (modelo dashboard_adventureworks)
-// Gerado por powerbi/gerar_projeto_pbip.py a partir das mesmas definições do
-// modelo semântico (TMDL); altere as medidas no gerador, não neste arquivo.
-// Correspondência com as consultas SQL: docs/indicadores.md
-// =============================================================================
-
-// KPI 01 - Receita líquida: soma de net_amount (dólar, moeda do AdventureWorks).
-// Tabela: fact_sales | Pasta: 1. KPIs | Formato: #,0.00
 Receita Líquida =
     SUM ( fact_sales[net_amount] )
 
-// KPI 02 - Total de pedidos: contagem distinta de sales_order_id (um pedido tem vários itens).
-// Tabela: fact_sales | Pasta: 1. KPIs | Formato: #,0
 Total de Pedidos =
     DISTINCTCOUNT ( fact_sales[sales_order_id] )
 
-// KPI 03 - Itens vendidos: soma das unidades (order_qty).
-// Tabela: fact_sales | Pasta: 1. KPIs | Formato: #,0
 Itens Vendidos =
     SUM ( fact_sales[order_qty] )
 
-// KPI 04 - Ticket médio por pedido: receita líquida / total de pedidos.
-// Tabela: fact_sales | Pasta: 1. KPIs | Formato: #,0.00
 Ticket Médio =
     DIVIDE ( [Receita Líquida], [Total de Pedidos] )
 
-// KPI 05 - Desconto total concedido: soma de discount_amount.
-// Tabela: fact_sales | Pasta: 1. KPIs | Formato: #,0.00
 Desconto Total =
     SUM ( fact_sales[discount_amount] )
 
-// KPI 06 - Clientes compradores distintos no período e filtros selecionados.
-// Tabela: fact_sales | Pasta: 1. KPIs | Formato: #,0
 Clientes Distintos =
     DISTINCTCOUNT ( fact_sales[customer_key] )
 
-// KPI 07 - Receita do ano / receita do ano anterior - 1, somente entre anos completos (12 meses com venda); exige um ano no contexto.
-// Tabela: fact_sales | Pasta: 1. KPIs | Formato: 0.00%
 Crescimento Anual da Receita =
     VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )
     VAR MesesAno =
@@ -53,18 +32,12 @@ Crescimento Anual da Receita =
             DIVIDE ( ReceitaAno, ReceitaAnoAnterior ) - 1
         )
 
-// KPI 08 - Participação da categoria (ou subcategoria) na receita dos produtos selecionados.
-// Tabela: fact_sales | Pasta: 1. KPIs | Formato: 0.00%
 Participação na Receita (Categoria) =
     DIVIDE ( [Receita Líquida], CALCULATE ( [Receita Líquida], ALLSELECTED ( dim_product ) ) )
 
-// KPI 09 - Participação do território (ou grupo) na receita dos territórios selecionados.
-// Tabela: fact_sales | Pasta: 1. KPIs | Formato: 0.00%
 Participação na Receita (Território) =
     DIVIDE ( [Receita Líquida], CALCULATE ( [Receita Líquida], ALLSELECTED ( dim_territory ) ) )
 
-// KPI 10 - Receita dos 5 produtos de maior receita / receita dos produtos selecionados (concentração).
-// Tabela: fact_sales | Pasta: 1. KPIs | Formato: 0.00%
 Participação dos 5 Maiores Produtos =
     VAR Produtos = ALLSELECTED ( dim_product[product_name] )
     VAR CincoMaiores = TOPN ( 5, Produtos, [Receita Líquida], DESC )
@@ -74,39 +47,27 @@ Participação dos 5 Maiores Produtos =
             CALCULATE ( [Receita Líquida], Produtos )
         )
 
-// Receita do ano anterior ao ano no contexto (apoio ao KPI 07).
-// Tabela: fact_sales | Pasta: 2. Apoio | Formato: #,0.00
 Receita Ano Anterior =
     VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )
     RETURN
         CALCULATE ( [Receita Líquida], REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual - 1 )
 
-// Meses do ano com vendas na base; 12 indica ano completo (apoio ao KPI 07).
-// Tabela: fact_sales | Pasta: 2. Apoio | Formato: 0
 Meses com Venda =
     VAR AnoAtual = SELECTEDVALUE ( dim_date[year] )
     RETURN
         CALCULATE ( DISTINCTCOUNT ( dim_date[month] ), REMOVEFILTERS ( dim_date ), dim_date[year] = AnoAtual )
 
-// Receita antes dos descontos (order_qty * unit_price).
-// Tabela: fact_sales | Pasta: 2. Apoio | Formato: #,0.00
 Receita Bruta =
     SUM ( fact_sales[gross_amount] )
 
-// Desconto total / receita bruta (apoio ao KPI 05).
-// Tabela: fact_sales | Pasta: 2. Apoio | Formato: 0.00%
 Taxa de Desconto =
     DIVIDE ( [Desconto Total], [Receita Bruta] )
 
-// Receita apenas dos 5 produtos de maior receita; os demais ficam vazios (gráfico do KPI 10).
-// Tabela: fact_sales | Pasta: 2. Apoio | Formato: #,0.00
 Receita dos 5 Maiores Produtos =
     IF (
         RANKX ( ALLSELECTED ( dim_product[product_name] ), [Receita Líquida], , DESC ) <= 5,
         [Receita Líquida]
     )
 
-// Data e hora da última execução bem-sucedida da DAG adventureworks_sales_dw (UTC).
-// Tabela: etl_control | Pasta: 3. Controle | Formato: dd/mm/yyyy hh:nn
 Última Carga do DW =
     MAX ( etl_control[last_run_at] )

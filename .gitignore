@@ -1,5 +1,9 @@
 # credenciais e configuração local
 .env
+.env.*
+!.env.example
+~$*
+.~lock.*#
 
 # Python
 __pycache__/

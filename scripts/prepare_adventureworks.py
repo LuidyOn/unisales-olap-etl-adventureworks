@@ -1,19 +1,3 @@
-"""
-Prepara os arquivos do AdventureWorks para carga no PostgreSQL do Docker.
-
-O que o script faz (executar no computador, fora dos containers):
-1. baixa o pacote oficial da Microsoft com os CSVs do AdventureWorks OLTP;
-2. baixa o install.sql do projeto AdventureWorks-for-Postgres (Lorin Thwaits);
-3. extrai os CSVs em data/adventureworks/;
-4. ajusta os CSVs para o formato aceito pelo PostgreSQL (equivalente em Python
-   ao update_csvs.rb do projeto original, que exige Ruby).
-
-Depois, com os containers no ar, carregue o banco com:
-    docker compose exec postgres sh -c "cd /data/adventureworks && psql -U airflow -d Adventureworks -f install.sql"
-
-Uso:  python scripts/prepare_adventureworks.py
-"""
-
 from __future__ import annotations
 
 import re
@@ -42,11 +26,11 @@ def baixar(url: str, destino: Path) -> None:
 
 
 def ajustar_csv(caminho: Path) -> bool:
-    """Reproduz as regras do update_csvs.rb. Devolve True se o arquivo foi alterado."""
+
     try:
         texto = caminho.read_bytes().decode("utf-8")
     except UnicodeDecodeError:
-        return False  # o script original ignora arquivos que nao sao UTF-8
+        return False
 
     partes = texto.split("\n")
     linhas = [p + "\n" for p in partes[:-1]] + ([partes[-1]] if partes[-1] else [])
@@ -71,7 +55,7 @@ def ajustar_csv(caminho: Path) -> bool:
             break
 
         if pipes:
-            # campos separados por "+|" e registros terminados por "&|" (arquivos com XML)
+
             linha = linha.replace("|474946383961", "|\\x474946383961").replace('"', '""')
             while (fim := linha.find("&|")) != -1:
                 registro += linha[:fim].strip(" \t\n\r\x0b\x0c\x00")
@@ -119,11 +103,7 @@ def main() -> None:
     ajustados = [c.name for c in sorted(DESTINO.glob("*.csv")) if ajustar_csv(c)]
     print(f"{len(ajustados)} arquivos CSV ajustados para o PostgreSQL: {', '.join(ajustados)}")
 
-    print(
-        "\nProximo passo (com os containers no ar):\n"
-        '  docker compose exec postgres sh -c "cd /data/adventureworks '
-        '&& psql -U airflow -d Adventureworks -f install.sql"'
-    )
+    print("Proximo passo: carga inicial conforme README, somente em banco novo e vazio.")
 
 
 if __name__ == "__main__":

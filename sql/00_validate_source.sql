@@ -1,20 +1,3 @@
--- =============================================================================
--- 00_validate_source.sql
--- Verificação da base de origem (AdventureWorks OLTP no PostgreSQL)
---
--- Objetivo: confirmar, ANTES de executar o ETL, que as tabelas do domínio de
--- vendas existem, estão carregadas e possuem a coluna modifieddate usada pela
--- carga incremental.
---
--- Premissa: AdventureWorks carregado com o script "AdventureWorks-for-Postgres"
--- (lorint). Nesse script os identificadores não são citados, portanto o
--- PostgreSQL grava schemas, tabelas e colunas em letras minúsculas
--- (ex.: sales.salesorderheader, production.product, modifieddate).
---
--- Como executar: psql -d adventureworks -f sql/00_validate_source.sql
--- =============================================================================
-
--- 1) Existência das tabelas necessárias (a coluna "existe" deve ser true em todas)
 SELECT e.schema_name,
        e.table_name,
        (t.table_name IS NOT NULL) AS existe
@@ -34,9 +17,6 @@ LEFT JOIN information_schema.tables t
       AND t.table_name   = e.table_name
 ORDER BY e.schema_name, e.table_name;
 
--- 2) Quantidade de registros das tabelas principais
---    Referência AdventureWorks: 31.465 pedidos, 121.317 itens, 19.820 clientes,
---    504 produtos, 37 subcategorias, 4 categorias, 10 territórios.
 SELECT 'sales.salesorderheader'        AS tabela, COUNT(*) AS registros FROM sales.salesorderheader
 UNION ALL SELECT 'sales.salesorderdetail',         COUNT(*) FROM sales.salesorderdetail
 UNION ALL SELECT 'sales.customer',                 COUNT(*) FROM sales.customer
@@ -47,14 +27,11 @@ UNION ALL SELECT 'production.product',             COUNT(*) FROM production.prod
 UNION ALL SELECT 'production.productsubcategory',  COUNT(*) FROM production.productsubcategory
 UNION ALL SELECT 'production.productcategory',     COUNT(*) FROM production.productcategory;
 
--- 3) Intervalo de datas das vendas (período que o DW irá cobrir)
 SELECT MIN(orderdate)::date AS primeira_venda,
        MAX(orderdate)::date AS ultima_venda,
        COUNT(*)             AS pedidos
 FROM sales.salesorderheader;
 
--- 4) Existência da coluna modifieddate (base da estratégia incremental por watermark)
---    As 9 tabelas devem aparecer no resultado.
 SELECT table_schema, table_name, column_name, data_type
 FROM information_schema.columns
 WHERE column_name = 'modifieddate'
@@ -66,9 +43,6 @@ WHERE column_name = 'modifieddate'
         ('production', 'productcategory'))
 ORDER BY table_schema, table_name;
 
--- 5) Maior modifieddate de cada tabela usada pelo ETL.
---    O watermark gravado após a carga inicial será o maior desses valores
---    (o ETL usa GREATEST entre as datas de modificação das tabelas relacionadas).
 SELECT 'sales.salesorderdetail'        AS tabela, MAX(modifieddate) AS max_modifieddate FROM sales.salesorderdetail
 UNION ALL SELECT 'sales.salesorderheader',        MAX(modifieddate) FROM sales.salesorderheader
 UNION ALL SELECT 'sales.customer',                MAX(modifieddate) FROM sales.customer

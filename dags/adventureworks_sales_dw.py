@@ -1,55 +1,31 @@
-"""
-DAG adventureworks_sales_dw
-===========================
-
-ETL incremental (watermark) do domínio de VENDAS do AdventureWorks (OLTP)
-para o Data Warehouse em Star Schema (schema dw), ambos no mesmo PostgreSQL.
-
-Fluxo:
-
-    prepare_staging >> extract_incremental >> load_dimensions
-        >> load_fact_sales >> validate_load >> update_watermark
-
-Regras principais:
-- Somente registros com source_modified_at maior que o último watermark
-  são extraídos (na primeira execução o watermark é NULL: carga inicial).
-- Dimensões e fato usam UPSERT (INSERT ... ON CONFLICT DO UPDATE), portanto
-  reexecuções e alterações na origem não geram duplicatas.
-- O watermark só avança na última task, depois da carga validada.
-"""
-
 from __future__ import annotations
 
 import logging
 from datetime import datetime
 from pathlib import Path
 
+import pendulum
 from airflow.providers.postgres.hooks.postgres import PostgresHook
 
-try:  # Airflow 3
+try:
     from airflow.sdk import dag, task
-except ImportError:  # Airflow 2
+except ImportError:
     from airflow.decorators import dag, task
 
 log = logging.getLogger("airflow.task")
 
-# Conexão criada no Airflow (UI > Admin > Connections) ou pela variável de
-# ambiente AIRFLOW_CONN_ADVENTUREWORKS_DB. Nenhuma senha fica no código.
+
 POSTGRES_CONN_ID = "adventureworks_db"
 
-# Nome do processo na tabela de controle dw.etl_control.
+
 PROCESS_NAME = "adventureworks_sales_dw"
 
-# Pasta sql/ do repositório (irmã da pasta dags/).
+
 SQL_DIR = Path(__file__).resolve().parent.parent / "sql"
 
-# Watermark usado quando o processo nunca rodou (carga inicial).
+
 INITIAL_WATERMARK = datetime(1900, 1, 1)
 
-
-# -----------------------------------------------------------------------------
-# SQL do ETL
-# -----------------------------------------------------------------------------
 
 SQL_GET_WATERMARK = """
 SELECT last_successful_modified_at
@@ -57,10 +33,7 @@ FROM dw.etl_control
 WHERE process_name = %(process_name)s
 """
 
-# Extração incremental: OLTP -> staging.
-# source_modified_at = GREATEST entre os modifieddate de todas as tabelas
-# envolvidas; assim uma alteração no item, no pedido, no produto, no cliente
-# ou no território faz o item ser reprocessado.
+
 SQL_EXTRACT = """
 WITH origem AS (
     SELECT
@@ -111,7 +84,7 @@ FROM origem
 WHERE source_modified_at > %(watermark)s
 """
 
-# Dimensões: alimentadas a partir da staging, com UPSERT pela chave natural.
+
 SQL_LOAD_DIM_DATE = """
 INSERT INTO dw.dim_date (date_key, full_date, day, month, month_name, quarter, year)
 SELECT DISTINCT
@@ -155,10 +128,7 @@ SET territory_name      = EXCLUDED.territory_name,
     territory_group     = EXCLUDED.territory_group
 """
 
-# Fato: staging + chaves substitutas das dimensões + medidas calculadas.
-#   gross_amount    = order_qty * unit_price
-#   discount_amount = gross_amount * unit_price_discount (arredondado a 4 casas)
-#   net_amount      = gross_amount - discount_amount
+
 SQL_LOAD_FACT_SALES = """
 WITH calc AS (
     SELECT s.*,
@@ -196,8 +166,7 @@ SET sales_order_id      = EXCLUDED.sales_order_id,
     source_modified_at  = EXCLUDED.source_modified_at
 """
 
-# Validações: cada consulta deve retornar 0; caso contrário a task falha
-# e o watermark não é atualizado.
+
 SQL_VALIDATIONS = {
     "itens da staging ausentes na fato": """
         SELECT COUNT(*)
@@ -236,8 +205,7 @@ SQL_VALIDATIONS = {
     """,
 }
 
-# O watermark passa a ser o maior source_modified_at processado nesta execução.
-# Se nada foi processado (staging vazia), o watermark anterior é mantido.
+
 SQL_UPDATE_WATERMARK = """
 UPDATE dw.etl_control
 SET last_successful_modified_at = COALESCE(
@@ -250,29 +218,31 @@ WHERE process_name = %(process_name)s
 
 
 def get_hook() -> PostgresHook:
-    # log_sql=False evita copiar o texto completo de cada comando SQL para o log
-    # da task; as mensagens de quantidade e "Rows affected" continuam aparecendo.
+
+
     return PostgresHook(postgres_conn_id=POSTGRES_CONN_ID, log_sql=False)
 
 
-# -----------------------------------------------------------------------------
-# DAG
-# -----------------------------------------------------------------------------
+def affected_rows(cursor) -> int:
+    return cursor.rowcount
+
 
 @dag(
     dag_id="adventureworks_sales_dw",
     description="ETL incremental AdventureWorks (vendas) -> DW Star Schema",
-    schedule=None,                 # execução manual (trigger) para a demonstração
-    start_date=datetime(2025, 1, 1),
+    schedule="0 6 * * *",
+    start_date=pendulum.datetime(2025, 1, 1, tz="America/Sao_Paulo"),
     catchup=False,
+    max_active_runs=1,
+    max_active_tasks=1,
     tags=["unisales", "olap", "etl", "adventureworks"],
-    doc_md=__doc__,
+    doc_md="Origem PostgreSQL → staging → dimensões → fato → validação → watermark. Carga diária às 06h de São Paulo.",
 )
 def adventureworks_sales_dw():
 
     @task
     def prepare_staging() -> None:
-        """Garante que o DW existe (script idempotente) e esvazia a staging."""
+
         hook = get_hook()
         for script in ("01_create_dw.sql", "02_create_staging.sql"):
             hook.run((SQL_DIR / script).read_text(encoding="utf-8"))
@@ -280,7 +250,7 @@ def adventureworks_sales_dw():
 
     @task
     def extract_incremental() -> int:
-        """Copia para a staging somente os itens novos/alterados desde o watermark."""
+
         hook = get_hook()
         row = hook.get_first(SQL_GET_WATERMARK, parameters={"process_name": PROCESS_NAME})
         watermark = row[0] if row else None
@@ -297,7 +267,7 @@ def adventureworks_sales_dw():
 
     @task
     def load_dimensions() -> None:
-        """UPSERT das dimensões a partir da staging."""
+
         hook = get_hook()
         for name, sql in (
             ("dim_date", SQL_LOAD_DIM_DATE),
@@ -305,20 +275,20 @@ def adventureworks_sales_dw():
             ("dim_customer", SQL_LOAD_DIM_CUSTOMER),
             ("dim_territory", SQL_LOAD_DIM_TERRITORY),
         ):
-            afetadas = hook.run(sql, handler=lambda cursor: cursor.rowcount)
+            afetadas = hook.run(sql, handler=affected_rows)
             log.info("%s: %s linhas inseridas/atualizadas.", name, afetadas)
 
     @task
     def load_fact_sales() -> int:
-        """UPSERT da fato a partir da staging (sales_order_detail_id como chave)."""
+
         hook = get_hook()
-        afetadas = hook.run(SQL_LOAD_FACT_SALES, handler=lambda cursor: cursor.rowcount)
+        afetadas = hook.run(SQL_LOAD_FACT_SALES, handler=affected_rows)
         log.info("fact_sales: %s linhas inseridas/atualizadas.", afetadas)
         return afetadas
 
     @task
     def validate_load() -> None:
-        """Verifica a carga; qualquer resultado diferente de zero falha a task."""
+
         hook = get_hook()
         erros = []
         for descricao, sql in SQL_VALIDATIONS.items():
@@ -333,14 +303,14 @@ def adventureworks_sales_dw():
 
     @task
     def update_watermark() -> None:
-        """Avança o watermark somente após carga e validação bem-sucedidas."""
+
         hook = get_hook()
         antes = hook.get_first(SQL_GET_WATERMARK, parameters={"process_name": PROCESS_NAME})[0]
         hook.run(SQL_UPDATE_WATERMARK, parameters={"process_name": PROCESS_NAME})
         depois = hook.get_first(SQL_GET_WATERMARK, parameters={"process_name": PROCESS_NAME})[0]
         log.info("Watermark: antes = %s | depois = %s", antes, depois)
 
-    # Dependências explícitas: cada task só roda se a anterior tiver sucesso.
+
     (
         prepare_staging()
         >> extract_incremental()

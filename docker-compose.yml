@@ -1,21 +1,3 @@
-# =============================================================================
-# Infraestrutura compartilhada: Apache Airflow 3.3.1 + PostgreSQL 16
-#
-# Baseado no docker-compose.yml da disciplina (repositório do professor,
-# pasta aula.etl.2), com as adaptações necessárias ao projeto:
-#   - montagem da pasta sql/ nos containers do Airflow e do PostgreSQL;
-#   - criação automática do banco Adventureworks (docker/postgres-init);
-#   - conexão Airflow "adventureworks_db" definida por variável de ambiente;
-#   - nível de log INFO, para que as mensagens das tasks apareçam nos logs;
-#   - fuso horário America/Sao_Paulo (horários da interface no fuso local);
-#   - portas publicadas somente em 127.0.0.1 (acesso apenas pelo próprio computador);
-#   - PostgreSQL publicado na porta 5433, porque a 5432 costuma estar ocupada por
-#     um PostgreSQL instalado no próprio computador.
-#
-# Uso: copie .env.example para .env, ajuste os segredos e execute
-#   docker compose up airflow-init
-#   docker compose up -d
-# =============================================================================
 name: unisales-etl
 
 x-airflow-common: &airflow-common
@@ -37,9 +19,6 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__DEFAULT_TIMEZONE: "${AIRFLOW_TIMEZONE:-America/Sao_Paulo}"
     AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
     AIRFLOW__LOGGING__LOGGING_LEVEL: "${AIRFLOW_LOGGING_LEVEL:-INFO}"
-    # Conexão usada pela DAG adventureworks_sales_dw (conn_id = adventureworks_db).
-    # O banco "Adventureworks" é criado por docker/postgres-init/01_create_databases.sql.
-    AIRFLOW_CONN_ADVENTUREWORKS_DB: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/Adventureworks
     _PIP_ADDITIONAL_REQUIREMENTS: ${_PIP_ADDITIONAL_REQUIREMENTS:-}
   volumes:
     - ./dags:/opt/airflow/dags
@@ -48,6 +27,7 @@ x-airflow-common: &airflow-common
     - ./plugins:/opt/airflow/plugins
     - ./config:/opt/airflow/config
     - ./data:/opt/airflow/data
+    - ./scripts:/opt/airflow/scripts:ro
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on:
     postgres:
@@ -58,7 +38,6 @@ services:
   postgres:
     image: postgres:16-alpine
     ports:
-      # publicada somente para o próprio computador (Power BI e psql locais), na porta 5433
       - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -66,11 +45,8 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - postgres-db-volume:/var/lib/postgresql/data
-      # scripts executados apenas na primeira inicialização (volume vazio)
       - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
-      # permite executar os scripts do projeto com psql dentro do container
       - ./sql:/sql:ro
-      # arquivos de dados (ex.: CSVs do AdventureWorks preparados por scripts/)
       - ./data:/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
@@ -87,14 +63,18 @@ services:
     command:
       - -c
       - |
+        set -e
         airflow db migrate
-        airflow users create \
-          --username "${_AIRFLOW_WWW_USER_USERNAME}" \
-          --password "${_AIRFLOW_WWW_USER_PASSWORD}" \
-          --firstname Admin \
-          --lastname User \
-          --role Admin \
-          --email admin@example.com || true
+        python /opt/airflow/scripts/configure_airflow_connection.py
+        if ! airflow users list --output json | python -c 'import json, os, sys; sys.exit(not any(user["username"] == os.environ["_AIRFLOW_WWW_USER_USERNAME"] for user in json.load(sys.stdin)))'; then
+          airflow users create \
+            --username "${_AIRFLOW_WWW_USER_USERNAME}" \
+            --password "${_AIRFLOW_WWW_USER_PASSWORD}" \
+            --firstname Admin \
+            --lastname User \
+            --role Admin \
+            --email admin@example.com
+        fi
     restart: "no"
     mem_limit: 768m
 
@@ -102,7 +82,6 @@ services:
     <<: *airflow-common
     command: api-server
     ports:
-      # interface do Airflow acessível apenas em http://localhost:8080
       - "127.0.0.1:${AIRFLOW_PORT:-8080}:8080"
     healthcheck:
       test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]

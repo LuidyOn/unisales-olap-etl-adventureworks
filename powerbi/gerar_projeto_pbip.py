@@ -1,33 +1,3 @@
-"""
-Gera o projeto Power BI (PBIP) do dashboard de vendas AdventureWorks:
-
-    powerbi/dashboard_adventureworks.pbip
-    powerbi/dashboard_adventureworks.SemanticModel/   modelo semântico (TMDL)
-    powerbi/dashboard_adventureworks.Report/          relatório (PBIR), tema e fundos das páginas
-    powerbi/medidas_adventureworks.dax                lista legível das medidas
-
-Formatos oficiais da Microsoft: PBIP (Power BI Project), TMDL (Tabular Model
-Definition Language) e PBIR (formato de relatório em pastas). Os identificadores
-são determinísticos (uuid5): gerar de novo produz os mesmos arquivos.
-
-Identidade visual Salesiano: azul #2857A4 e vermelho #ED3239, amostrados do
-logotipo fornecido pelo aluno. O logotipo fica em
-StaticResources/RegisteredResources/logo_salesiano_dom_bosco.png, recortado só nas
-margens transparentes, sem redimensionar. Os fundos das páginas (PNG) são desenhados
-por este gerador a partir das MESMAS coordenadas dos visuais; por isso os painéis
-do fundo coincidem com os gráficos. Para desenhá-los o gerador usa a biblioteca
-Pillow:  python -m pip install pillow
-
-Proteção contra sobrescrita: o Power BI Desktop reescreve estes arquivos quando o
-projeto é salvo. Se algum arquivo existente for diferente do que o gerador
-produziria (por exemplo, depois de um ajuste feito no Desktop), o gerador lista as
-diferenças e termina sem alterar nada. Para substituir mesmo assim, descartando
-essas edições, use --sobrescrever. O tema base (StaticResources/SharedResources) e
-o logotipo são entradas: o gerador não os cria nem os altera.
-
-Uso:  python powerbi/gerar_projeto_pbip.py [--sobrescrever]
-"""
-
 from __future__ import annotations
 
 import io
@@ -49,7 +19,7 @@ ARQUIVOS: dict[Path, str | bytes] = {}
 
 
 def tag(*partes: str) -> str:
-    """Identificador determinístico (lineageTag, nomes de páginas e visuais)."""
+
     return str(uuid.uuid5(NAMESPACE, "|".join(partes)))
 
 
@@ -61,11 +31,6 @@ def json_texto(dados: dict) -> str:
     return json.dumps(dados, indent=2, ensure_ascii=False) + "\n"
 
 
-# =============================================================================
-# 1. Modelo semântico (TMDL)
-# =============================================================================
-
-# tipo lógico -> (dataType TMDL, tipo M, formatString, anotação de data)
 TIPOS = {
     "int":      ("int64", "Int64.Type", "0", None),
     "money":    ("decimal", "Currency.Type", "#,0.00", None),
@@ -75,8 +40,7 @@ TIPOS = {
     "datetime": ("dateTime", "type datetime", "General Date", "DateTime"),
 }
 
-# Tabelas do schema dw (banco Adventureworks). Coluna: (nome, tipo, opções);
-# opções: hidden (oculta na lista de campos), key, sort=<coluna>, sum (soma automática).
+
 TABELAS = [
     {
         "nome": "dim_date", "data": True,
@@ -85,7 +49,7 @@ TABELAS = [
             ("day", "int", {}), ("month", "int", {}), ("month_name", "text", {"sort": "month"}),
             ("quarter", "int", {}), ("year", "int", {}),
         ],
-        # (nome, expressão DAX, ordenar por)
+
         "calculadas": [
             ("AnoMes", 'FORMAT ( [full_date], "yyyy-MM" )', None),
             ("NomeMes", 'FORMAT ( [full_date], "mmm" )', "month"),
@@ -133,7 +97,7 @@ TABELAS = [
     },
 ]
 
-# Relacionamentos 1:N com filtro em direção única: (lado N, lado 1)
+
 RELACIONAMENTOS = [
     ("fact_sales.date_key", "dim_date.date_key"),
     ("fact_sales.product_key", "dim_product.product_key"),
@@ -164,7 +128,7 @@ RETURN
         CALCULATE ( [Receita Líquida], Produtos )
     )"""
 
-# Medidas: (tabela, nome, DAX, formatString, pasta, descrição)
+
 MEDIDAS = [
     ("fact_sales", "Receita Líquida", "SUM ( fact_sales[net_amount] )", "#,0.00", "1. KPIs",
      "KPI 01 - Receita líquida: soma de net_amount (dólar, moeda do AdventureWorks)."),
@@ -262,7 +226,7 @@ def tmdl_medida(tabela: str, nome: str, dax: str, fmt: str, pasta: str, descrica
 
 
 def tmdl_particao(t: dict) -> str:
-    """Partição em modo Importação: servidor e banco vêm dos parâmetros (sem credenciais)."""
+
     tipos_m = ", ".join(f'{{"{c}", {TIPOS[tipo][1]}}}' for c, tipo, _ in t["colunas"])
     m = [
         "let",
@@ -341,33 +305,18 @@ def gerar_modelo() -> None:
 
 
 def gerar_dax() -> None:
-    """Exporta as medidas em um arquivo .dax legível (mesmas definições do modelo)."""
-    linhas = [
-        "// =============================================================================",
-        "// Medidas DAX do dashboard AdventureWorks (modelo dashboard_adventureworks)",
-        "// Gerado por powerbi/gerar_projeto_pbip.py a partir das mesmas definições do",
-        "// modelo semântico (TMDL); altere as medidas no gerador, não neste arquivo.",
-        "// Correspondência com as consultas SQL: docs/indicadores.md",
-        "// =============================================================================",
-        "",
-    ]
+
+    linhas = []
     for tabela, nome, dax, fmt, pasta, descricao in MEDIDAS:
-        linhas.append(f"// {descricao}")
-        linhas.append(f"// Tabela: {tabela} | Pasta: {pasta} | Formato: {fmt}")
         linhas.append(f"{nome} =")
         linhas.extend("    " + l for l in dax.split("\n"))
         linhas.append("")
     adicionar(ARQUIVO_DAX, "\n".join(linhas))
 
 
-
-# =============================================================================
-# 2. Relatório (PBIR)
-# =============================================================================
-
 S = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/"
-# Versões dos esquemas que o Power BI Desktop 2.157 (agosto de 2026) grava e traz embutidas.
-# Com versões mais antigas o projeto PBIP até abre, mas um .pbix montado com elas é recusado.
+
+
 SCHEMA_PAGE = S + "page/2.1.0/schema.json"
 SCHEMA_VISUAL = S + "visualContainer/2.12.0/schema.json"
 SCHEMA_REPORT = S + "report/3.3.0/schema.json"
@@ -376,22 +325,20 @@ VERSOES = {"visual": "2.12.0", "report": "3.4.0", "page": "2.3.1"}
 LARGURA, ALTURA = 1280, 720
 RECURSOS = PASTA_RELATORIO / "StaticResources" / "RegisteredResources"
 LOGO = "logo_salesiano_dom_bosco.png"
-ESCALA_FUNDO = 2  # fundos em 2560 x 1440 pixels: nítidos também em telas de alta resolução
+ESCALA_FUNDO = 2
 
-# Identidade visual Salesiano. O azul é a cor principal dos dados; o vermelho é só
-# acento (linhas finas e o item ativo da navegação), para não ser lido como "ruim".
+
 AZUL, VERMELHO = "#2857A4", "#ED3239"
 AZUL_ESCURO, AZUL_MEDIO, AZUL_SUAVE = "#1B3C73", "#7E9CCF", "#EAF0F9"
 TEXTO, TEXTO_SECUNDARIO, CINZA = "#1F2933", "#5B6675", "#9AA5B1"
 FUNDO_PAGINA, PAINEL, BORDA = "#F2F4F8", "#FFFFFF", "#DCE3EC"
 
-# Grade comum às quatro páginas (pixels da tela de 1280 x 720):
-#   barra lateral (logotipo, navegação, filtros) | área dos visuais | coluna de leitura
+
 BARRA = (12, 12, 224, 696)
-AREA_X, AREA_L = 248, 752          # área dos visuais: x de 248 a 1000
-LEITURA = (1012, 84, 256, 624)     # coluna "O que os dados mostram"
-KPI_Y, KPI_A = 84, 92              # linha dos cartões (no máximo quatro por página)
-GRAF_Y, FIM_Y = 188, 708           # área dos gráficos, abaixo dos cartões
+AREA_X, AREA_L = 248, 752
+LEITURA = (1012, 84, 256, 624)
+KPI_Y, KPI_A = 84, 92
+GRAF_Y, FIM_Y = 188, 708
 ESPACO = 12
 
 TEMA = {
@@ -414,7 +361,7 @@ TEMA = {
                        "fontColor": {"solid": {"color": TEXTO}}, "titleWrap": True}],
             "subTitle": [{"fontSize": 9, "fontFamily": "Segoe UI",
                           "fontColor": {"solid": {"color": TEXTO_SECUNDARIO}}, "titleWrap": True}],
-            # Os painéis brancos estão desenhados no fundo da página; o visual fica transparente.
+
             "background": [{"show": False}],
             "border": [{"show": False}],
             "dropShadow": [{"show": False}],
@@ -434,7 +381,7 @@ TEMA = {
             "header": [{"textSize": 10, "fontColor": {"solid": {"color": TEXTO}}}],
             "items": [{"textSize": 10}],
         }},
-        # Tabelas: colunas que crescem até ocupar a largura do visual (sem tabela pequena isolada).
+
         "tableEx": {"*": {
             "columnHeaders": [{"fontSize": 10, "bold": True, "columnAdjustment": "growToFit",
                                "backColor": {"solid": {"color": AZUL_SUAVE}},
@@ -480,8 +427,6 @@ TEMA = {
 }
 
 
-# ---- Expressões e campos -----------------------------------------------------
-
 def col(tabela: str, coluna: str) -> dict:
     return {"Column": {"Expression": {"SourceRef": {"Entity": tabela}}, "Property": coluna}}
 
@@ -523,12 +468,12 @@ def solido(cor: str) -> dict:
 
 
 def recurso(arquivo: str) -> dict:
-    """Imagem registrada no relatório (StaticResources/RegisteredResources)."""
+
     return {"expr": {"ResourcePackageItem": {"PackageName": "RegisteredResources", "PackageType": 1, "ItemName": arquivo}}}
 
 
 def estado(propriedades: dict, ident: str | None = None) -> dict:
-    """Propriedades de formatação; ident = estado do botão (default, hover, selected)."""
+
     d = {"properties": propriedades}
     if ident:
         d["selector"] = {"id": ident}
@@ -547,22 +492,20 @@ GRUPO = col("dim_territory", "territory_group")
 TIPO_CLIENTE = col("dim_customer", "customer_type")
 
 
-# ---- Visuais -----------------------------------------------------------------
-
 def visual(pagina: str, nome: str, tipo: str, pos: tuple[int, int, int, int], papeis: dict | None = None,
            titulo: str | None = None, subtitulo: str | None = None, objects: dict | None = None,
            ordenar: tuple[dict, str] | None = None, sincronizar: str | None = None,
            conteiner: dict | None = None, filtros: list | None = None, cabecalho: bool = True) -> dict:
-    """Monta um visual PBIR. papeis = {"Category": [(campo, rótulo), ...], "Y": [...], ...}.
-    Vários campos em Category formam níveis de drill-down (ex.: ano → trimestre → mês)."""
+
+
     x, y, w, h = pos
     corpo: dict = {"visualType": tipo}
     if papeis:
         estado_consulta = {}
         for papel, campos in papeis.items():
             projs = [projecao(c, r) for c, r in campos]
-            # Como o Desktop grava: nos papéis de agrupamento (eixo, linhas da matriz e o campo do
-            # segmentador), o primeiro campo é o nível ativo e os seguintes ficam inativos (drill-down).
+
+
             if papel in ("Category", "Rows") or (tipo == "slicer" and papel == "Values"):
                 for i, proj in enumerate(projs):
                     proj["active"] = i == 0
@@ -594,7 +537,7 @@ def visual(pagina: str, nome: str, tipo: str, pos: tuple[int, int, int, int], pa
 
 
 def caixa_texto(pagina: str, nome: str, pos: tuple[int, int, int, int], paragrafos: list) -> dict:
-    """paragrafos = [[(texto, tamanho, cor, estilo), ...], ...]; estilo: 'negrito', 'italico' ou None."""
+
     ps = []
     for trechos in paragrafos:
         runs = []
@@ -611,7 +554,7 @@ def caixa_texto(pagina: str, nome: str, pos: tuple[int, int, int, int], paragraf
 def cartao(pagina: str, nome: str, pos: tuple[int, int, int, int], medida: dict, titulo: str,
            unidades: str | None = None, casas: int | None = None, fonte: int | None = None,
            subtitulo: str | None = None, filtros: list | None = None, tamanho_titulo: int | None = None) -> dict:
-    """Cartão de um valor. unidades='1D' mostra o número completo (sem 'Mil'/'Mi'); casas = decimais."""
+
     rotulos = {}
     if unidades:
         rotulos["labelDisplayUnits"] = literal(unidades)
@@ -634,14 +577,14 @@ def segmentador(pagina: str, nome: str, pos: tuple[int, int, int, int], campo: d
 
 
 def imagem(pagina: str, nome: str, pos: tuple[int, int, int, int], arquivo: str) -> dict:
-    """Imagem registrada; 'Normal' ajusta sem distorcer (no Desktop: Dimensionamento = Ajustar)."""
+
     objs = {"general": [estado({"imageUrl": recurso(arquivo)})],
             "imageScaling": [estado({"imageScalingType": texto("Normal")})]}
     return visual(pagina, nome, "image", pos, objects=objs, cabecalho=False)
 
 
 def navegador(pagina: str, pos: tuple[int, int, int, int]) -> dict:
-    """Navegador de páginas vertical; a página atual aparece em azul com acento vermelho."""
+
     objs = {
         "layout": [estado({"orientation": num(1)})],
         "fill": [estado({"show": sim()}),
@@ -661,7 +604,7 @@ def navegador(pagina: str, pos: tuple[int, int, int, int]) -> dict:
 
 
 def botao_limpar(pagina: str, pos: tuple[int, int, int, int]) -> dict:
-    """Botão que limpa todos os segmentadores (ação nativa 'Limpar todas as segmentações')."""
+
     objs = {
         "icon": [estado({"show": sim(False)})],
         "text": [estado({"show": sim()}),
@@ -679,7 +622,7 @@ def botao_limpar(pagina: str, pos: tuple[int, int, int, int]) -> dict:
 
 
 def rotulos_dados(unidades: str | None = None, casas: int | None = None) -> dict:
-    """Rótulos de dados visíveis; unidades='1000000D' mostra em milhões (Mi)."""
+
     props = {"show": sim()}
     if unidades:
         props["labelDisplayUnits"] = literal(unidades)
@@ -689,17 +632,17 @@ def rotulos_dados(unidades: str | None = None, casas: int | None = None) -> dict
 
 
 def fonte_tabela(tamanho: int) -> dict:
-    """Fonte menor numa tabela específica (cabeçalho, valores e total), para caber sem rolagem."""
+
     return {nome: [estado({"fontSize": num(tamanho)})] for nome in ("columnHeaders", "values", "total")}
 
 
 def eixo_categorico() -> dict:
-    """O ano é um número: sem isto o eixo vira contínuo e pula rótulos (2022, 2024)."""
+
     return {"categoryAxis": [estado({"axisType": texto("Categorical")})]}
 
 
 def cor_por_valor(campo: dict, valor: str, cor: str) -> dict:
-    """Cor de uma série definida pelo valor de uma coluna (ex.: ano = 2024L)."""
+
     return {"properties": {"fill": solido(cor)},
             "selector": {"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": campo,
                                                               "Right": {"Literal": {"Value": valor}}}}}]}}
@@ -710,7 +653,7 @@ def cor_da_medida(medida: dict, cor: str) -> dict:
 
 
 def filtro_ano(ano: int) -> dict:
-    """Filtro do próprio visual: somente o ano indicado."""
+
     return {
         "name": tag("filtro", "ano", str(ano))[:20],
         "field": ANO,
@@ -726,21 +669,19 @@ def filtro_ano(ano: int) -> dict:
     }
 
 
-# ---- Páginas -------------------------------------------------------------------
-
 class Pagina:
-    """Uma página: visuais, painéis desenhados no fundo e interações entre visuais."""
+
 
     def __init__(self, numero: int, slug: str, titulo: str, pergunta: str):
         self.numero, self.slug, self.titulo, self.pergunta = numero, slug, titulo, pergunta
         self.nome = tag("page", slug)[:20]
         self.fundo = f"fundo_{numero}_{slug}.png"
         self.visuais: list[dict] = []
-        self.formas: list[list] = []   # [x, y, largura, altura, preenchimento, borda, raio]
+        self.formas: list[list] = []
         self.interacoes: list[dict] = []
 
     def add(self, v: dict, painel: str | None = None) -> dict:
-        """Acrescenta o visual; painel = 'grafico' ou 'cartao' desenha um painel atrás dele."""
+
         self.visuais.append(v)
         if painel:
             p = v["position"]
@@ -751,12 +692,12 @@ class Pagina:
         return v
 
     def sem_filtro(self, origem: dict, alvo: dict) -> None:
-        """O visual de origem (ex.: segmentador de ano) não filtra o visual alvo."""
+
         self.interacoes.append({"source": origem["name"], "target": alvo["name"], "type": "NoFilter"})
 
 
 def linha_cartoes(n: int) -> list[tuple[int, int, int, int]]:
-    """Posições de n cartões lado a lado na linha dos KPIs, ocupando a largura da área."""
+
     base = (AREA_L - (n - 1) * ESPACO) // n
     larguras = [base] * n
     larguras[-1] += AREA_L - (n - 1) * ESPACO - base * n
@@ -768,15 +709,15 @@ def linha_cartoes(n: int) -> list[tuple[int, int, int, int]]:
 
 
 def estrutura_comum(pg: Pagina, filtro_local: tuple[dict, str] | None = None) -> dict:
-    """Barra lateral (igual em todas as páginas) e título com a pergunta da página.
-    Devolve o segmentador de ano, usado em interações específicas."""
+
+
     p = pg.slug
     pg.formas += [
         [*BARRA, PAINEL, BORDA, 12],
-        [28, 84, 192, 3, VERMELHO, None, 1],        # linha sob o logotipo
-        [24, 250, 200, 1, BORDA, None, 0],          # separa navegação e filtros
-        [24, 548, 200, 1, BORDA, None, 0],          # separa filtros e rodapé
-        [AREA_X, 22, 5, 42, VERMELHO, None, 2],     # acento do título
+        [28, 84, 192, 3, VERMELHO, None, 1],
+        [24, 250, 200, 1, BORDA, None, 0],
+        [24, 548, 200, 1, BORDA, None, 0],
+        [AREA_X, 22, 5, 42, VERMELHO, None, 2],
     ]
     pg.add(imagem(p, "logo", (28, 22, 192, 54), LOGO))
     pg.add(navegador(p, (24, 96, 200, 148)))
@@ -804,7 +745,7 @@ def estrutura_comum(pg: Pagina, filtro_local: tuple[dict, str] | None = None) ->
 
 
 def coluna_leitura(pg: Pagina, achados: list[str], decisao: str, limite: str, interacao: str) -> None:
-    """Coluna da direita: o que os dados mostram (sem filtros), decisão, limite e como interagir."""
+
     x, y, w, h = LEITURA
     pg.formas += [[x, y, w, h, AZUL_SUAVE, None, 10], [x + 1, y + 16, 4, h - 32, AZUL, None, 2]]
     pars = [[("O QUE OS DADOS MOSTRAM", 10, AZUL_ESCURO, "negrito")],
@@ -831,7 +772,7 @@ def pagina_visao_executiva() -> Pagina:
                   {"Category": [(ANO_MES, "Mês")], "Y": [(med("Receita Líquida"), "Receita líquida")]},
                   "Receita líquida por mês (US$)",
                   "Maio de 2022 começa em 30/05; junho de 2025, último mês da base, tem só pedidos pequenos",
-                  # largura por mês menor, para os 38 meses caberem sem barra de rolagem
+
                   objects={"categoryAxis": [estado({"preferredCategoryWidth": num(10), "fontSize": num(8)})]},
                   ordenar=(ANO_MES, "Ascending")), "grafico")
     pg.add(visual(p, "colunas_ano", "clusteredColumnChart", (AREA_X, 518, AREA_L, FIM_Y - 518),
@@ -861,7 +802,7 @@ def pagina_evolucao() -> Pagina:
     p = pg.slug
     sl_ano = estrutura_comum(pg)
     pos07, pos04 = linha_cartoes(2)
-    # O KPI 07 só existe entre anos completos: o cartão fixa 2024 (× 2023) e ignora o filtro de ano.
+
     kpi07 = pg.add(cartao(p, "card_kpi07", pos07, med("Crescimento Anual da Receita"),
                           "KPI 07 · Crescimento da receita em 2024 (× 2023)", casas=2,
                           filtros=[filtro_ano(2024)]), "cartao")
@@ -915,7 +856,7 @@ def pagina_produtos() -> Pagina:
     p = pg.slug
     estrutura_comum(pg, filtro_local=(CATEGORIA, "Categoria"))
     pos10, pos05, pos_taxa = linha_cartoes(3)
-    # Títulos de cartão em uma linha: com duas linhas o Desktop formatou o número com ponto decimal.
+
     pg.add(cartao(p, "card_top5", pos10, med("Participação dos 5 Maiores Produtos"),
                   "KPI 10 · 5 maiores produtos"), "cartao")
     pg.add(cartao(p, "card_kpi05", pos05, med("Desconto Total"), "KPI 05 · Desconto total (US$)"), "cartao")
@@ -934,7 +875,7 @@ def pagina_produtos() -> Pagina:
                   {"Category": [(PRODUTO, "Produto")], "Y": [(med("Receita dos 5 Maiores Produtos"), "Receita líquida")]},
                   "Os 5 produtos de maior receita (base do KPI 10, US$)",
                   "Todos são versões da bicicleta Mountain-200",
-                  # nomes de produto longos: o eixo pode ocupar até metade da largura do visual
+
                   objects={**rotulos_dados("1000000D", 2),
                            "categoryAxis": [estado({"maxMarginFactor": num(50)})]},
                   ordenar=(med("Receita dos 5 Maiores Produtos"), "Descending")), "grafico")
@@ -976,7 +917,7 @@ def pagina_territorios() -> Pagina:
                   "Use ↓ para ver os territórios; a tabela abaixo mostra os dez",
                   objects=rotulos_dados(), ordenar=(med("Participação na Receita (Território)"), "Descending")),
            "grafico")
-    # A pizza da versão anterior virou barras: comparar comprimentos é mais preciso que comparar ângulos.
+
     pg.add(visual(p, "barra_tipo_cliente", "clusteredBarChart", (direita, KPI_Y, largura_direita, alto_barra),
                   {"Category": [(TIPO_CLIENTE, "Tipo de cliente")], "Y": [(med("Receita Líquida"), "Receita líquida")]},
                   "Receita líquida por tipo de cliente (US$)",
@@ -1013,12 +954,9 @@ def pagina_territorios() -> Pagina:
 PAGINAS = (pagina_visao_executiva, pagina_evolucao, pagina_produtos, pagina_territorios)
 
 
-# ---- Fundos das páginas ----------------------------------------------------------
-
 def desenhar_fundo(pg: Pagina) -> bytes:
-    """Desenha o fundo da página (PNG) com os painéis nas posições dos visuais.
-    A especificação das formas vai gravada no próprio PNG (texto 'gerador'): é ela que o
-    gerador compara para saber se o fundo mudou, independentemente da versão do Pillow."""
+
+
     try:
         from PIL import Image, ImageDraw
         from PIL.PngImagePlugin import PngInfo
@@ -1044,7 +982,7 @@ def especificacao_fundo(pg: Pagina) -> str:
 
 
 def texto_png(dados: bytes, chave: bytes = b"gerador") -> str | None:
-    """Lê um bloco de texto (tEXt) de um PNG sem bibliotecas externas."""
+
     pos = 8
     while pos + 8 <= len(dados):
         tamanho = int.from_bytes(dados[pos:pos + 4], "big")
@@ -1084,8 +1022,8 @@ def gerar_relatorio() -> None:
     }))
     adicionar(RECURSOS / TEMA_PROPRIO, json_texto(TEMA))
     for pg in paginas:
-        # Fundo da página: cor + imagem. A imagem tem a mesma proporção da tela (16:9), então
-        # 'Fit' a ajusta exatamente ao canvas, sem distorcer. Sem a cor, o Desktop não aplicou a imagem.
+
+
         fundo = {"color": solido(FUNDO_PAGINA),
                  "image": {"image": {"name": texto(pg.fundo), "url": recurso(pg.fundo), "scaling": texto("Fit")}},
                  "transparency": num(0)}
@@ -1100,7 +1038,7 @@ def gerar_relatorio() -> None:
         for v in pg.visuais:
             adicionar(d / "pages" / pg.nome / "visuals" / v["name"] / "visual.json", json_texto(v))
         adicionar(RECURSOS / pg.fundo, desenhar_fundo(pg))
-    # O arquivo abre na página executiva (página 1), sem filtros.
+
     adicionar(d / "pages" / "pages.json", json_texto({
         "$schema": SCHEMA_PAGINAS, "pageOrder": [pg.nome for pg in paginas],
         "activePageName": paginas[0].nome,
@@ -1116,12 +1054,8 @@ def gerar_pbip() -> None:
     }))
 
 
-# =============================================================================
-# 3. Gravação com proteção contra sobrescrita
-# =============================================================================
-
 def preservado(caminho: Path) -> bool:
-    """Arquivos que o gerador não controla: cache local do Desktop, tema base e logotipo."""
+
     partes = caminho.parts
     return (".pbi" in partes or ("StaticResources" in partes and "SharedResources" in partes)
             or ("RegisteredResources" in partes and caminho.name == LOGO))
@@ -1134,6 +1068,10 @@ def igual(caminho: Path, conteudo: str | bytes) -> bool:
     if caminho.suffix == ".png":
         return texto_png(atual) is not None and texto_png(atual) == texto_png(conteudo)
     return atual == conteudo
+
+
+def profundidade(caminho: Path) -> int:
+    return len(caminho.parts)
 
 
 def gravar(sobrescrever: bool) -> None:
@@ -1164,14 +1102,14 @@ def gravar(sobrescrever: bool) -> None:
             else:
                 p.write_text(conteudo, encoding="utf-8", newline="\n")
     for pasta in (PASTA_MODELO, PASTA_RELATORIO):
-        for sub in sorted((s for s in pasta.rglob("*") if s.is_dir()), key=lambda s: len(s.parts), reverse=True):
+        for sub in sorted((s for s in pasta.rglob("*") if s.is_dir()), key=profundidade, reverse=True):
             if not any(sub.iterdir()):
                 sub.rmdir()
     print(f"Projeto gravado: {len(novos)} arquivos novos, {len(alterados)} substituídos, {len(extras)} removidos.")
 
 
 def conferir_entradas() -> None:
-    """O tema base e o logotipo são entradas do projeto: precisam existir antes de gerar."""
+
     tema_base = PASTA_RELATORIO / "StaticResources" / "SharedResources" / "BaseThemes" / f"{TEMA_BASE}.json"
     if not tema_base.exists():
         sys.exit(f"Tema base ausente: {tema_base.relative_to(RAIZ)}. Restaure-o pelo Git "

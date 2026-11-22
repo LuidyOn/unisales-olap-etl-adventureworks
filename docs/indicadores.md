@@ -69,7 +69,7 @@ A lista completa e legível das medidas está em `powerbi/medidas_adventureworks
 
 ## 3. Regras de leitura
 
-- **Filtros.** No Power BI, todos os indicadores respeitam os segmentadores (ano, grupo de territórios, tipo de cliente e categoria). As participações dos KPIs 08 e 09 usam como denominador a receita do que está selecionado (`ALLSELECTED`): com o segmentador de grupo em "Europe", por exemplo, o KPI 09 mostra a participação de cada território europeu dentro da Europa.
+- **Filtros.** Os indicadores respeitam os segmentadores aplicáveis. A exceção é o cartão do KPI 07: fixa 2024 × 2023 e ignora o segmentador de ano, mantendo grupo de territórios e tipo de cliente. Categoria é um filtro local da página 3. As participações dos KPIs 08 e 09 usam como denominador a receita selecionada (`ALLSELECTED`): com grupo em "Europe", o KPI 09 mostra cada território dentro da Europa. Os textos laterais indicam que seus números se referem ao período completo sem filtros.
 - **Anos parciais.** A base começa em 30/05/2022 e termina em 29/06/2025. Por isso o KPI 07 só compara anos completos (a única comparação válida é 2024 × 2023). Comparar 2023 com os sete meses de 2022, ou o primeiro semestre de 2025 com 2024 inteiro, mostraria diferença de cobertura e não crescimento.
 - **Receita não é lucro.** O DW não tem custo dos produtos; os indicadores medem faturamento, não rentabilidade.
 
@@ -96,3 +96,7 @@ Em 26/10/2026, o modelo semântico do projeto foi carregado no motor do Power BI
 - receita, pedidos, clientes e ticket médio por tipo de cliente.
 
 Para repetir a conferência no arquivo final (conectado ao PostgreSQL), use as consultas de `powerbi/conferencia_adventureworks.sql`, que trazem os valores esperados de cada visual.
+
+## 6. Revalidação no Marco 10
+
+Em 21/11/2026, foram executadas 51 comparações numéricas entre o PostgreSQL atual e o PBIX de entrega, sem divergências na precisão de apresentação de duas casas. As 16 expressões DAX também correspondem ao TMDL. Foram incluídos os contextos Europe no crescimento de 2024 (172,10%) e Bikes na concentração (20,05%). O teste offline manteve os dados com PostgreSQL/Airflow parados. Evidências detalhadas e limites: `docs/validacoes_marco10.json` e `docs/marco10_auditoria.md`.
