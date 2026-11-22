@@ -55,7 +55,7 @@ prepare_staging → extract_incremental → load_dimensions
 
 | Caminho | Finalidade |
 |---|---|
-| `docs/artigo_olap_etl_adventureworks.docx` | Artigo de OLAP/ETL; nove páginas na renderização do Marco 10 |
+| `docs/artigo_olap_etl_adventureworks.docx` | Artigo de OLAP/ETL; nove páginas renderizadas e revistas no Marco 11 |
 | `powerbi/dashboard_adventureworks.pbix` | Dashboard com dados incorporados; quatro páginas, dez KPIs, identidade Salesiano e narrativa lateral |
 | `powerbi/dashboard_adventureworks.pbip` e suas duas pastas | Fonte editável; preserve todos os arquivos internos |
 | `powerbi/README.md` | Validações, filtros e cuidados com atualização |
@@ -65,13 +65,13 @@ prepare_staging → extract_incremental → load_dimensions
 | `docs/conformidade_academica.md` | Matriz dos 22 reforços do professor |
 | `docs/validacao.json` | Resultados compactos da última validação, com data, comandos e limites |
 
-O professor dispensou apresentação/defesa do Dashboard e artigo separado, conforme informação do aluno. A defesa de OLAP/ETL permanece prevista. O artigo mantém o [link real do repositório](https://github.com/LuidyOn/unisales-olap-etl-adventureworks); confira acesso público antes da entrega.
+O professor dispensou apresentação/defesa do Dashboard e artigo separado, conforme informação do aluno. A defesa de OLAP/ETL permanece prevista. O artigo mantém o [link real do repositório](https://github.com/LuidyOn/unisales-olap-etl-adventureworks); a consulta sem autenticação retornou 404 em 22/11/2026. Confirme o acesso do professor antes da entrega; a visibilidade não foi alterada.
 
 ## Estrutura e limites
 
 Esta raiz continua sendo o **Projeto**, sem mover `.git`, o Compose ou o PBIP. `config/`, `plugins/`, `logs/` e `data/` são montagens; dados e logs locais ficam fora do Git.
 
-A reorganização do Marco 11 retirou 15 arquivos rastreados e a pasta provisória `logs/marco10`. Relatórios internos, inventários extensos, capturas antigas repetidas e materiais opcionais de geração/conferência estão em `../Auxiliares/AdventureWorks_Marco11_2026-11-22/`, com manifesto e cópias verificadas. Essa pasta não está no GitHub: transporte-a junto com o projeto quando precisar desses auxiliares.
+A reorganização do Marco 11 retirou 15 arquivos rastreados e os provisórios dos Marcos 10/11 de `logs/`. A entrega passou de 152 para 140 arquivos rastreados, incluindo duas capturas atuais do Airflow e um registro compacto de validação. Relatórios internos, inventários extensos, capturas repetidas, prévias do artigo e materiais opcionais de geração/conferência estão em `../Auxiliares/AdventureWorks_Marco11_2026-11-22/`, com manifesto e cópias verificadas. Essa pasta não está no GitHub: transporte-a junto com o projeto quando precisar desses auxiliares.
 
 O PBIP e seus 95 componentes/recursos são a fonte editável do dashboard e permanecem completos. A geração antiga foi preservada em Auxiliares com seus recursos; ela não participa do runtime nem é necessária para editar o PBIP no Desktop. As medidas ficam nos arquivos TMDL, sem uma segunda lista DAX no projeto.
 
@@ -79,4 +79,6 @@ Evidências essenciais em `docs/prints/`: `00_star_schema.png` e `03_dag_grafo.p
 
 O watermark não cobre exclusões físicas, mudanças sem `modifieddate` atualizado nem datas iguais/anteriores à marca global. Dimensões são tipo 1. Tasks usam transações separadas; uma falha pode deixar cargas parciais, embora a marca não avance. Reexecute a DAG inteira sem sobrepor runs ou limpar tasks antigas durante outra carga. O Power BI é Importação e só muda após atualizar e salvar no Desktop.
 
-Pendências: exportação real do diagrama pelo dbdiagram.io, acabamento institucional final do artigo, demonstração no DBeaver e observação de disparos automáticos em dias distintos. O relatório distingue configuração de testes reais.
+Validação atual: uma nova DAG run completa, cinco verificações sem erro, 121.317 itens na fato, 51 comparações SQL × DAX sem divergência a duas casas e abertura nova do PBIX com PostgreSQL parado. O PBIX não foi salvo nem atualizado. A narrativa lateral continua uma análise estática do período completo, identificada no próprio painel; filtros e drills alteram os visuais.
+
+Pendências: exportação real do diagrama pelo dbdiagram.io, acabamento institucional final do artigo, demonstração no DBeaver, observação de disparos automáticos em dias distintos e revisão/ensaio do aluno. Combinações de filtros e interações não foram testadas exaustivamente. O relatório distingue configuração de testes reais.

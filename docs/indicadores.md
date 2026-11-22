@@ -1,6 +1,6 @@
 # Indicadores (KPIs) — rastreabilidade entre SQL e Power BI
 
-Os dez indicadores do projeto são calculados de duas formas sobre o mesmo Data Warehouse (schema `dw` do banco `Adventureworks`): em SQL, no arquivo `sql/03_kpis.sql` (Trabalho A), e em DAX, nas medidas do modelo semântico do Power BI (Trabalho B). O professor autorizou usar os mesmos dez KPIs nos dois trabalhos. Cada indicador mede uma dimensão diferente do negócio de vendas. Os valores abaixo correspondem ao DW no estado da carga inicial (121.317 itens de pedido, de 30/05/2022 a 29/06/2025) e foram conferidos em 26/10/2026 nas duas linguagens.
+Os dez indicadores do projeto são calculados de duas formas sobre o mesmo Data Warehouse (schema `dw` do banco `Adventureworks`): em SQL, no arquivo `sql/03_kpis.sql` (Trabalho A), e em DAX, nas medidas do modelo semântico do Power BI (Trabalho B). O professor autorizou usar os mesmos dez KPIs nos dois trabalhos. Cada indicador mede uma dimensão diferente do negócio de vendas. Os valores abaixo correspondem ao DW no estado da carga inicial (121.317 itens de pedido, de 30/05/2022 a 29/06/2025), conferidos originalmente em 26/10/2026 e novamente em 22/11/2026 nas duas linguagens.
 
 Moeda: dólar (valores do AdventureWorks). Percentuais em %. A AdventureWorks é uma empresa fictícia criada pela Microsoft para demonstração; os resultados servem para exercitar a análise, não descrevem uma empresa real.
 
@@ -97,6 +97,8 @@ Em 26/10/2026, o modelo semântico do projeto foi carregado no motor do Power BI
 
 Para conferir os dez indicadores, execute `sql/03_kpis.sql` no DW e compare com as medidas TMDL/PBIX no mesmo contexto de filtros. As consultas adicionais de montagem dos visuais foram preservadas em Auxiliares, fora da entrega principal.
 
-## 6. Revalidação no Marco 10
+## 6. Revalidações dos Marcos 10 e 11
 
-Em 21/11/2026, foram executadas 51 comparações numéricas entre o PostgreSQL atual e o PBIX de entrega, sem divergências na precisão de apresentação de duas casas. As 16 expressões DAX também correspondem ao TMDL. Foram incluídos os contextos Europe no crescimento de 2024 (172,10%) e Bikes na concentração (20,05%). O teste offline manteve os dados com PostgreSQL/Airflow parados. O registro completo do Marco 10 foi movido para Auxiliares. A coleta vigente é `docs/validacao.json`, com data e limites explícitos.
+Em 21/11/2026, foram executadas 51 comparações numéricas entre PostgreSQL e PBIX, sem divergências a duas casas. Em 22/11/2026, as mesmas 51 comparações foram reexecutadas com consultas novas ao banco e ao motor do PBIX de entrega: zero divergências; as 16 expressões DAX correspondem ao TMDL. Foram incluídos Europe no crescimento de 2024 (172,10%) e Bikes na concentração (20,05%).
+
+O Marco 11 abriu o PBIX em um novo processo Desktop com PostgreSQL/Airflow parados, preservando dados, medidas e bytes do arquivo. Na UI, Europe passou da página 4 para a 2, mostrando 172,10%; Limpar todos os filtros restaurou 38,18%. Drills de produto, território e tempo foram exercitados com retorno. Os textos laterais são estáticos, identificados como período completo sem filtros; não acompanham o recorte. O registro completo dos testes fica em Auxiliares. A coleta vigente no repositório é `validacao.json`, com data e limites explícitos.

@@ -1,7 +1,7 @@
 {
   "data_coleta": "2026-11-22",
   "fuso": "America/Sao_Paulo",
-  "fase": "validacao_tecnica_apos_correcao",
+  "fase": "validacao_final_marco11",
   "origem_dw": [
     [
       "dim_product",
@@ -326,12 +326,115 @@
     "movidos_rastreados": 15,
     "adicionados_essenciais": 3,
     "provisorios_marco10_movidos": 53,
-    "dados_logs_ativos_mantidos": true
+    "dados_logs_ativos_mantidos": true,
+    "provisorios_marco11_movidos": 46
   },
   "comandos_verificados": [
     "docker compose config --quiet",
     "docker compose exec -T airflow-scheduler airflow dags list-import-errors --output json",
-    "docker compose exec -T airflow-scheduler airflow dags trigger adventureworks_sales_dw --run-id marco11_validacao_20261122"
+    "docker compose exec -T airflow-scheduler airflow dags trigger adventureworks_sales_dw --run-id marco11_validacao_20261122",
+    "docker compose exec -T airflow-scheduler python /opt/airflow/logs/marco11/audit_runtime.py",
+    "docker compose exec -T airflow-scheduler python /opt/airflow/logs/marco11/test_validation.py antes",
+    "docker compose exec -T airflow-scheduler python /opt/airflow/logs/marco11/test_validation.py depois",
+    "docker compose exec -T airflow-scheduler python /opt/airflow/logs/marco11/test_incremental.py",
+    "PowerShell: logs/marco11/audit_powerbi.ps1 (ADOMD.NET instalado)",
+    "Python empacotado: logs/marco11/compare_metrics.py e audit_final.py",
+    "render_docx.py logs/marco11/artigo_revisado.docx --output_dir logs/marco11/render_artigo --emit_pdf",
+    "git diff --check",
+    "git ls-remote --heads origin main"
   ],
-  "testes_auxiliares": "Scripts e resultados completos em Auxiliares/AdventureWorks_Marco11_2026-11-22; nao integram o runtime entregue no GitHub."
+  "testes_auxiliares": "Scripts e resultados completos em Auxiliares/AdventureWorks_Marco11_2026-11-22; nao integram o runtime entregue no GitHub.",
+  "pbix_datamodel": {
+    "bytes": 2839514,
+    "sha256": "8853f3da2bd2064ab4e346899f5178f3757e2dd767d45ba683e55f08d0111eaa"
+  },
+  "pbip_componentes_inalterados": 95,
+  "dbml_catalogo": {
+    "colunas_iguais": 34,
+    "chaves_estrangeiras_iguais": 4
+  },
+  "artigo": {
+    "sha256": "9bc934df683a6bb67e867e84525ae70ef83ea42812ed2a0e5140288123da4501",
+    "paragrafos_tecnicos_alterados": [
+      48,
+      82
+    ],
+    "tabelas_nativas_preservadas": 3,
+    "imagens_preservadas": 3,
+    "planilhas_embutidas": 0,
+    "paginas_renderizadas": 9,
+    "paginas_revisadas_visualmente": 9,
+    "alteracoes_somente_tecnicas": true,
+    "acabamento_institucional_final": false
+  },
+  "interacoes_powerbi_atuais": {
+    "quatro_paginas_abertas": true,
+    "filtro_europe_sincronizado_paginas": [
+      4,
+      2
+    ],
+    "crescimento_europe_percentual": "172.10",
+    "limpar_filtros_restaurou_percentual": "38.18",
+    "drills_com_retorno": [
+      "categoria/subcategoria/produto",
+      "grupo/territorio",
+      "ano/trimestre"
+    ],
+    "navegador_lateral_acionado_paginas": [
+      4,
+      1
+    ],
+    "narrativa": "estatica da base completa, identificada no painel; nao muda com filtros/drill",
+    "pagina_inicial_e_todos_restaurados_em_memoria": true,
+    "limite": "nao exaustivo; mes e cada botao em cada pagina nao testados"
+  },
+  "seguranca": {
+    "segredos_locais_comparados_sem_exibir": 5,
+    "ocorrencias_arquivos_rastreados_e_historico": 0,
+    "blobs_historicos_examinados": 404,
+    "env_ignorado_e_nao_rastreado": true,
+    "limite": "busca dos valores locais atuais; nao e certificacao universal de ausencia de segredos"
+  },
+  "python": {
+    "fontes_analisados": [
+      "dags/adventureworks_sales_dw.py",
+      "scripts/configure_airflow_connection.py",
+      "scripts/prepare_adventureworks.py"
+    ],
+    "lambda_yield": 0,
+    "comentarios": 0
+  },
+  "prints_preservados": 17,
+  "agendamento_observado": {
+    "runs_agendados_herdados": 1,
+    "runs_manuais_herdados": 1,
+    "runs_manuais_novos": 1,
+    "disparos_regulares_em_dias_distintos_comprovados": false
+  },
+  "comandos_limite": "Executados nesses caminhos durante a coleta; os helpers e previas foram movidos para Auxiliares ao encerrar, fora do runtime. Apos a correcao, a fase antes nao reproduz o resultado antigo sem restaurar o SQL original preservado no backup.",
+  "ambiente": {
+    "airflow": "3.3.1",
+    "provider_postgres": "7.0.1",
+    "postgres": "16-alpine",
+    "desktop_powerbi": "2.159.883.0",
+    "docker_projeto": "unisales-etl",
+    "portas_publicadas_loopback": [
+      5433,
+      8080
+    ]
+  },
+  "git_inicial": {
+    "branch": "main",
+    "head_e_origin_main": "ff94df9a260ffdbd8d784ff785f3b57b6773479f",
+    "limpo": true,
+    "push_anterior_conferido": true
+  },
+  "pendencias": [
+    "UI/capturas DBeaver: nao localizado nas instalacoes consultadas; SQL foi executado pelo driver",
+    "disparos regulares do scheduler em dias diferentes",
+    "exportacao real dbdiagram.io e acabamento institucional posterior do DOCX",
+    "confirmacao de acesso do professor ao GitHub: consulta anonima retornou 404",
+    "revisao e ensaio OLAP/ETL do aluno, sem defesa completa preparada neste marco",
+    "interacoes/filtros Power BI nao exercitados exaustivamente"
+  ]
 }

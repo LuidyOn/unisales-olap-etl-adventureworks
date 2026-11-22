@@ -6,9 +6,9 @@ Entregue `dashboard_adventureworks.pbix`, com dados incorporados. Conforme a dec
 
 O PBIX contém seis tabelas em Importação, 121.317 itens, quatro relações ativas N:1 e 16 medidas, incluindo os dez KPIs. Quatro páginas mantêm Salesiano, fundos, logomarca e **O QUE OS DADOS MOSTRAM**, identificado como período completo sem filtros. Não há pizza/rosca.
 
-Preserve o `.pbip`, as pastas `.Report`/`.SemanticModel` e todos seus arquivos internos. O Marco 10 comparou as 81 partes de relatório do PBIX com o PBIP: JSONs equivalentes e recursos binários iguais, apesar de diferenças de serialização textual. As 16 expressões DAX no PBIX carregado são iguais ao TMDL. As seis partições leem as mesmas tabelas de `dw`.
+Preserve o `.pbip`, as pastas `.Report`/`.SemanticModel` e todos seus arquivos internos. No Marco 11, as 81 partes de relatório do PBIX foram novamente comparadas com o PBIP: JSONs equivalentes e recursos binários iguais, apesar de diferenças de serialização textual. As 16 expressões DAX no PBIX carregado são iguais ao TMDL. As seis partições leem as mesmas tabelas de `dw`.
 
-O PBIX **não foi atualizado nem salvo** no Marco 10. SHA-256: `8c5485f8923b35c928254469830630dcddb9c2a34c8ace6c94696492aa1c29dc`. O `DataModel` interno mantém 2.839.514 bytes e hash `8853f3da2bd2064ab4e346899f5178f3757e2dd767d45ba683e55f08d0111eaa`. A data da última carga nele continua histórica e não representa os novos runs locais.
+O PBIX **não foi atualizado nem salvo** nos Marcos 10/11. SHA-256: `8c5485f8923b35c928254469830630dcddb9c2a34c8ace6c94696492aa1c29dc`. O `DataModel` interno mantém 2.839.514 bytes e hash `8853f3da2bd2064ab4e346899f5178f3757e2dd767d45ba683e55f08d0111eaa`. A data da última carga nele continua histórica (26/10/2026) e não representa os novos runs locais. Em 22/11/2026, o arquivo foi aberto em novo processo Desktop enquanto os serviços deste projeto estavam parados; os visuais e consultas ao modelo incorporado funcionaram. Depois, os mesmos serviços foram retomados sem remover volumes.
 
 A fonte de edição é o próprio PBIP/TMDL/PBIR. Abra o PBIP no Desktop ou ajuste os arquivos de definição; as medidas ficam em `dashboard_adventureworks.SemanticModel/definition/tables/fact_sales.tmdl` e `etl_control.tmdl`. Nenhum componente interno depende de um gerador Python.
 
@@ -25,7 +25,9 @@ O gerador antigo, a lista DAX duplicada e o SQL auxiliar de conferência foram e
 
 O arquivo salvo abre na página 1 com filtros em Todos. Ano, grupo e tipo de cliente têm sincronização nas quatro páginas; categoria é local da página 3. O cartão KPI 07 fixa 2024 × 2023 e ignora o segmentador de ano; grupo e tipo continuam valendo. KPIs 08/09/10 usam o universo selecionado como denominador: um resultado filtrado difere do SQL sem filtros.
 
-O Marco 10 abriu as quatro páginas, aplicou Europe, navegou para outra página e observou KPI 07 em +172,10%. O botão Limpar todos os filtros, ativado por `Ctrl+Enter` após selecionado, restaurou Todos e +38,18%. Ele limpa segmentadores; uma seleção cruzada pode ser desfeita clicando novamente na barra. Foram testados avanço ano → trimestre e retorno trimestre → ano. Outras hierarquias e todos os botões laterais ainda precisam de conferência manual completa; configuração não comprova clique.
+Em 22/11/2026, as quatro páginas foram abertas. Europe aplicado na página 4 permaneceu na página 2 e mostrou KPI 07 em +172,10%. Limpar todos os filtros, ativado por `Ctrl+Enter` após selecionado, restaurou Todos e +38,18%. Foram testados categoria → subcategoria → produto, grupo → território e ano → trimestre, com retorno aos níveis iniciais. O navegador lateral foi acionado para as páginas 4 e 1; as demais foram acessadas pelas abas. A página 1 e Todos foram restaurados em memória, sem salvar.
+
+**O QUE OS DADOS MOSTRAM** é uma interpretação estática da base completa, com esse contexto identificado no texto. Ela não recalcula números quando um filtro ou drill muda os gráficos. Não alegue narrativa dinâmica. A limpeza atua nos segmentadores; seleções cruzadas e níveis de drill devem ser desfeitos no próprio visual. Todas as combinações de ano/grupo/tipo/categoria, o nível temporal de mês e cada botão em cada página não foram exercitados exaustivamente.
 
 As consultas DAX foram executadas no modelo em memória via ADOMD.NET já instalado com o Desktop. Comparações numéricas usam duas casas de apresentação; expressões também foram comparadas. A última coleta é identificada em `../docs/validacao.json`; testes do Marco 10 são históricos, não execuções novas.
 
