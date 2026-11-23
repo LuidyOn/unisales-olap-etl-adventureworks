@@ -1,0 +1,657 @@
+Registro textual das execuções de 23/11/2026 na pilha de teste isolada
+======================================================================
+
+Ambiente: clone novo da branch feat/marco18-finalizacao-olap-etl (commit b669fce), sem a pasta
+auxiliares/, projeto Docker próprio (aw-m18-port), banco e volumes novos, portas 5545 e 8182.
+Nada aqui vem do ambiente real do aluno. As saídas são do psql e dos logs das tasks, sem edição;
+horários dos logs em UTC (São Paulo = UTC-3). Os números das execuções seguem a ordem de início.
+
+
+----------------------------------------------------------------------
+Execução 1 — agendada, carga inicial (banco novo, sem marca)
+----------------------------------------------------------------------
+run_id: scheduled__2026-11-23T09:00:00+00:00
+estado: success
+início: 2026-11-23T22:51:15.201766+00:00
+fim:    2026-11-23T22:51:40.220222+00:00
+
+Antes: banco Adventureworks recém-carregado pelo instalador; schemas dw e stg inexistentes.
+
+Mensagens das tasks:
+  [prepare_staging] 2026-11-23T22:51:22 Script 01_create_dw.sql executado.
+  [prepare_staging] 2026-11-23T22:51:22 Script 02_create_staging.sql executado.
+  [extract_incremental] 2026-11-23T22:51:23 Watermark inexistente: comparando toda a origem com o DW.
+  [extract_incremental] 2026-11-23T22:51:24 121317 itens novos ou alterados extraídos para stg.sales_incremental.
+  [load_dimensions] 2026-11-23T22:51:25 dim_date: 1124 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:51:25 dim_product: 266 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:51:26 dim_customer: 19119 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:51:26 dim_territory: 10 linhas inseridas/atualizadas.
+  [load_fact_sales] 2026-11-23T22:51:37 fact_sales: 121317 linhas inseridas/atualizadas.
+  [validate_load] 2026-11-23T22:51:38 Validação 'itens da staging ausentes na fato': 0
+  [validate_load] 2026-11-23T22:51:38 Validação 'itens da staging com valores diferentes na fato': 0
+  [validate_load] 2026-11-23T22:51:38 Validação 'linhas da fato sem dimensao correspondente': 0
+  [validate_load] 2026-11-23T22:51:38 Validação 'sales_order_detail_id duplicado na fato': 0
+  [validate_load] 2026-11-23T22:51:38 Validação 'linhas da fato com calculo financeiro incoerente': 0
+  [validate_load] 2026-11-23T22:51:38 Carga validada. fact_sales possui 121317 registros.
+  [update_watermark] 2026-11-23T22:51:39 Watermark: antes = None | depois = 2025-09-11 11:15:07.497000
+
+Depois — sql/04_validation.sql:
+ registros_fact_sales
+----------------------
+               121317
+(1 row)
+
+      tabela      | registros
+------------------+-----------
+ dw.dim_date      |      1124
+ dw.dim_product   |       266
+ dw.dim_customer  |     19119
+ dw.dim_territory |        10
+(4 rows)
+
+ sem_dim_date | sem_dim_product | sem_dim_customer | sem_dim_territory
+--------------+-----------------+------------------+-------------------
+            0 |               0 |                0 |                 0
+(1 row)
+
+ sales_order_detail_id | ocorrencias
+-----------------------+-------------
+(0 rows)
+
+ primeira_data | ultima_data | dias_com_venda
+---------------+-------------+----------------
+ 2022-05-30    | 2025-06-29  |           1124
+(1 row)
+
+ linhas_com_calculo_incoerente
+-------------------------------
+                             0
+(1 row)
+
+      process_name       | last_successful_modified_at |        last_run_at         | last_rows_processed
+-------------------------+-----------------------------+----------------------------+---------------------
+ adventureworks_sales_dw | 2025-09-11 11:15:07.497     | 2026-11-23 22:51:39.713512 |              121317
+(1 row)
+
+ itens_origem | itens_dw
+--------------+----------
+       121317 |   121317
+(1 row)
+
+ itens_da_origem_ausentes_na_fato | itens_da_fato_sem_origem | itens_com_medidas_diferentes
+----------------------------------+--------------------------+------------------------------
+                                0 |                        0 |                            0
+(1 row)
+
+Depois — sql/03_kpis.sql:
+ receita_liquida_total
+-----------------------
+          109846381.39
+(1 row)
+
+ total_pedidos
+---------------
+         31465
+(1 row)
+
+ itens_vendidos
+----------------
+         274914
+(1 row)
+
+ ticket_medio_pedido
+---------------------
+             3491.07
+(1 row)
+
+ desconto_total
+----------------
+      527507.93
+(1 row)
+
+ clientes_distintos
+--------------------
+              19119
+(1 row)
+
+ ano  | meses_com_venda | receita_liquida | receita_ano_anterior | crescimento_pct
+------+-----------------+-----------------+----------------------+-----------------
+ 2022 |               8 |     14561051.59 |                      |
+ 2023 |              12 |     31604921.94 |          14561051.59 |
+ 2024 |              12 |     43671889.49 |          31604921.94 |           38.18
+ 2025 |               6 |     20008518.36 |          43671889.49 |
+(4 rows)
+
+  categoria  | receita_liquida | participacao_pct
+-------------+-----------------+------------------
+ Bikes       |     94651172.70 |            86.17
+ Components  |     11802593.29 |            10.74
+ Clothing    |      2120542.52 |             1.93
+ Accessories |      1272072.88 |             1.16
+(4 rows)
+
+   territorio   | pais |     grupo     | receita_liquida | participacao_pct
+----------------+------+---------------+-----------------+------------------
+ Southwest      | US   | North America |     24184609.60 |            22.02
+ Canada         | CA   | North America |     16355770.45 |            14.89
+ Northwest      | US   | North America |     16084942.55 |            14.64
+ Australia      | AU   | Pacific       |     10655335.96 |             9.70
+ Central        | US   | North America |      7909009.01 |             7.20
+ Southeast      | US   | North America |      7879655.07 |             7.17
+ United Kingdom | GB   | Europe        |      7670721.04 |             6.98
+ France         | FR   | Europe        |      7251555.65 |             6.60
+ Northeast      | US   | North America |      6939374.48 |             6.32
+ Germany        | DE   | Europe        |      4915407.59 |             4.47
+(10 rows)
+
+         produto         | categoria | receita_liquida | participacao_pct | participacao_acumulada_pct
+-------------------------+-----------+-----------------+------------------+----------------------------
+ Mountain-200 Black, 38  | Bikes     |      4400592.80 |             4.01 |                       4.01
+ Mountain-200 Black, 42  | Bikes     |      4009494.76 |             3.65 |                       7.66
+ Mountain-200 Silver, 38 | Bikes     |      3693678.03 |             3.36 |                      11.02
+ Mountain-200 Silver, 42 | Bikes     |      3438478.86 |             3.13 |                      14.15
+ Mountain-200 Silver, 46 | Bikes     |      3434256.94 |             3.13 |                      17.28
+(5 rows)
+
+
+----------------------------------------------------------------------
+Execução 2 — manual, sem alterações na origem
+----------------------------------------------------------------------
+run_id: manual__2026-11-23T22:53:21.536486+00:00
+estado: success
+início: 2026-11-23T22:53:22.057179+00:00
+fim:    2026-11-23T22:53:35.515880+00:00
+
+Antes: nenhuma alteração na origem.
+
+Mensagens das tasks:
+  [prepare_staging] 2026-11-23T22:53:24 Script 01_create_dw.sql executado.
+  [prepare_staging] 2026-11-23T22:53:24 Script 02_create_staging.sql executado.
+  [extract_incremental] 2026-11-23T22:53:26 Watermark atual: 2025-09-11 11:15:07.497000. Comparando com o DW os itens modificados depois de 2025-09-10 11:15:07.497000.
+  [extract_incremental] 2026-11-23T22:53:29 0 itens novos ou alterados extraídos para stg.sales_incremental.
+  [load_dimensions] 2026-11-23T22:53:30 dim_date: 0 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:53:30 dim_product: 0 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:53:30 dim_customer: 0 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:53:30 dim_territory: 0 linhas inseridas/atualizadas.
+  [load_fact_sales] 2026-11-23T22:53:31 fact_sales: 0 linhas inseridas/atualizadas.
+  [validate_load] 2026-11-23T22:53:32 Validação 'itens da staging ausentes na fato': 0
+  [validate_load] 2026-11-23T22:53:32 Validação 'itens da staging com valores diferentes na fato': 0
+  [validate_load] 2026-11-23T22:53:32 Validação 'linhas da fato sem dimensao correspondente': 0
+  [validate_load] 2026-11-23T22:53:32 Validação 'sales_order_detail_id duplicado na fato': 0
+  [validate_load] 2026-11-23T22:53:32 Validação 'linhas da fato com calculo financeiro incoerente': 0
+  [validate_load] 2026-11-23T22:53:32 Carga validada. fact_sales possui 121317 registros.
+  [update_watermark] 2026-11-23T22:53:34 Watermark: antes = 2025-09-11 11:15:07.497000 | depois = 2025-09-11 11:15:07.497000
+
+Depois: staging com 0 linhas; marca 2025-09-11 11:15:07.497 mantida; last_rows_processed = 0.
+
+
+----------------------------------------------------------------------
+Execução 3 — manual, um item alterado com data igual à marca
+----------------------------------------------------------------------
+run_id: manual__2026-11-23T22:54:30.435177+00:00
+estado: success
+início: 2026-11-23T22:54:30.602464+00:00
+fim:    2026-11-23T22:54:42.430119+00:00
+
+Antes (alteração feita na origem ou na fato):
+== origem e fato antes ==
+SELECT o.salesorderdetailid, o.orderqty AS qtd_origem, o.modifieddate AS data_item_origem, f.order_qty AS qtd_fato, f.net_amount, f.source_modified_at
+FROM sales.salesorderdetail o JOIN dw.fact_sales f ON f.sales_order_detail_id = o.salesorderdetailid
+WHERE o.salesorderdetailid = 10;
+ salesorderdetailid | qtd_origem |  data_item_origem   | qtd_fato | net_amount |   source_modified_at
+--------------------+------------+---------------------+----------+------------+-------------------------
+                 10 |          6 | 2022-05-30 00:00:00 |        6 |    34.2000 | 2025-09-11 11:15:07.497
+(1 row)
+== alteracao na origem: quantidade +1 e data do item igual a marca ==
+UPDATE sales.salesorderdetail
+SET orderqty = orderqty + 1, modifieddate = (SELECT last_successful_modified_at FROM dw.etl_control WHERE process_name = 'adventureworks_sales_dw')
+WHERE salesorderdetailid = 10
+RETURNING salesorderdetailid, orderqty, modifieddate;
+ salesorderdetailid | orderqty |      modifieddate
+--------------------+----------+-------------------------
+                 10 |        7 | 2025-09-11 11:15:07.497
+(1 row)
+
+Mensagens das tasks:
+  [prepare_staging] 2026-11-23T22:54:31 Script 01_create_dw.sql executado.
+  [prepare_staging] 2026-11-23T22:54:31 Script 02_create_staging.sql executado.
+  [extract_incremental] 2026-11-23T22:54:32 Watermark atual: 2025-09-11 11:15:07.497000. Comparando com o DW os itens modificados depois de 2025-09-10 11:15:07.497000.
+  [extract_incremental] 2026-11-23T22:54:36 1 itens novos ou alterados extraídos para stg.sales_incremental.
+  [load_dimensions] 2026-11-23T22:54:38 dim_date: 0 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:54:38 dim_product: 1 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:54:38 dim_customer: 1 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:54:38 dim_territory: 1 linhas inseridas/atualizadas.
+  [load_fact_sales] 2026-11-23T22:54:39 fact_sales: 1 linhas inseridas/atualizadas.
+  [validate_load] 2026-11-23T22:54:40 Validação 'itens da staging ausentes na fato': 0
+  [validate_load] 2026-11-23T22:54:40 Validação 'itens da staging com valores diferentes na fato': 0
+  [validate_load] 2026-11-23T22:54:40 Validação 'linhas da fato sem dimensao correspondente': 0
+  [validate_load] 2026-11-23T22:54:40 Validação 'sales_order_detail_id duplicado na fato': 0
+  [validate_load] 2026-11-23T22:54:40 Validação 'linhas da fato com calculo financeiro incoerente': 0
+  [validate_load] 2026-11-23T22:54:40 Carga validada. fact_sales possui 121317 registros.
+  [update_watermark] 2026-11-23T22:54:41 Watermark: antes = 2025-09-11 11:15:07.497000 | depois = 2025-09-11 11:15:07.497000
+
+Depois:
+== staging apos o run ==
+ sales_order_detail_id | sales_order_id | order_date |      product_name      | customer_type | territory_name | order_qty | unit_price |   source_modified_at
+-----------------------+----------------+------------+------------------------+---------------+----------------+-----------+------------+-------------------------
+                    10 |          43659 | 2022-05-30 | Mountain Bike Socks, M | Loja          | Southeast      |         7 |     5.7000 | 2025-09-11 11:15:07.497
+(1 row)
+
+== controle ==
+      process_name       | last_successful_modified_at | last_rows_processed
+-------------------------+-----------------------------+---------------------
+ adventureworks_sales_dw | 2025-09-11 11:15:07.497     |                   1
+(1 row)
+
+== reconciliacao origem x fato ==
+ ausentes_na_fato | sobrando_na_fato | medidas_diferentes
+------------------+------------------+--------------------
+                0 |                0 |                  0
+(1 row)
+
+ sales_order_detail_id | order_qty | gross_amount | net_amount |   source_modified_at
+-----------------------+-----------+--------------+------------+-------------------------
+                    10 |         7 |      39.9000 |    39.9000 | 2025-09-11 11:15:07.497
+(1 row)
+
+
+----------------------------------------------------------------------
+Execução 4 — manual, nome de um produto alterado (dimensão)
+----------------------------------------------------------------------
+run_id: manual__2026-11-23T22:55:06.212367+00:00
+estado: success
+início: 2026-11-23T22:55:06.591726+00:00
+fim:    2026-11-23T22:55:17.069108+00:00
+
+Antes (alteração feita na origem ou na fato):
+== dimensao e itens antes ==
+ product_key | product_id |           product_name           | category_name
+-------------+------------+----------------------------------+---------------
+          97 |        942 | ML Mountain Frame-W - Silver, 38 | Components
+(1 row)
+ itens_do_produto |       maior_data
+------------------+-------------------------
+                5 | 2025-09-11 11:15:07.497
+(1 row)
+== alteracao na origem: nome do produto e data nova ==
+ productid |                  name                  |        modifieddate
+-----------+----------------------------------------+----------------------------
+       942 | ML Mountain Frame-W - Silver, 38 (rev) | 2026-11-23 22:55:04.045349
+(1 row)
+
+Mensagens das tasks:
+  [prepare_staging] 2026-11-23T22:55:07 Script 01_create_dw.sql executado.
+  [prepare_staging] 2026-11-23T22:55:07 Script 02_create_staging.sql executado.
+  [extract_incremental] 2026-11-23T22:55:08 Watermark atual: 2025-09-11 11:15:07.497000. Comparando com o DW os itens modificados depois de 2025-09-10 11:15:07.497000.
+  [extract_incremental] 2026-11-23T22:55:11 5 itens novos ou alterados extraídos para stg.sales_incremental.
+  [load_dimensions] 2026-11-23T22:55:13 dim_date: 0 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:55:13 dim_product: 1 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:55:13 dim_customer: 5 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:55:13 dim_territory: 4 linhas inseridas/atualizadas.
+  [load_fact_sales] 2026-11-23T22:55:14 fact_sales: 5 linhas inseridas/atualizadas.
+  [validate_load] 2026-11-23T22:55:15 Validação 'itens da staging ausentes na fato': 0
+  [validate_load] 2026-11-23T22:55:15 Validação 'itens da staging com valores diferentes na fato': 0
+  [validate_load] 2026-11-23T22:55:15 Validação 'linhas da fato sem dimensao correspondente': 0
+  [validate_load] 2026-11-23T22:55:15 Validação 'sales_order_detail_id duplicado na fato': 0
+  [validate_load] 2026-11-23T22:55:15 Validação 'linhas da fato com calculo financeiro incoerente': 0
+  [validate_load] 2026-11-23T22:55:15 Carga validada. fact_sales possui 121317 registros.
+  [update_watermark] 2026-11-23T22:55:16 Watermark: antes = 2025-09-11 11:15:07.497000 | depois = 2026-11-23 22:55:04.045349
+
+Depois:
+== staging apos o run ==
+ sales_order_detail_id | sales_order_id | order_date |              product_name              | customer_type | territory_name | order_qty | unit_price |     source_modified_at
+-----------------------+----------------+------------+----------------------------------------+---------------+----------------+-----------+------------+----------------------------
+                 36460 |          51120 | 2024-05-29 | ML Mountain Frame-W - Silver, 38 (rev) | Loja          | United Kingdom |         1 |   218.4540 | 2026-11-23 22:55:04.045349
+                 39517 |          51711 | 2024-06-29 | ML Mountain Frame-W - Silver, 38 (rev) | Loja          | Northwest      |         1 |   218.4540 | 2026-11-23 22:55:04.045349
+                 40560 |          51758 | 2024-06-29 | ML Mountain Frame-W - Silver, 38 (rev) | Loja          | Southeast      |         3 |   218.4540 | 2026-11-23 22:55:04.045349
+                 41425 |          51799 | 2024-06-29 | ML Mountain Frame-W - Silver, 38 (rev) | Loja          | Southeast      |         1 |   218.4540 | 2026-11-23 22:55:04.045349
+                 42672 |          51856 | 2024-06-29 | ML Mountain Frame-W - Silver, 38 (rev) | Loja          | Southwest      |         1 |   218.4540 | 2026-11-23 22:55:04.045349
+(5 rows)
+
+== controle ==
+      process_name       | last_successful_modified_at | last_rows_processed
+-------------------------+-----------------------------+---------------------
+ adventureworks_sales_dw | 2026-11-23 22:55:04.045349  |                   5
+(1 row)
+
+== reconciliacao origem x fato ==
+ ausentes_na_fato | sobrando_na_fato | medidas_diferentes
+------------------+------------------+--------------------
+                0 |                0 |                  0
+(1 row)
+
+ product_key | product_id |              product_name              | category_name
+-------------+------------+----------------------------------------+---------------
+          97 |        942 | ML Mountain Frame-W - Silver, 38 (rev) | Components
+(1 row)
+
+ produtos
+----------
+      266
+(1 row)
+
+ itens_fato
+------------
+     121317
+(1 row)
+
+
+----------------------------------------------------------------------
+Execução 5 — manual, linha da fato adulterada de propósito (teste de falha)
+----------------------------------------------------------------------
+run_id: manual__2026-11-23T22:55:34.125726+00:00
+estado: failed
+início: 2026-11-23T22:55:34.643255+00:00
+fim:    2026-11-23T22:55:41.247259+00:00
+
+Antes (alteração feita na origem ou na fato):
+== fato antes ==
+ sales_order_detail_id | order_qty | unit_price | gross_amount | discount_amount | net_amount |   source_modified_at
+-----------------------+-----------+------------+--------------+-----------------+------------+-------------------------
+                     1 |         1 |  2024.9940 |    2024.9940 |          0.0000 |  2024.9940 | 2025-09-11 11:15:07.497
+(1 row)
+== adulteracao direta na fato (fora da janela de releitura) ==
+ sales_order_detail_id | gross_amount | discount_amount | net_amount
+-----------------------+--------------+-----------------+------------
+                     1 |    2024.9940 |          0.0000 |  2025.9940
+(1 row)
+
+Mensagens das tasks:
+  [prepare_staging] 2026-11-23T22:55:35 Script 01_create_dw.sql executado.
+  [prepare_staging] 2026-11-23T22:55:35 Script 02_create_staging.sql executado.
+  [extract_incremental] 2026-11-23T22:55:36 Watermark atual: 2026-11-23 22:55:04.045349. Comparando com o DW os itens modificados depois de 2026-11-22 22:55:04.045349.
+  [extract_incremental] 2026-11-23T22:55:36 0 itens novos ou alterados extraídos para stg.sales_incremental.
+  [load_dimensions] 2026-11-23T22:55:37 dim_date: 0 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:55:37 dim_product: 0 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:55:37 dim_customer: 0 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:55:37 dim_territory: 0 linhas inseridas/atualizadas.
+  [load_fact_sales] 2026-11-23T22:55:38 fact_sales: 0 linhas inseridas/atualizadas.
+  [validate_load] 2026-11-23T22:55:39 Validação 'itens da staging ausentes na fato': 0
+  [validate_load] 2026-11-23T22:55:39 Validação 'itens da staging com valores diferentes na fato': 0
+  [validate_load] 2026-11-23T22:55:39 Validação 'linhas da fato sem dimensao correspondente': 0
+  [validate_load] 2026-11-23T22:55:39 Validação 'sales_order_detail_id duplicado na fato': 0
+  [validate_load] 2026-11-23T22:55:39 Validação 'linhas da fato com calculo financeiro incoerente': 1
+  [update_watermark] (não executada)
+
+Depois:
+      process_name       | last_successful_modified_at | last_rows_processed
+-------------------------+-----------------------------+---------------------
+ adventureworks_sales_dw | 2026-11-23 22:55:04.045349  |                   5
+(1 row)
+
+(1 row)
+
+ linhas_com_calculo_incoerente
+-------------------------------
+                             1
+(1 row)
+
+      process_name       | last_successful_modified_at |        last_run_at         | last_rows_processed
+-------------------------+-----------------------------+----------------------------+---------------------
+ adventureworks_sales_dw | 2026-11-23 22:55:04.045349  | 2026-11-23 22:55:16.464136 |                   5
+(1 row)
+
+ itens_origem | itens_dw
+--------------+----------
+       121317 |   121317
+(1 row)
+
+ itens_da_origem_ausentes_na_fato | itens_da_fato_sem_origem | itens_com_medidas_diferentes
+----------------------------------+--------------------------+------------------------------
+                                0 |                        0 |                            0
+(1 row)
+
+
+----------------------------------------------------------------------
+Execução 6 — manual, recuperação com a marca zerada
+----------------------------------------------------------------------
+run_id: manual__2026-11-23T22:56:08.027980+00:00
+estado: success
+início: 2026-11-23T22:56:08.861693+00:00
+fim:    2026-11-23T22:56:19.435589+00:00
+
+Antes: comando de recuperação do README (marca zerada):
+UPDATE dw.etl_control SET last_successful_modified_at = NULL;  ->  UPDATE 1
+
+Mensagens das tasks:
+  [prepare_staging] 2026-11-23T22:56:09 Script 01_create_dw.sql executado.
+  [prepare_staging] 2026-11-23T22:56:09 Script 02_create_staging.sql executado.
+  [extract_incremental] 2026-11-23T22:56:10 Watermark inexistente: comparando toda a origem com o DW.
+  [extract_incremental] 2026-11-23T22:56:14 1 itens novos ou alterados extraídos para stg.sales_incremental.
+  [load_dimensions] 2026-11-23T22:56:15 dim_date: 0 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:56:15 dim_product: 1 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:56:15 dim_customer: 1 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:56:15 dim_territory: 1 linhas inseridas/atualizadas.
+  [load_fact_sales] 2026-11-23T22:56:16 fact_sales: 1 linhas inseridas/atualizadas.
+  [validate_load] 2026-11-23T22:56:17 Validação 'itens da staging ausentes na fato': 0
+  [validate_load] 2026-11-23T22:56:17 Validação 'itens da staging com valores diferentes na fato': 0
+  [validate_load] 2026-11-23T22:56:17 Validação 'linhas da fato sem dimensao correspondente': 0
+  [validate_load] 2026-11-23T22:56:17 Validação 'sales_order_detail_id duplicado na fato': 0
+  [validate_load] 2026-11-23T22:56:17 Validação 'linhas da fato com calculo financeiro incoerente': 0
+  [validate_load] 2026-11-23T22:56:17 Carga validada. fact_sales possui 121317 registros.
+  [update_watermark] 2026-11-23T22:56:19 Watermark: antes = None | depois = 2026-11-23 22:55:04.045349
+
+Depois:
+== staging apos o run ==
+ sales_order_detail_id | sales_order_id | order_date |      product_name      | customer_type | territory_name | order_qty | unit_price |   source_modified_at
+-----------------------+----------------+------------+------------------------+---------------+----------------+-----------+------------+-------------------------
+                     1 |          43659 | 2022-05-30 | Mountain-100 Black, 42 | Loja          | Southeast      |         1 |  2024.9940 | 2025-09-11 11:15:07.497
+(1 row)
+
+== controle ==
+      process_name       | last_successful_modified_at | last_rows_processed
+-------------------------+-----------------------------+---------------------
+ adventureworks_sales_dw | 2026-11-23 22:55:04.045349  |                   1
+(1 row)
+
+== reconciliacao origem x fato ==
+ ausentes_na_fato | sobrando_na_fato | medidas_diferentes
+------------------+------------------+--------------------
+                0 |                0 |                  0
+(1 row)
+
+ sales_order_detail_id | gross_amount | discount_amount | net_amount
+-----------------------+--------------+-----------------+------------
+                     1 |    2024.9940 |          0.0000 |  2024.9940
+(1 row)
+
+
+----------------------------------------------------------------------
+Execução 7 — manual, lote controlado de três itens
+----------------------------------------------------------------------
+run_id: manual__2026-11-23T22:56:45.042637+00:00
+estado: success
+início: 2026-11-23T22:56:46.063176+00:00
+fim:    2026-11-23T22:56:55.630707+00:00
+
+Antes (alteração feita na origem ou na fato):
+== origem e fato antes ==
+ salesorderdetailid | qtd_origem |  data_item_origem   | qtd_fato | net_amount |   source_modified_at
+--------------------+------------+---------------------+----------+------------+-------------------------
+             121315 |          1 | 2025-06-29 00:00:00 |        1 |    21.9800 | 2025-09-11 11:15:07.263
+             121316 |          1 | 2025-06-29 00:00:00 |        1 |   159.0000 | 2025-09-11 11:15:07.263
+             121317 |          1 | 2025-06-29 00:00:00 |        1 |     8.9900 | 2025-09-11 11:15:07.263
+(3 rows)
+== alteracao na origem: quantidade +1 e data nova em tres itens ==
+ salesorderdetailid | orderqty |        modifieddate
+--------------------+----------+----------------------------
+             121315 |        2 | 2026-11-23 22:56:42.294596
+             121316 |        2 | 2026-11-23 22:56:42.294596
+             121317 |        2 | 2026-11-23 22:56:42.294596
+(3 rows)
+
+Mensagens das tasks:
+  [prepare_staging] 2026-11-23T22:56:46 Script 01_create_dw.sql executado.
+  [prepare_staging] 2026-11-23T22:56:47 Script 02_create_staging.sql executado.
+  [extract_incremental] 2026-11-23T22:56:48 Watermark atual: 2026-11-23 22:55:04.045349. Comparando com o DW os itens modificados depois de 2026-11-22 22:55:04.045349.
+  [extract_incremental] 2026-11-23T22:56:48 3 itens novos ou alterados extraídos para stg.sales_incremental.
+  [load_dimensions] 2026-11-23T22:56:51 dim_date: 0 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:56:51 dim_product: 3 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:56:51 dim_customer: 1 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T22:56:51 dim_territory: 1 linhas inseridas/atualizadas.
+  [load_fact_sales] 2026-11-23T22:56:52 fact_sales: 3 linhas inseridas/atualizadas.
+  [validate_load] 2026-11-23T22:56:54 Validação 'itens da staging ausentes na fato': 0
+  [validate_load] 2026-11-23T22:56:54 Validação 'itens da staging com valores diferentes na fato': 0
+  [validate_load] 2026-11-23T22:56:54 Validação 'linhas da fato sem dimensao correspondente': 0
+  [validate_load] 2026-11-23T22:56:54 Validação 'sales_order_detail_id duplicado na fato': 0
+  [validate_load] 2026-11-23T22:56:54 Validação 'linhas da fato com calculo financeiro incoerente': 0
+  [validate_load] 2026-11-23T22:56:54 Carga validada. fact_sales possui 121317 registros.
+  [update_watermark] 2026-11-23T22:56:55 Watermark: antes = 2026-11-23 22:55:04.045349 | depois = 2026-11-23 22:56:42.294596
+
+Depois:
+== staging apos o run ==
+ sales_order_detail_id | sales_order_id | order_date |      product_name      | customer_type | territory_name | order_qty | unit_price |     source_modified_at
+-----------------------+----------------+------------+------------------------+---------------+----------------+-----------+------------+----------------------------
+                121315 |          75123 | 2025-06-29 | Fender Set - Mountain  | Pessoa        | Canada         |         2 |    21.9800 | 2026-11-23 22:56:42.294596
+                121316 |          75123 | 2025-06-29 | All-Purpose Bike Stand | Pessoa        | Canada         |         2 |   159.0000 | 2026-11-23 22:56:42.294596
+                121317 |          75123 | 2025-06-29 | AWC Logo Cap           | Pessoa        | Canada         |         2 |     8.9900 | 2026-11-23 22:56:42.294596
+(3 rows)
+
+== controle ==
+      process_name       | last_successful_modified_at | last_rows_processed
+-------------------------+-----------------------------+---------------------
+ adventureworks_sales_dw | 2026-11-23 22:56:42.294596  |                   3
+(1 row)
+
+== reconciliacao origem x fato ==
+ ausentes_na_fato | sobrando_na_fato | medidas_diferentes
+------------------+------------------+--------------------
+                0 |                0 |                  0
+(1 row)
+
+ sales_order_detail_id | order_qty | unit_price | gross_amount | net_amount |     source_modified_at
+-----------------------+-----------+------------+--------------+------------+----------------------------
+                121315 |         2 |    21.9800 |      43.9600 |    43.9600 | 2026-11-23 22:56:42.294596
+                121316 |         2 |   159.0000 |     318.0000 |   318.0000 | 2026-11-23 22:56:42.294596
+                121317 |         2 |     8.9900 |      17.9800 |    17.9800 | 2026-11-23 22:56:42.294596
+(3 rows)
+
+
+----------------------------------------------------------------------
+Execução 8 — manual, valores originais restaurados na origem
+----------------------------------------------------------------------
+run_id: manual__2026-11-23T23:19:33.389610+00:00
+estado: success
+início: 2026-11-23T23:19:33.557933+00:00
+fim:    2026-11-23T23:19:44.826771+00:00
+
+Antes (alteração feita na origem ou na fato):
+== origem antes da restauracao ==
+ salesorderdetailid | orderqty |        modifieddate
+--------------------+----------+----------------------------
+                 10 |        7 | 2025-09-11 11:15:07.497
+             121315 |        2 | 2026-11-23 22:56:42.294596
+             121316 |        2 | 2026-11-23 22:56:42.294596
+             121317 |        2 | 2026-11-23 22:56:42.294596
+(4 rows)
+ productid |                  name                  |        modifieddate
+-----------+----------------------------------------+----------------------------
+       942 | ML Mountain Frame-W - Silver, 38 (rev) | 2026-11-23 22:55:04.045349
+(1 row)
+== restauracao dos valores originais na origem, com data nova ==
+ salesorderdetailid | orderqty |        modifieddate
+--------------------+----------+----------------------------
+                 10 |        6 | 2026-11-23 23:19:22.372708
+             121315 |        1 | 2026-11-23 23:19:22.372708
+             121316 |        1 | 2026-11-23 23:19:22.372708
+             121317 |        1 | 2026-11-23 23:19:22.372708
+(4 rows)
+ productid |               name               |        modifieddate
+-----------+----------------------------------+----------------------------
+       942 | ML Mountain Frame-W - Silver, 38 | 2026-11-23 23:19:22.381005
+(1 row)
+
+Mensagens das tasks:
+  [prepare_staging] 2026-11-23T23:19:37 Script 01_create_dw.sql executado.
+  [prepare_staging] 2026-11-23T23:19:37 Script 02_create_staging.sql executado.
+  [extract_incremental] 2026-11-23T23:19:39 Watermark atual: 2026-11-23 22:56:42.294596. Comparando com o DW os itens modificados depois de 2026-11-22 22:56:42.294596.
+  [extract_incremental] 2026-11-23T23:19:39 9 itens novos ou alterados extraídos para stg.sales_incremental.
+  [load_dimensions] 2026-11-23T23:19:40 dim_date: 0 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T23:19:40 dim_product: 5 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T23:19:40 dim_customer: 7 linhas inseridas/atualizadas.
+  [load_dimensions] 2026-11-23T23:19:40 dim_territory: 5 linhas inseridas/atualizadas.
+  [load_fact_sales] 2026-11-23T23:19:41 fact_sales: 9 linhas inseridas/atualizadas.
+  [validate_load] 2026-11-23T23:19:42 Validação 'itens da staging ausentes na fato': 0
+  [validate_load] 2026-11-23T23:19:42 Validação 'itens da staging com valores diferentes na fato': 0
+  [validate_load] 2026-11-23T23:19:43 Validação 'linhas da fato sem dimensao correspondente': 0
+  [validate_load] 2026-11-23T23:19:43 Validação 'sales_order_detail_id duplicado na fato': 0
+  [validate_load] 2026-11-23T23:19:43 Validação 'linhas da fato com calculo financeiro incoerente': 0
+  [validate_load] 2026-11-23T23:19:43 Carga validada. fact_sales possui 121317 registros.
+  [update_watermark] 2026-11-23T23:19:44 Watermark: antes = 2026-11-23 22:56:42.294596 | depois = 2026-11-23 23:19:22.381005
+
+Depois:
+== staging apos o run ==
+ sales_order_detail_id | sales_order_id | order_date |           product_name           | customer_type | territory_name | order_qty | unit_price |     source_modified_at
+-----------------------+----------------+------------+----------------------------------+---------------+----------------+-----------+------------+----------------------------
+                    10 |          43659 | 2022-05-30 | Mountain Bike Socks, M           | Loja          | Southeast      |         6 |     5.7000 | 2026-11-23 23:19:22.372708
+                 36460 |          51120 | 2024-05-29 | ML Mountain Frame-W - Silver, 38 | Loja          | United Kingdom |         1 |   218.4540 | 2026-11-23 23:19:22.381005
+                 39517 |          51711 | 2024-06-29 | ML Mountain Frame-W - Silver, 38 | Loja          | Northwest      |         1 |   218.4540 | 2026-11-23 23:19:22.381005
+                 40560 |          51758 | 2024-06-29 | ML Mountain Frame-W - Silver, 38 | Loja          | Southeast      |         3 |   218.4540 | 2026-11-23 23:19:22.381005
+                 41425 |          51799 | 2024-06-29 | ML Mountain Frame-W - Silver, 38 | Loja          | Southeast      |         1 |   218.4540 | 2026-11-23 23:19:22.381005
+                 42672 |          51856 | 2024-06-29 | ML Mountain Frame-W - Silver, 38 | Loja          | Southwest      |         1 |   218.4540 | 2026-11-23 23:19:22.381005
+                121315 |          75123 | 2025-06-29 | Fender Set - Mountain            | Pessoa        | Canada         |         1 |    21.9800 | 2026-11-23 23:19:22.372708
+                121316 |          75123 | 2025-06-29 | All-Purpose Bike Stand           | Pessoa        | Canada         |         1 |   159.0000 | 2026-11-23 23:19:22.372708
+                121317 |          75123 | 2025-06-29 | AWC Logo Cap                     | Pessoa        | Canada         |         1 |     8.9900 | 2026-11-23 23:19:22.372708
+(9 rows)
+
+== controle ==
+      process_name       | last_successful_modified_at | last_rows_processed
+-------------------------+-----------------------------+---------------------
+ adventureworks_sales_dw | 2026-11-23 23:19:22.381005  |                   9
+(1 row)
+
+== reconciliacao origem x fato ==
+ ausentes_na_fato | sobrando_na_fato | medidas_diferentes
+------------------+------------------+--------------------
+                0 |                0 |                  0
+(1 row)
+
+Depois — sql/03_kpis.sql: saída idêntica, byte a byte, à da execução 1 (dez KPIs iguais).
+
+Depois — sql/04_validation.sql:
+ registros_fact_sales
+----------------------
+               121317
+(1 row)
+
+      tabela      | registros
+------------------+-----------
+ dw.dim_date      |      1124
+ dw.dim_product   |       266
+ dw.dim_customer  |     19119
+ dw.dim_territory |        10
+(4 rows)
+
+ sem_dim_date | sem_dim_product | sem_dim_customer | sem_dim_territory
+--------------+-----------------+------------------+-------------------
+            0 |               0 |                0 |                 0
+(1 row)
+
+ sales_order_detail_id | ocorrencias
+-----------------------+-------------
+(0 rows)
+
+ primeira_data | ultima_data | dias_com_venda
+---------------+-------------+----------------
+ 2022-05-30    | 2025-06-29  |           1124
+(1 row)
+
+ linhas_com_calculo_incoerente
+-------------------------------
+                             0
+(1 row)
+
+      process_name       | last_successful_modified_at |        last_run_at         | last_rows_processed
+-------------------------+-----------------------------+----------------------------+---------------------
+ adventureworks_sales_dw | 2026-11-23 23:19:22.381005  | 2026-11-23 23:19:44.609176 |                   9
+(1 row)
+
+ itens_origem | itens_dw
+--------------+----------
+       121317 |   121317
+(1 row)
+
+ itens_da_origem_ausentes_na_fato | itens_da_fato_sem_origem | itens_com_medidas_diferentes
+----------------------------------+--------------------------+------------------------------
+                                0 |                        0 |                            0
+(1 row)
