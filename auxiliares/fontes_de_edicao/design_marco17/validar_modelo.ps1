@@ -1,3 +1,5 @@
+﻿# Validador somente leitura do modelo aberto no Power BI Desktop (TOM + consultas DAX).
+# Salvo em UTF-8 com BOM: sem ele, o Windows PowerShell 5.1 le o arquivo como ANSI e corrompe os acentos das medidas.
 param(
     [Parameter(Mandatory=$true)][string]$RuntimeBin,
     [Parameter(Mandatory=$true)][int]$Port,
