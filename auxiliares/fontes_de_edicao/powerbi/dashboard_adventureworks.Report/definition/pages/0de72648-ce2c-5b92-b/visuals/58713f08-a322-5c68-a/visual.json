@@ -7,7 +7,7 @@
     "z": 0,
     "height": 70,
     "width": 1006,
-    "tabOrder": 5
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,7 @@
                     "value": "4. Territórios e clientes",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "18pt",
+                      "fontSize": "17pt",
                       "color": "#1B3C73"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "Onde está a receita e quem a gera?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "10.5pt",
                       "color": "#5B6675"
                     }
                   }
@@ -43,10 +43,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Gráficos: recorte atual · Texto lateral: base completa · Menu e limpar: Ctrl+clique",
+                    "value": "Gráficos: recorte atual  ·  Narrativa: análise da base completa",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
+                      "fontSize": "7.8pt",
                       "color": "#5B6675"
                     }
                   }

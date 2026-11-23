@@ -7,7 +7,7 @@
     "z": 0,
     "height": 262,
     "width": 370,
-    "tabOrder": 12
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -119,6 +119,26 @@
             }
           }
         }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "concatenateLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "65D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -155,7 +175,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% do recorte · Categoria → produto (↑/↓)'"
+                  "Value": "'% do contexto deste gráfico · ↑/↓ detalham'"
                 }
               }
             },
@@ -176,6 +196,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Participação de categoria, subcategoria ou produto na receita do conjunto de produtos selecionado. A soma das categorias visíveis é 100%; em drill por uma categoria, a seleção pode redefinir o universo. Use subir para retornar.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

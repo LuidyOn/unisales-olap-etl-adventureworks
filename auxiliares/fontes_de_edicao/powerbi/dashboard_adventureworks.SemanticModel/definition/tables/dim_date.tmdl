@@ -15,7 +15,7 @@ table dim_date
 	column full_date
 		dataType: dateTime
 		isKey
-		formatString: Short Date
+		formatString: dd/MM
 		lineageTag: a61a8188-9e0c-54f9-a26d-2ce02f3f7166
 		summarizeBy: none
 		sourceColumn: full_date
@@ -82,7 +82,7 @@ table dim_date
 
 		annotation SummarizationSetBy = Automatic
 
-	/// Primeiro dia de cada mês para eixo contínuo mensal, preservando o grão diário da dimensão.
+	/// Primeiro dia de cada mÃªs para eixo contÃ­nuo mensal, preservando o grÃ£o diÃ¡rio da dimensÃ£o.
 	column InicioMes = DATE ( YEAR ( [full_date] ), MONTH ( [full_date] ), 1 )
 		dataType: dateTime
 		formatString: mmm/yy

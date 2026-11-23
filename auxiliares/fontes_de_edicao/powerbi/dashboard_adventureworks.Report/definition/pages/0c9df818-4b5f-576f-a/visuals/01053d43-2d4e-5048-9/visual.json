@@ -7,7 +7,7 @@
     "z": 0,
     "height": 262,
     "width": 370,
-    "tabOrder": 13
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -180,6 +180,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Cinco produtos de maior receita no recorte atual, em US$. Os nomes e valores mudam com Ano, Grupo, Tipo e Categoria. Os cinco valores somados divididos pela receita do recorte resultam no KPI 10.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

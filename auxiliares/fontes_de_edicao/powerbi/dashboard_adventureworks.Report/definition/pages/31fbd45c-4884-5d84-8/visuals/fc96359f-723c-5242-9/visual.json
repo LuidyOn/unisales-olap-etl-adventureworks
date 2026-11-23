@@ -3,11 +3,11 @@
   "name": "fc96359f-723c-5242-9",
   "position": {
     "x": 1028,
-    "y": 94,
+    "y": 160,
     "z": 0,
-    "height": 604,
+    "height": 536,
     "width": 230,
-    "tabOrder": 11
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "O QUE OS DADOS MOSTRAM",
+                    "value": "US$ 109,85 milhões em 31.465 pedidos e 19.119 compradores.",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#1B3C73"
                     }
                   }
@@ -31,11 +31,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "BASE COMPLETA · sem filtros",
+                    "value": "",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9.5pt",
-                      "color": "#5B6675"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "3pt",
+                      "color": "#26384C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Em 2024, a receita foi de US$ 43,67 milhões; em 2023, US$ 31,60 milhões. São os dois anos completos.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#26384C"
                     }
                   }
                 ]
@@ -46,56 +58,8 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "3pt",
-                      "color": "#1F2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "US$ 109,85 milhões em 31.465 pedidos de 19.119 compradores, de 30/05/2022 a 29/06/2025.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
-                      "color": "#1F2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "3pt",
-                      "color": "#1F2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "2024 é o maior ano completo: US$ 43,67 milhões, ante US$ 31,60 milhões em 2023.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
-                      "color": "#1F2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "3pt",
-                      "color": "#1F2933"
+                      "fontSize": "4pt",
+                      "color": "#26384C"
                     }
                   }
                 ]
@@ -106,7 +70,7 @@
                     "value": "O QUE ISSO SUGERE",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "10pt",
+                      "fontSize": "9.5pt",
                       "color": "#1B3C73"
                     }
                   }
@@ -115,11 +79,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Acompanhar escala e evolução, comparando períodos com a mesma cobertura.",
+                    "value": "Compare períodos com a mesma cobertura antes de interpretar a tendência.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
-                      "color": "#1F2933"
+                      "fontSize": "11pt",
+                      "color": "#26384C"
                     }
                   }
                 ]
@@ -130,8 +94,8 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "3pt",
-                      "color": "#1F2933"
+                      "fontSize": "4pt",
+                      "color": "#26384C"
                     }
                   }
                 ]
@@ -139,10 +103,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "ATENÇÃO",
+                    "value": "ATENÇÃO AO ESCOPO",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "10pt",
+                      "fontSize": "9.5pt",
                       "color": "#1B3C73"
                     }
                   }
@@ -151,11 +115,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "2022 e 2025 são parciais. Junho/2025 encerra a base: sua queda exige cautela, sem provar a causa. Receita não é lucro; não há custos no DW.",
+                    "value": "2022 e 2025 são parciais. A base termina em junho/2025; a queda no fim não prova uma causa. Receita não é lucro.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
-                      "color": "#1F2933"
+                      "fontSize": "11pt",
+                      "color": "#26384C"
                     }
                   }
                 ]
@@ -166,8 +130,8 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "3pt",
-                      "color": "#1F2933"
+                      "fontSize": "4pt",
+                      "color": "#26384C"
                     }
                   }
                 ]
@@ -178,7 +142,7 @@
                     "value": "COMO EXPLORAR",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "10pt",
+                      "fontSize": "9.5pt",
                       "color": "#1B3C73"
                     }
                   }
@@ -187,11 +151,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Filtros gerais alteram os gráficos; o drill detalha só o visual. ↓ desce a trimestre e mês; ↑ retorna.",
+                    "value": "Dias de um mês: botão direito no ponto → Fazer drill down. Voltar: ↑ no topo do gráfico. O drill altera só a linha; clicar sem drill filtra os cartões.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
-                      "color": "#1F2933"
+                      "fontSize": "10pt",
+                      "color": "#26384C"
                     }
                   }
                 ]

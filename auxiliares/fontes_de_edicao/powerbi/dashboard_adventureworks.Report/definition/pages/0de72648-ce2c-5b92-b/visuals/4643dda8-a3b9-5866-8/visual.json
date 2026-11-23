@@ -7,7 +7,7 @@
     "z": 0,
     "height": 308,
     "width": 370,
-    "tabOrder": 7
+    "tabOrder": 3
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -180,7 +180,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% do recorte · Grupo → território (↑/↓)'"
+                  "Value": "'% do contexto deste gráfico · ↑/↓ detalham'"
                 }
               }
             },
@@ -201,6 +201,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Distribuição da receita entre os territórios selecionados. Grupo muda o denominador: em Europe, os territórios europeus somam 100%. Use subir para ver grupos e próximo nível para voltar aos territórios.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

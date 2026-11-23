@@ -3,11 +3,11 @@
   "name": "b4560f88-7a1c-5cf6-a",
   "position": {
     "x": 24,
-    "y": 280,
+    "y": 152,
     "z": 0,
     "height": 56,
     "width": 200,
-    "tabOrder": 1
+    "tabOrder": 7
   },
   "visual": {
     "visualType": "slicer",
@@ -51,6 +51,19 @@
       "general": [
         {
           "properties": {}
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
         }
       ]
     },

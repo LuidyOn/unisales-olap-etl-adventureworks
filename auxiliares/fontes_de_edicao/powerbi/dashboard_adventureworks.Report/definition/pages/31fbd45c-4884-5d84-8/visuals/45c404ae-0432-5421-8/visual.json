@@ -7,7 +7,7 @@
     "z": 0,
     "height": 190,
     "width": 752,
-    "tabOrder": 14
+    "tabOrder": 17
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -280,6 +280,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Receita anual em US$. 2022 e 2025 são anos parciais e não devem ser comparados diretamente aos anos completos. Use os controles do cabeçalho para detalhar trimestre e mês ou retornar ao ano.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

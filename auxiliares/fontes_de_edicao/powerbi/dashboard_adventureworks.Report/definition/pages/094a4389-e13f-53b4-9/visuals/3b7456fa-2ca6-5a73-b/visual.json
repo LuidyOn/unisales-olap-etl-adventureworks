@@ -130,6 +130,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "concatenateLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -196,7 +203,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pedidos por ano · ↓ detalhar'"
+                  "Value": "'Pedidos no período'"
                 }
               }
             }
@@ -249,7 +256,80 @@
             }
           }
         }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6da3dc8efef4a260e33c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "year"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "894d086bc79d9f857ac1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "quarter"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b41004b43692ba3ba541",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "NomeMes"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8ab0794f03fb7c81095c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_sales"
+              }
+            },
+            "Property": "Total de Pedidos"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

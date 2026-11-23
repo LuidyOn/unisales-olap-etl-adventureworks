@@ -3,11 +3,11 @@
   "name": "25288412-8800-56fd-8",
   "position": {
     "x": 24,
-    "y": 256,
+    "y": 128,
     "z": 0,
     "height": 22,
     "width": 200,
-    "tabOrder": 14
+    "tabOrder": 7
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "FILTROS DE TODAS AS PÁGINAS",
+                    "value": "FILTROS · TODAS AS PÁGINAS",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",
-                      "color": "#5b6675"
+                      "color": "#53667E"
                     }
                   }
                 ]

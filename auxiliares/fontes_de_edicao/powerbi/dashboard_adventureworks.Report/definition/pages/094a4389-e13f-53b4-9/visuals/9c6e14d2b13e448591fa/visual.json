@@ -7,7 +7,7 @@
     "z": 0,
     "height": 150,
     "width": 370,
-    "tabOrder": 14
+    "tabOrder": 17
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -147,6 +147,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "concatenateLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -233,7 +240,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ticket por ano · US$/pedido · ↓ detalhar'"
+                  "Value": "'Ticket · US$ por pedido'"
                 }
               }
             }
@@ -286,7 +293,80 @@
             }
           }
         }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d323ea3cca5fc9fefa29",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "year"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0cf914dcc867c227e695",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "quarter"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "27f1fd51e70b4893cd8f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "NomeMes"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "40055d7151276c686e4a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_sales"
+              }
+            },
+            "Property": "Ticket Médio"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

@@ -7,7 +7,7 @@
     "z": 0,
     "height": 146,
     "width": 370,
-    "tabOrder": 8
+    "tabOrder": 4
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -133,6 +133,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Receita líquida de compradores do tipo Loja e Pessoa no recorte atual, em US$. O gráfico compara faturamento, não lucro ou quantidade de clientes.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

@@ -7,7 +7,7 @@
     "z": 0,
     "height": 318,
     "width": 752,
-    "tabOrder": 12
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "lineChart",
@@ -29,6 +29,21 @@
               "queryRef": "dim_date.InicioMes",
               "active": true,
               "displayName": "Mês"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "full_date"
+                }
+              },
+              "queryRef": "dim_date.full_date",
+              "active": false,
+              "displayName": "Dia"
             }
           ]
         },
@@ -93,6 +108,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "concatenateLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -120,6 +142,33 @@
                   "Value": "10D"
                 }
               }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
             }
           }
         }
@@ -138,8 +187,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Receita líquida mensal · período completo na tela (US$)'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sales"
+                    }
+                  },
+                  "Property": "Título da Série Temporal"
                 }
               }
             }
@@ -159,7 +213,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mai/2022 e jun/2025 são meses de borda; investigue a cobertura antes de comparar.'"
+                  "Value": "'Dias: botão direito no ponto → Fazer drill down. ↑ retorna. Só dias com venda.'"
                 }
               }
             },
@@ -179,7 +233,20 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Evolução mensal da receita líquida em US$. Eixo contínuo de maio de 2022 a junho de 2025, sem rolagem. Maio de 2022 e junho de 2025 têm cobertura de borda; não se infere causa para a variação.'"
+                  "Value": "'Receita mensal em US$, por mês e ano. Botão direito no ponto e Fazer drill down abre as datas reais daquele mês. Seta para cima retorna preservando filtros externos. O título identifica o período. Clique normal seleciona o ponto e filtra cartões; clique novamente para limpar. Maio/2022 e junho/2025 são meses de borda.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -187,5 +254,51 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0f36d4a573fd2a68e6c1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "InicioMes"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e67c65531992b0644039",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_sales"
+              }
+            },
+            "Property": "Receita Líquida"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fcbc2c2a8bbbe6bd7e83",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "full_date"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

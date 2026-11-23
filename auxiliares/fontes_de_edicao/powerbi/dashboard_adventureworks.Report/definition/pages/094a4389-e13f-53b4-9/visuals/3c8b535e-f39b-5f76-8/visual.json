@@ -3,11 +3,11 @@
   "name": "3c8b535e-f39b-5f76-8",
   "position": {
     "x": 24,
-    "y": 594,
+    "y": 70,
     "z": 0,
-    "height": 62,
+    "height": 54,
     "width": 200,
-    "tabOrder": 15
+    "tabOrder": 2
   },
   "visual": {
     "visualType": "card",
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             }
@@ -62,14 +62,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Carga incorporada (UTC)'"
+                  "Value": "'Dados incorporados · UTC'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             }
@@ -83,6 +83,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'Horário UTC da última carga incorporada ao PBIX, não uma consulta ao servidor em tempo real.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }

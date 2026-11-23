@@ -3,11 +3,11 @@
   "name": "105fb3f6-38f7-52d3-b",
   "position": {
     "x": 24,
-    "y": 340,
+    "y": 210,
     "z": 0,
     "height": 56,
     "width": 200,
-    "tabOrder": 2
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "slicer",
@@ -51,6 +51,19 @@
       "general": [
         {
           "properties": {}
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
         }
       ]
     },

@@ -3,11 +3,11 @@
   "name": "459b1a24-9d6d-5d97-b",
   "position": {
     "x": 24,
-    "y": 96,
+    "y": 476,
     "z": 0,
     "height": 148,
     "width": 200,
-    "tabOrder": 0
+    "tabOrder": 16
   },
   "visual": {
     "visualType": "pageNavigator",
@@ -44,7 +44,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#F3F6FB'"
                     }
                   }
                 }
@@ -265,7 +265,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Navegação entre as quatro páginas. No Power BI Desktop, mantenha Ctrl pressionado ao clicar na página desejada.'"
+                  "Value": "'No modo de edição do Power BI Desktop: Ctrl + clique para navegar. Na leitura: clique simples. Com teclado: selecione o destino e use Ctrl + Enter.'"
                 }
               }
             }

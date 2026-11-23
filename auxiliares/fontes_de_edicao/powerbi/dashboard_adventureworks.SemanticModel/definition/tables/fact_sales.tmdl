@@ -125,6 +125,18 @@ table fact_sales
 		displayFolder: 2. Apoio
 		lineageTag: 0334990f-b556-5f60-966c-4d274bdcc8b9
 
+	measure 'Título da Série Temporal' =
+			VAR Diario = ISFILTERED ( dim_date[InicioMes] )
+			VAR Inicio = MIN ( dim_date[full_date] )
+			VAR Fim = MAX ( dim_date[full_date] )
+			RETURN
+			    IF ( Diario,
+			        "Receita diária · " & FORMAT ( Inicio, "mmm/yyyy", "pt-BR" ) & " (US$)",
+			        "Receita mensal · " & FORMAT ( Inicio, "mmm/yyyy", "pt-BR" ) & " a " & FORMAT ( Fim, "mmm/yyyy", "pt-BR" ) & " (US$)"
+			    )
+		displayFolder: 3. Navegação
+		lineageTag: b43deee8-47bc-4b4a-b84b-34d2f7db1616
+
 	column sales_order_detail_id
 		dataType: int64
 		isHidden
