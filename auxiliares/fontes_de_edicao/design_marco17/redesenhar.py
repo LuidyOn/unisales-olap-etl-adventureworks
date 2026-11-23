@@ -107,9 +107,8 @@ def background(index):
     rect(232, 12, 1356, 96, '#FFFFFF', 12)
     rect(240, 26, 4, 64, RED, 2)
     rect(24, 96, 180, 1, '#DCE4EF')
-    rect(24, 540, 180, 1, '#DCE4EF')
-    rect(24, 756, 180, 80, '#FFF0DC', 8)
-    rect(24, 842, 180, 1, '#DCE4EF')
+    rect(24, 532, 180, 1, '#DCE4EF')
+    rect(24, 704, 180, 132, '#FFF0DC', 8)
     rect(1256, 128, 320, 748, '#FFFFFF', 12)
     rect(1256, 128, 320, 280, NAVY, 12)
     rect(1256, 388, 320, 20, NAVY)
@@ -179,38 +178,41 @@ def run(args):
             elif typ == 'slicer':
                 ref = next(iter(v['visual']['query']['queryState'].values()))['projections'][0]['queryRef']
                 yy = {'dim_date.year': 148, 'dim_territory.territory_group': 224, 'dim_customer.customer_type': 300, 'dim_product.category_name': 408}[ref]
-                pos(v, 24, yy, 180, 66)
-                props(v, 'header', textSize=lit(12), fontColor=color(INK))
+                pos(v, 16, yy, 196, 66)
+                props(v, 'header', textSize=lit(11), fontColor=color(INK))
                 props(v, 'items', textSize=lit(12), fontColor=color(MUTED))
                 props(v, 'selection', singleSelect=lit(False), selectAllCheckboxEnabled=lit(True), multiSelectCtrl=lit(False))
             elif typ == 'pageNavigator':
-                pos(v, 24, 582, 180, 160)
+                pos(v, 16, 560, 196, 128)
                 for bucket in ['text', 'fill', 'accentBar']:
                     for entry in v['visual'].get('objects', {}).get(bucket, []):
                         pp = entry['properties']
-                        if bucket == 'text': pp['fontSize'] = lit(10)
+                        if bucket == 'text':
+                            pp['fontSize'] = lit(11)
+                            pp['leftMargin'] = lit(6)
+                            pp['rightMargin'] = lit(6)
                         if bucket == 'fill' and entry.get('selector', {}).get('id') == 'selected': pp['fillColor'] = color(BLUE)
             elif typ == 'actionButton': pos(v, 24, 488, 180, 40)
             elif typ == 'card' and p['x'] == 24:
-                card(v, 20, 846, 188, 42, 'Dados incorporados · UTC', 10, MUTED)
-                container(v, 'title', fontSize=lit(8), show=lit(False))
+                card(v, 20, 836, 188, 52, 'Dados incorporados · UTC', 10, MUTED)
+                container(v, 'title', fontSize=lit(8), show=lit(True))
                 container(v, 'padding', top=lit(2), bottom=lit(2), left=lit(4), right=lit(4))
             elif typ == 'textbox':
                 x, y = p['x'], p['y']
                 if x == 262:
                     names = ['Visão executiva', 'Evolução das vendas', 'Produtos e categorias', 'Territórios e clientes']
                     questions = ['O tamanho do negócio, o ritmo das vendas e a cobertura da base.', 'Como receita, pedidos e ticket se relacionam entre 2023 e 2024?', 'A concentração de uma categoria é diferente da concentração de produtos.', 'Onde a receita se concentra e qual perfil de cliente responde por ela?']
-                    text(v, 260, 22, 1250, 78, [(f'ADVENTUREWORKS  /  {i+1:02d}', 9, MUTED, True), (names[i], 27, NAVY, True), (questions[i], 12, MUTED, False)])
+                    text(v, 260, 14, 1250, 92, [(f'ADVENTUREWORKS  /  {i+1:02d}', 9, MUTED, True), (names[i], 25, NAVY, True), (questions[i], 11, MUTED, False)])
                 elif x == 1028 and y == 96:
                     text(v, 1280, 150, 272, 58, [('O QUE OS DADOS MOSTRAM', 12, '#FFFFFF', True), ('Base completa · texto de referência', 10, '#BDCCE4', False)])
                 elif x == 1028 and y == 160:
                     headlines = ['A comparação segura está nos anos completos.', 'Mais receita.\nMenor valor por pedido.', 'Bikes concentra a receita do portfólio.', '3,32% dos clientes.\n73,27% da receita.']
                     text(v, 1280, 238, 272, 154, [(headlines[i], 23, '#FFFFFF', True)])
                 elif x == 32:
-                    text(v, 34, 764, 160, 68, [('Botões laterais', 10, '#8C541B', True), ('Desktop (edição): Ctrl + clique. Na leitura: clique simples.', 10, '#8C541B', False), ('Abas inferiores: clique simples.', 9, '#8C541B', False)])
+                    text(v, 30, 706, 168, 128, [('Botões laterais', 10, '#8C541B', True), ('No Power BI Desktop (edição), use Ctrl + clique para navegar; na leitura, clique normalmente.', 9.5, '#8C541B', False), ('Abas: clique simples.', 9, '#8C541B', False)])
                 elif y == 128: text(v, 24, 116, 180, 22, [('Filtrar a análise', 12, NAVY, True)])
                 elif y == 328: text(v, 24, 380, 180, 24, [('Categoria · filtro local', 11, MUTED, True)])
-                elif y == 454: text(v, 24, 552, 180, 22, [('Capítulos do relatório', 11, NAVY, True)])
+                elif y == 454: text(v, 24, 536, 180, 24, [('Capítulos do relatório', 11, NAVY, True)])
                 elif y == 700: text(v, 240, 882, 992, 16, [('AdventureWorks · US$ · modelo Import · dados incorporados', 8, MUTED, False)])
             if typ in ['clusteredBarChart', 'clusteredColumnChart', 'lineChart']:
                 props(v, 'categoryAxis', fontSize=lit(12), showAxisTitle=lit(False))
@@ -238,7 +240,7 @@ def run(args):
             annual = get('45c404ae-0432-5421-8'); pos(annual, 240, 680, 992, 196)
             title(annual, 'Cobertura anual · compare 2024 com 2023', 'Meses na base: 2022 = 8 · 2023/2024 = 12 · 2025 = 6. ↑/↓: ano, trimestre e mês.')
             add_text('context', 240, 282, 992, 30, [('Resultados no recorte atual  /  filtros sincronizados nos quatro capítulos', 12, MUTED, False)])
-            add_text('endnote', 240, 640, 992, 32, [('Jun/2025: US$ 47,49 mil até dia 29; só Pessoa, Clothing e Accessories. A série mantém o ponto mensal.', 11, MUTED, False)])
+            add_text('endnote', 240, 640, 992, 32, [('Base completa · Jun/2025: US$ 47,49 mil até dia 29; só Pessoa, Clothing e Accessories. A série mantém o ponto mensal.', 11, MUTED, False)])
             evidence = '2023: US$ 31,60 Mi.\n2024: US$ 43,67 Mi.\nAmbos têm 12 meses na base.'
             caution = '2022 tem 8 meses; 2025 tem 6. Junho/2025 não tem vendas de Bikes, Components ou Loja. A base não demonstra o motivo.'
             helptext = 'Clique comum seleciona e filtra. Clique de novo desfaz a seleção. O drill detalha apenas a série.'
@@ -288,26 +290,26 @@ def run(args):
             # As participações e os compradores substituem a comparação redundante de receita absoluta.
             vis.remove(get('e1dbcc33-c493-5438-a'))
             for label, x, width, dark in [('Loja', 240, 480, True), ('Pessoa', 744, 488, False)]:
-                add_text(label + '_heading', x + 20, 142, width - 40, 30, [(label, 18, '#FFFFFF' if dark else NAVY, True)])
+                add_text(label + '_heading', x + 20, 136, width - 40, 42, [(label, 18, '#FFFFFF' if dark else NAVY, True)])
                 c = add_card(label + '_buyers', 'Clientes ' + label + ' no Recorte')
                 card(c, x + 4, 178, 232, 114, 'Clientes compradores', 38, '#FFFFFF' if dark else BLUE)
                 share = add_card(label + '_share', 'Receita ' + label + ' no Recorte (%)')
                 card(share, x + 244, 178, width - 248, 114, 'Da receita do recorte', 38, '#FFFFFF' if dark else BLUE, 0, 2)
-            add_text('context', 240, 316, 992, 28, [('Comparação de perfis no recorte atual · compradores distintos e participação na receita', 12, MUTED, False)])
+            add_text('context', 240, 316, 992, 28, [('Perfis no recorte atual · Grupo North America ≠ território Southwest', 12, MUTED, False)])
             rank = get('4643dda8-a3b9-5866-8'); pos(rank, 240, 352, 480, 524)
-            title(rank, 'KPI 09 · Participação por território (%)', '↑ reúne por grupo · botão direito no grupo → drill down')
+            title(rank, 'KPI 09 · Participação geográfica (%)', 'Percentual do nível · ↑ grupo · botão direito: drill')
             props(rank, 'categoryAxis', fontSize=lit(12), maxMarginFactor=lit(46))
             customers = get('aea774b2-146b-511a-9'); pos(customers, 744, 352, 488, 144)
             title(customers, 'Compradores e ticket por pedido', '')
             props(customers, 'grid', rowPadding=lit(1))
+            props(customers, 'total', totals=lit(False))
             table = get('095433d5-4ef1-57ee-b'); pos(table, 744, 520, 488, 356)
-            title(table, 'Evidência por território · US$', '')
+            title(table, 'Evidência por território · US$', 'Recorte externo · independente do drill do gráfico')
             props(table, 'grid', rowPadding=lit(1))
             projs = table['visual']['query']['queryState']['Values']['projections']
             projs[:] = [p for p in projs if p['queryRef'] != 'fact_sales.Ticket Médio']
             for p in projs:
                 if 'Participação' in p['queryRef']: p['displayName'] = '% recorte'
-            add_text('geography', 744, 498, 488, 22, [('Grupo North America ≠ território Southwest', 11, MUTED, True)])
             evidence = 'Loja: 635 compradores; 73,27% da receita.\nPessoa: 18.484; 26,73%.\nNorth America: 72,24% (grupo).'
             caution = 'Southwest lidera os territórios: 22,02%. Receita não é lucro; a base não mede potencial de mercado ou retenção.'
             helptext = 'Investigar a composição dos pedidos é uma pergunta de análise, não uma conclusão causal.'
@@ -352,14 +354,20 @@ def run(args):
     remove = 'Report/definition/pages/' + PIDS[3] + '/visuals/e1dbcc33-c493-5438-a/visual.json'
     removed_source = REPORT / remove.removeprefix('Report/')
     if removed_source.exists(): removed_source.unlink(); removed_source.parent.rmdir()
-    for name, data in replacements.items():
-        p = REPORT / name.removeprefix('Report/'); p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(data)
     with zipfile.ZipFile(args.candidate) as candidate:
         with zipfile.ZipFile(args.output, 'w', compression=zipfile.ZIP_DEFLATED) as out:
             for item in candidate.infolist():
                 if item.filename == remove or item.filename == 'SecurityBindings': continue
+                if item.filename.startswith('Report/definition/pages/') and item.filename.endswith('/visual.json') and item.filename not in replacements:
+                    continue
                 out.writestr(item.filename, replacements.pop(item.filename, candidate.read(item.filename)))
             for name, data in replacements.items(): out.writestr(name, data)
+    from sincronizar_fontes import synchronize
+    with zipfile.ZipFile(args.output) as produced:
+        assert produced.testzip() is None
+        report_files = {name.removeprefix('Report/'): produced.read(name)
+            for name in produced.namelist() if name.startswith('Report/') and not name.endswith('/')}
+    synchronize(REPORT, report_files, ('definition/', 'StaticResources/'))
     print('Candidato criado; abertura, salvamento e homologação Desktop ainda obrigatórios:', args.output)
 
 

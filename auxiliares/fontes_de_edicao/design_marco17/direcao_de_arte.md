@@ -6,7 +6,7 @@ Canvas 1600 × 900, mesma proporção 16:9 do original. Margens de 24 px; sideba
 
 Paleta derivada da marca: azul #2857A4, vermelho #ED3239; navy #142F56 para destaque; texto #20334B; secundário #52657D; superfícies #F5F7FB, #EAF0F9 e branco. Laranja #FFF0DC exclusivamente na orientação de navegação. Cor nunca substitui rótulos, sinais ou unidades.
 
-Tipografia: Segoe UI e Segoe UI Semibold, disponíveis no Windows. Títulos 28 pt, descobertas 22–24 pt, métricas dominantes 42–48 pt, métricas secundárias 28–34 pt, texto 12–14 pt, eixos e tabelas 11–12 pt. Revisar o tamanho aparente no Desktop em Ajustar à página.
+Tipografia planejada: Segoe UI e Segoe UI Semibold, disponíveis no Windows. Títulos 28 pt, descobertas 22–24 pt, métricas dominantes 42–48 pt, métricas secundárias 28–34 pt, texto 12–14 pt, eixos e tabelas 11–12 pt. Na revisão real em Ajustar à página, os títulos ficaram em 25 pt, os cartões de perfis em 38 pt, os cabeçalhos dos filtros em 11 pt e a navegação em 11 pt. Os filtros foram ampliados para 196 px. Contagens usam valores exatos; tabelas usam 11 pt e eixos 12 pt.
 
 Componentes: KPI dominante em navy, KPI secundário sem moldura pesada, gráfico com título interpretativo e escala explícita, tabela com linhas discretas e números alinhados, coluna “O QUE OS DADOS MOSTRAM” com escopo visível, ajuda de drill junto aos gráficos, navegação nativa com estado selecionado.
 
@@ -20,3 +20,5 @@ Componentes: KPI dominante em navy, KPI secundário sem moldura pesada, gráfico
 Os filtros gerais mantêm IDs e grupos de sincronização; Categoria continua local. Os dez KPIs oficiais e todas as expressões anteriores serão preservados. Medidas de apresentação adicionais precisam de teste no motor do PBIX. Afirmações estáticas estarão identificadas como base completa.
 
 A aceitação depende de capturas reais antes/depois na mesma resolução, revisão das quatro páginas salvas e reabertas, testes de filtros/drill, comparação dos KPIs e prova de abertura com PostgreSQL/Airflow indisponíveis. O PBIX oficial só será substituído depois desses testes.
+
+Execução final em 23/11/2026: os portões foram concluídos no Desktop 2.159.1231.0. A auditoria do Marco 17 reúne as quatro comparações reais, os gestos executados e a reabertura offline. A direção foi mantida; as iterações corrigiram cortes, contagens arredondadas, altura de tabelas e identificação de escopo.

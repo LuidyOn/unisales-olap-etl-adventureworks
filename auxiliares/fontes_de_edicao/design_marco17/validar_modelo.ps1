@@ -2,6 +2,7 @@ param(
     [Parameter(Mandatory=$true)][string]$RuntimeBin,
     [Parameter(Mandatory=$true)][int]$Port,
     [Parameter(Mandatory=$true)][string]$OutputFile,
+    [string]$TmdlOutputFolder,
     [switch]$AddPresentationMeasures
 )
 $ErrorActionPreference = 'Stop'
@@ -93,5 +94,6 @@ $result = [ordered]@{
     queries=$queries
 }
 $result | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $OutputFile -Encoding UTF8
+if ($TmdlOutputFolder) { [Microsoft.AnalysisServices.Tabular.TmdlSerializer]::SerializeDatabaseToFolder($database,$TmdlOutputFolder) }
 $connection.Close(); $server.Disconnect()
 Write-Output "Consultas registradas: $($queries.Count); medidas: $($result.measures.Count); saída: $OutputFile"
