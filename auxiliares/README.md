@@ -2,15 +2,17 @@
 
 Esta pasta acompanha o Git e permite continuar a edicao em outro PC. Nenhum servico, DAG, SQL ou script de bootstrap depende dela. Pode ser removida da entrega; a remocao futura nao apaga o historico publico do Git.
 
-- `fontes_de_edicao/powerbi/`: projeto PBIP completo (96 arquivos), com Report, SemanticModel, recursos e temas. Abra `dashboard_adventureworks.pbip` no Power BI Desktop. O PBIP nao leva o cache de dados: para repovoar o modelo, reconstrua o banco conforme o [README principal](../README.md) e atualize usando suas credenciais locais. O PBIX principal ja contem os dados.
+- `fontes_de_edicao/powerbi/`: projeto PBIP completo (108 arquivos), com Report, SemanticModel, recursos e temas. Abra `dashboard_adventureworks.pbip` no Power BI Desktop. O PBIP nao leva o cache de dados: para repovoar o modelo, reconstrua o banco conforme o [README principal](../README.md) e atualize usando suas credenciais locais. O PBIX principal ja contem os dados.
+- `fontes_de_edicao/design_marco16/`: quatro fundos SVG editaveis e o gerador vetorial (ReportLab + Poppler). Os PNGs prontos estao nos recursos do PBIP/PBIX; o gerador nao participa da abertura nem da ETL.
 - `fontes_de_edicao/star_schema.dbml`: fonte editavel do diagrama incorporado ao artigo.
-- `capturas/`: nove evidencias historicas selecionadas e cinco capturas reais do PBIX final em `marco15/`. As capturas Marco 15 registram as quatro paginas e Accessories, em copia reaberta com PostgreSQL parado; as Marco 10 continuam historicas.
+- `capturas/`: nove evidencias historicas selecionadas e cinco capturas reais do PBIX final em `marco15/`. As 17 capturas do Marco 16, em `marco16/`, registram antes/depois, diagnostico, drill diario, filtros, produtos e a homologacao offline. As capturas Marco 15 registram as quatro paginas e Accessories, em copia reaberta com PostgreSQL parado; as Marco 10 continuam historicas.
 - `documentacao/`: dicionario, indicadores e matriz historica do Marco 11. Sua preservacao nao constitui nova revisao dos 22 requisitos.
 - `dados_bootstrap.json`: fontes publicas, hashes e lista dos 69 CSVs/68 cargas do instalador.
 - `verificacoes_marco11.json` e `verificacoes_marco13.json`: resultados datados e limites de verificacao, sem credenciais ou caminhos de sessoes locais.
 - [Auditoria do Marco 14](auditoria_marco14.md): matriz atual dos 22 pontos, publicacao, testes e pendencias; registros anteriores permanecem historicos.
 - [Auditoria do Marco 15](auditoria_marco15.md) e `verificacoes_marco15.json`: KPIs, narrativa, alteracoes efetivas, 338 comparacoes, desempenho medido e homologacao offline do PBIX.
-- `inventario_portabilidade.json`: decisao, motivo e alternativa transportavel para cada um dos 312 originais externos. Todos continuam preservados no backup externo. Os hashes desse inventario sao historicos do Marco 13; os fontes Power BI evoluiram no Marco 15.
+- [Auditoria do Marco 16 v2.0](auditoria_marco16.md) e `verificacoes_marco16.json`: drill mes/dia, quatro novos fundos, testes de usabilidade, 321 comparacoes numericas DAX e copia reaberta offline, sem push.
+- `inventario_portabilidade.json`: decisao, motivo e alternativa transportavel para cada um dos 312 originais externos. Todos continuam preservados no backup externo. Os hashes desse inventario sao historicos do Marco 13; os fontes Power BI evoluiram nos Marcos 15 e 16.
 
 Os assets Salesiano e os temas fazem parte do projeto de relatorio existente e foram mantidos para a reproducao academica, sem ampliacao de direitos sobre marcas. Nao foi localizado um template institucional separado entre os originais: o DOCX principal preserva o artigo editavel e a formatacao usada.
 
@@ -18,7 +20,7 @@ DLLs, executaveis, caches, logs brutos, bundles, ZIPs de backups e copias repeti
 
 ## Arvore versionada completa
 
-139 arquivos: 17 funcionais/de entrega e 122 auxiliares. `.env`, `data/`, volumes, logs e `.git/` nao estao nesta arvore de entrega.
+175 arquivos: 17 funcionais/de entrega e 158 auxiliares. `.env`, `data/`, volumes, logs e `.git/` nao estao nesta arvore de entrega.
 
 ```text
 unisales-olap-etl-adventureworks/
@@ -30,6 +32,24 @@ unisales-olap-etl-adventureworks/
 │   │   │   ├── pagina_3.png
 │   │   │   ├── pagina_4.png
 │   │   │   └── recorte_accessories.png
+│   │   ├── marco16/
+│   │   │   ├── antes_1.png
+│   │   │   ├── antes_2.png
+│   │   │   ├── antes_3.png
+│   │   │   ├── antes_4.png
+│   │   │   ├── categoria_accessories.png
+│   │   │   ├── defeito_antes_menu.png
+│   │   │   ├── depois_1.png
+│   │   │   ├── depois_2.png
+│   │   │   ├── depois_3_offline.png
+│   │   │   ├── depois_4_offline.png
+│   │   │   ├── drill_mar2023.png
+│   │   │   ├── drill_mar2024_filtrado.png
+│   │   │   ├── filtros_sincronizados.png
+│   │   │   ├── offline_2_multiplos_anos.png
+│   │   │   ├── offline_jan2024_janela.png
+│   │   │   ├── produtos_nomes_completos.png
+│   │   │   └── retorno_mensal_filtrado.png
 │   │   ├── 00_star_schema.png
 │   │   ├── 03_dag_grafo.png
 │   │   ├── 08_execucao3_log_extract.png
@@ -44,6 +64,12 @@ unisales-olap-etl-adventureworks/
 │   │   ├── dicionario_dados.md
 │   │   └── indicadores.md
 │   ├── fontes_de_edicao/
+│   │   ├── design_marco16/
+│   │   │   ├── fundo_1_visao_executiva.svg
+│   │   │   ├── fundo_2_evolucao_vendas.svg
+│   │   │   ├── fundo_3_produtos_categorias.svg
+│   │   │   ├── fundo_4_territorios_clientes.svg
+│   │   │   └── gerar_fundos.py
 │   │   ├── powerbi/
 │   │   │   ├── dashboard_adventureworks.Report/
 │   │   │   │   ├── definition/
@@ -57,6 +83,8 @@ unisales-olap-etl-adventureworks/
 │   │   │   │   │   │   │   │   ├── 15dfda2e-d702-53c5-9/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── 23bfef24-ef66-5dd1-a/
+│   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   ├── 2d6106955dbc132da50e/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── 32d7b685-c013-5cb0-b/
 │   │   │   │   │   │   │   │   │   └── visual.json
@@ -77,6 +105,10 @@ unisales-olap-etl-adventureworks/
 │   │   │   │   │   │   │   │   ├── 8cc34c62-38f0-5ca7-9/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── 9c6e14d2b13e448591fa/
+│   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   ├── b232eaedbb190cb5cfe4/
+│   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   ├── bc62d58f29c4942f6bb2/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── d73f2be2-917d-5078-8/
 │   │   │   │   │   │   │   │   │   └── visual.json
@@ -105,6 +137,8 @@ unisales-olap-etl-adventureworks/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── 46a9ed71-7bcb-5a88-9/
 │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   ├── 5035a9876111b59b0ca2/
+│   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── 577a22b1-eded-5d2b-9/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── 5ed62b61-d536-5559-a/
@@ -113,11 +147,15 @@ unisales-olap-etl-adventureworks/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── 8dc2e292-7167-5b44-9/
 │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   ├── 9ca8d4b3a3b6aafb7184/
+│   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── ad9c987e-cc8b-5e43-8/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── c32d1423-88da-5a67-9/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── ca578e3f-f30d-5368-b/
+│   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   ├── d2e1b3365c6fe4179c7b/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── e0e91d33-ea10-5911-8/
 │   │   │   │   │   │   │   │   │   └── visual.json
@@ -142,9 +180,13 @@ unisales-olap-etl-adventureworks/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── 58713f08-a322-5c68-a/
 │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   ├── 5b54b4403d5c6fd03ad5/
+│   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── 5fd892e3-5a71-5832-b/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── 65cbe269-887d-54b7-b/
+│   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   ├── 7529482277e90eb56a99/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── aac8d021-7ad3-50b6-8/
 │   │   │   │   │   │   │   │   │   └── visual.json
@@ -155,6 +197,8 @@ unisales-olap-etl-adventureworks/
 │   │   │   │   │   │   │   │   ├── e1dbcc33-c493-5438-a/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── e55c5867-d291-5da5-9/
+│   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   ├── e9dd0c23430574aab6e4/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   └── f916a480-3b2a-5d9a-8/
 │   │   │   │   │   │   │   │       └── visual.json
@@ -177,6 +221,8 @@ unisales-olap-etl-adventureworks/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── 5bcf9eee-1464-5467-a/
 │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   ├── 6166240619ccd3c22e07/
+│   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── 66ac3c39-79a7-55d6-8/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── a6281e41-26e7-5862-a/
@@ -185,6 +231,8 @@ unisales-olap-etl-adventureworks/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── bf6347f5-a0cb-5974-8/
 │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   ├── c45524d1a9387ed88d2d/
+│   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── d32b1a3b-77a5-5684-b/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── e9971d56-3ab5-586d-8/
@@ -192,6 +240,8 @@ unisales-olap-etl-adventureworks/
 │   │   │   │   │   │   │   │   ├── ed124220-67bf-53a9-8/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   ├── f42de1e8-db17-597d-8/
+│   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   ├── fc58e8dfe8053d61dd12/
 │   │   │   │   │   │   │   │   │   └── visual.json
 │   │   │   │   │   │   │   │   └── fc96359f-723c-5242-9/
 │   │   │   │   │   │   │   │       └── visual.json
@@ -231,12 +281,14 @@ unisales-olap-etl-adventureworks/
 │   │   └── star_schema.dbml
 │   ├── auditoria_marco14.md
 │   ├── auditoria_marco15.md
+│   ├── auditoria_marco16.md
 │   ├── dados_bootstrap.json
 │   ├── inventario_portabilidade.json
 │   ├── README.md
 │   ├── verificacoes_marco11.json
 │   ├── verificacoes_marco13.json
-│   └── verificacoes_marco15.json
+│   ├── verificacoes_marco15.json
+│   └── verificacoes_marco16.json
 ├── dags/
 │   └── adventureworks_sales_dw.py
 ├── docker/

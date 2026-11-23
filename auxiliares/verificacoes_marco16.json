@@ -1,0 +1,3148 @@
+{
+  "marco": "16 v2.0",
+  "data_local": "2026-11-22",
+  "status": "Fluxos obrigatórios homologados; revisão estética do usuário e publicação posterior pendentes.",
+  "git": {
+    "branch": "main",
+    "head_inicial": "6d40f78d960f603a700fff7f3d003e777e87c0ba",
+    "commit_dashboard": "6aab2abbabc4d24b4859cd73b1c211a40ca68ee2",
+    "push_executado": false
+  },
+  "desktop": "2.159.883.0",
+  "pbix": {
+    "antes": {
+      "bytes": 2948885,
+      "sha256": "8ecfc19d76e6f622ad1080a255ff1e3a9d0b9616bee5dafd1c3c1c9a3435f76b",
+      "DataModel_bytes": 2840491
+    },
+    "depois": {
+      "pbix_bytes": 2975327,
+      "sha256": "396500c8c0563f70626f1ad29f33d7ea2d681c11bbfbda70a541d7991d872c81",
+      "DataModel_bytes": 2840819,
+      "pbir_json_iguais": 87,
+      "recursos_iguais": 6,
+      "zip_crc": "ok"
+    },
+    "copia_offline_sha256": "396500c8c0563f70626f1ad29f33d7ea2d681c11bbfbda70a541d7991d872c81",
+    "recursos": [
+      {
+        "arquivo": "StaticResources/RegisteredResources/fundo_1_visao_executiva.png",
+        "bytes_iguais": true,
+        "conteudo_equivalente": true
+      },
+      {
+        "arquivo": "StaticResources/RegisteredResources/fundo_2_evolucao_vendas.png",
+        "bytes_iguais": true,
+        "conteudo_equivalente": true
+      },
+      {
+        "arquivo": "StaticResources/RegisteredResources/fundo_3_produtos_categorias.png",
+        "bytes_iguais": true,
+        "conteudo_equivalente": true
+      },
+      {
+        "arquivo": "StaticResources/RegisteredResources/fundo_4_territorios_clientes.png",
+        "bytes_iguais": true,
+        "conteudo_equivalente": true
+      },
+      {
+        "arquivo": "StaticResources/RegisteredResources/logo_salesiano_dom_bosco.png",
+        "bytes_iguais": true,
+        "conteudo_equivalente": true
+      },
+      {
+        "arquivo": "StaticResources/RegisteredResources/TemaSalesiano.json",
+        "bytes_iguais": false,
+        "conteudo_equivalente": true
+      }
+    ]
+  },
+  "modelo": {
+    "paginas_antes": 4,
+    "paginas_depois": 4,
+    "visuais_antes": 68,
+    "visuais_depois": 80,
+    "KPIs_oficiais": 10,
+    "medidas_antes": 16,
+    "medidas_depois": 17,
+    "medidas_anteriores_preservadas": [
+      "Receita Líquida",
+      "Total de Pedidos",
+      "Itens Vendidos",
+      "Ticket Médio",
+      "Desconto Total",
+      "Clientes Distintos",
+      "Crescimento Anual da Receita",
+      "Participação na Receita (Categoria)",
+      "Participação na Receita (Território)",
+      "Participação dos 5 Maiores Produtos",
+      "Receita Ano Anterior",
+      "Meses com Venda",
+      "Receita Bruta",
+      "Taxa de Desconto",
+      "Receita dos 5 Maiores Produtos",
+      "Última Carga do DW"
+    ],
+    "nova_medida": "Título da Série Temporal",
+    "contagens_e_carga": [
+      {
+        "[fact_sales]": 121317,
+        "[dim_date]": 1124,
+        "[dim_product]": 266,
+        "[dim_customer]": 19119,
+        "[dim_territory]": 10,
+        "[etl_control]": 1,
+        "[inicio]": "2022-05-30T00:00:00",
+        "[fim]": "2025-06-29T00:00:00",
+        "[carga]": "2026-10-26T18:19:54.193333"
+      }
+    ],
+    "particoes": [
+      {
+        "Name": "dim_date",
+        "Mode": 0
+      },
+      {
+        "Name": "dim_product",
+        "Mode": 0
+      },
+      {
+        "Name": "dim_customer",
+        "Mode": 0
+      },
+      {
+        "Name": "dim_territory",
+        "Mode": 0
+      },
+      {
+        "Name": "fact_sales",
+        "Mode": 0
+      },
+      {
+        "Name": "etl_control",
+        "Mode": 0
+      }
+    ],
+    "relacionamentos": [
+      {
+        "Name": "3647aef0-754c-5c49-968c-0abf54745ddd",
+        "IsActive": true,
+        "FromCardinality": 2,
+        "ToCardinality": 1,
+        "CrossFilteringBehavior": 1
+      },
+      {
+        "Name": "be8009ce-28ba-5440-ad01-71a70c3fc860",
+        "IsActive": true,
+        "FromCardinality": 2,
+        "ToCardinality": 1,
+        "CrossFilteringBehavior": 1
+      },
+      {
+        "Name": "b5039f84-3ddc-530c-a5c9-4507d95dc446",
+        "IsActive": true,
+        "FromCardinality": 2,
+        "ToCardinality": 1,
+        "CrossFilteringBehavior": 1
+      },
+      {
+        "Name": "c166c110-23f4-591d-86ec-28080486b0b0",
+        "IsActive": true,
+        "FromCardinality": 2,
+        "ToCardinality": 1,
+        "CrossFilteringBehavior": 1
+      }
+    ],
+    "medidas_calculadas_ready": true,
+    "colunas_calculadas_ready": true
+  },
+  "comparacao_numerica": {
+    "referencia": "PBIX do HEAD inicial e referência homologada do Marco 15",
+    "metodo": "DAX no Analysis Services local; SQL não reexecutado neste marco",
+    "contextos": 11,
+    "valores_numericos": 321,
+    "divergencias": 0,
+    "tolerancia_absoluta": 1e-08,
+    "tolerancia_relativa": 1e-12,
+    "antes": {
+      "todos": {
+        "totais": [
+          {
+            "[receita]": 109846381.3872,
+            "[pedidos]": 31465,
+            "[unidades]": 274914,
+            "[ticket]": 3491.0657,
+            "[desconto]": 527507.9262,
+            "[clientes]": 19119,
+            "[taxa_desconto]": 0.004779281852632492,
+            "[top5]": 0.1727549069041182
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 94651172.6987,
+            "[participacao]": 0.8616685547889096
+          },
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 11802593.2861,
+            "[participacao]": 0.10744635496454609
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 2120542.5192,
+            "[participacao]": 0.019304618799642126
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 1272072.8832,
+            "[participacao]": 0.01158047144690221
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Southwest",
+            "[receita]": 24184609.5974,
+            "[participacao]": 0.22016755847560532
+          },
+          {
+            "dim_territory[territory_name]": "Canada",
+            "[receita]": 16355770.4522,
+            "[participacao]": 0.14889676151048775
+          },
+          {
+            "dim_territory[territory_name]": "Northwest",
+            "[receita]": 16084942.5453,
+            "[participacao]": 0.14643124645682976
+          },
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 10655335.9587,
+            "[participacao]": 0.0970021572321146
+          },
+          {
+            "dim_territory[territory_name]": "Central",
+            "[receita]": 7909009.0053,
+            "[participacao]": 0.07200063311527173
+          },
+          {
+            "dim_territory[territory_name]": "Southeast",
+            "[receita]": 7879655.0714,
+            "[participacao]": 0.07173340597925411
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 7670721.0352,
+            "[participacao]": 0.06983134936563182
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 7251555.6463,
+            "[participacao]": 0.06601542585857996
+          },
+          {
+            "dim_territory[territory_name]": "Northeast",
+            "[receita]": 6939374.4806,
+            "[participacao]": 0.0631734463435736
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 4915407.5948,
+            "[participacao]": 0.04474801566265136
+          }
+        ]
+      },
+      "2023": {
+        "totais": [
+          {
+            "[receita]": 31604921.9438,
+            "[pedidos]": 3830,
+            "[unidades]": 66441,
+            "[ticket]": 8251.9378,
+            "[desconto]": 186588.006,
+            "[clientes]": 3155,
+            "[taxa_desconto]": 0.005869114310538554,
+            "[top5]": 0.16806295918860797
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 27152551.0707,
+            "[participacao]": 0.8591241300637532
+          },
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 3802036.858,
+            "[participacao]": 0.12029888460920098
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 550054.1494,
+            "[participacao]": 0.017404066062181978
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 100279.8657,
+            "[participacao]": 0.0031729192648638103
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Southwest",
+            "[receita]": 7786323.6066,
+            "[participacao]": 0.24636427264226984
+          },
+          {
+            "dim_territory[territory_name]": "Canada",
+            "[receita]": 5580848.0447,
+            "[participacao]": 0.1765816113902729
+          },
+          {
+            "dim_territory[territory_name]": "Northwest",
+            "[receita]": 4254635.189,
+            "[participacao]": 0.13461938607428328
+          },
+          {
+            "dim_territory[territory_name]": "Northeast",
+            "[receita]": 2773503.8298,
+            "[participacao]": 0.08775543995115241
+          },
+          {
+            "dim_territory[territory_name]": "Central",
+            "[receita]": 2758256.6566,
+            "[participacao]": 0.08727300961238706
+          },
+          {
+            "dim_territory[territory_name]": "Southeast",
+            "[receita]": 2651805.1004,
+            "[participacao]": 0.0839048141019127
+          },
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 2114048.3731,
+            "[participacao]": 0.06688984636188026
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 1578277.47,
+            "[participacao]": 0.04993771137313673
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 1557152.9369,
+            "[participacao]": 0.04926931759771265
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 550070.7367,
+            "[participacao]": 0.01740459089499218
+          }
+        ]
+      },
+      "2024": {
+        "totais": [
+          {
+            "[receita]": 43671889.491,
+            "[pedidos]": 14244,
+            "[unidades]": 131936,
+            "[ticket]": 3065.9849,
+            "[desconto]": 299571.6703,
+            "[clientes]": 11145,
+            "[taxa_desconto]": 0.006812865945052058,
+            "[top5]": 0.21293233520881644
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 36313572.4768,
+            "[participacao]": 0.8315090759762886
+          },
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 5612935.3405,
+            "[participacao]": 0.12852513151867923
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 1068708.9247,
+            "[participacao]": 0.024471323250628802
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 676672.749,
+            "[participacao]": 0.015494469254403344
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Southwest",
+            "[receita]": 9121931.6523,
+            "[participacao]": 0.20887421539615014
+          },
+          {
+            "dim_territory[territory_name]": "Canada",
+            "[receita]": 6231209.9614,
+            "[participacao]": 0.14268239899911228
+          },
+          {
+            "dim_territory[territory_name]": "Northwest",
+            "[receita]": 6018432.574,
+            "[participacao]": 0.13781021714758396
+          },
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 4246450.5539,
+            "[participacao]": 0.09723532925625117
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 3816543.3268,
+            "[participacao]": 0.0873913029933482
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 3641619.7157,
+            "[participacao]": 0.08338589784283258
+          },
+          {
+            "dim_territory[territory_name]": "Central",
+            "[receita]": 2994225.3829,
+            "[participacao]": 0.06856184648289734
+          },
+          {
+            "dim_territory[territory_name]": "Northeast",
+            "[receita]": 2631259.5984,
+            "[participacao]": 0.06025064701957207
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 2570269.3475,
+            "[participacao]": 0.05885409075395483
+          },
+          {
+            "dim_territory[territory_name]": "Southeast",
+            "[receita]": 2399947.3781,
+            "[participacao]": 0.05495405410829743
+          }
+        ]
+      },
+      "loja": {
+        "totais": [
+          {
+            "[receita]": 80487704.1665,
+            "[pedidos]": 3806,
+            "[unidades]": 214516,
+            "[ticket]": 21147.5839,
+            "[desconto]": 527507.9262,
+            "[clientes]": 635,
+            "[taxa_desconto]": 0.006511220702556574,
+            "[top5]": 0.15431544262222313
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 66333028.048,
+            "[participacao]": 0.8241386524180254
+          },
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 11802593.2861,
+            "[participacao]": 0.14663846370477526
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 1780769.9092,
+            "[participacao]": 0.02212474473760899
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 571312.9232,
+            "[participacao]": 0.007098139139590313
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Southwest",
+            "[receita]": 18466458.7852,
+            "[participacao]": 0.22943204774482776
+          },
+          {
+            "dim_territory[territory_name]": "Canada",
+            "[receita]": 14377925.5901,
+            "[participacao]": 0.1786350566088612
+          },
+          {
+            "dim_territory[territory_name]": "Northwest",
+            "[receita]": 12435075.9941,
+            "[participacao]": 0.15449659203070717
+          },
+          {
+            "dim_territory[territory_name]": "Central",
+            "[receita]": 7906008.1757,
+            "[participacao]": 0.09822628509002224
+          },
+          {
+            "dim_territory[territory_name]": "Southeast",
+            "[receita]": 7867416.2218,
+            "[participacao]": 0.09774680869919157
+          },
+          {
+            "dim_territory[territory_name]": "Northeast",
+            "[receita]": 6932842.0124,
+            "[participacao]": 0.08613541762923754
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 4607537.932,
+            "[participacao]": 0.05724523987500833
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 4279008.8243,
+            "[participacao]": 0.05316350949019835
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 2021095.2566,
+            "[participacao]": 0.025110608850503223
+          },
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 1594335.3743,
+            "[participacao]": 0.01980843398144263
+          }
+        ]
+      },
+      "pessoa": {
+        "totais": [
+          {
+            "[receita]": 29358677.2207,
+            "[pedidos]": 27659,
+            "[unidades]": 60398,
+            "[ticket]": 1061.4511,
+            "[desconto]": 0.0,
+            "[clientes]": 18484,
+            "[taxa_desconto]": 0.0,
+            "[top5]": 0.22725958058136647
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 28318144.6507,
+            "[participacao]": 0.9645579205705376
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 700759.96,
+            "[participacao]": 0.023868921434440967
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 339772.61,
+            "[participacao]": 0.011573157995021507
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 9061000.5844,
+            "[participacao]": 0.308631091117802
+          },
+          {
+            "dim_territory[territory_name]": "Southwest",
+            "[receita]": 5718150.8122,
+            "[participacao]": 0.19476868011506623
+          },
+          {
+            "dim_territory[territory_name]": "Northwest",
+            "[receita]": 3649866.5512,
+            "[participacao]": 0.1243198569118972
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 3391712.2109,
+            "[participacao]": 0.11552673798629444
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 2894312.3382,
+            "[participacao]": 0.0985845621191441
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 2644017.7143,
+            "[participacao]": 0.09005915676731428
+          },
+          {
+            "dim_territory[territory_name]": "Canada",
+            "[receita]": 1977844.8621,
+            "[participacao]": 0.06736832341701947
+          },
+          {
+            "dim_territory[territory_name]": "Southeast",
+            "[receita]": 12238.8496,
+            "[participacao]": 0.00041687333213264534
+          },
+          {
+            "dim_territory[territory_name]": "Northeast",
+            "[receita]": 6532.4682,
+            "[participacao]": 0.0002225055356170521
+          },
+          {
+            "dim_territory[territory_name]": "Central",
+            "[receita]": 3000.8296,
+            "[participacao]": 0.00010221269771255897
+          }
+        ]
+      },
+      "europe": {
+        "totais": [
+          {
+            "[receita]": 19837684.2763,
+            "[pedidos]": 8514,
+            "[unidades]": 53148,
+            "[ticket]": 2330.0075,
+            "[desconto]": 102486.8087,
+            "[clientes]": 5607,
+            "[taxa_desconto]": 0.0051397156154339985,
+            "[top5]": 0.1953602809341027
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 17185007.7317,
+            "[participacao]": 0.8662809374494813
+          },
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 1920374.6512,
+            "[participacao]": 0.09680437617883977
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 404309.6637,
+            "[participacao]": 0.02038089013156778
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 327992.2297,
+            "[participacao]": 0.016533796240111098
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 7670721.0352,
+            "[participacao]": 0.38667421702865684
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 7251555.6463,
+            "[participacao]": 0.36554446301796445
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 4915407.5948,
+            "[participacao]": 0.2477813199533787
+          }
+        ]
+      },
+      "pacific": {
+        "totais": [
+          {
+            "[receita]": 10655335.9587,
+            "[pedidos]": 6843,
+            "[unidades]": 18293,
+            "[ticket]": 1557.1147,
+            "[desconto]": 28534.0476,
+            "[clientes]": 3625,
+            "[taxa_desconto]": 0.0026707595265736306,
+            "[top5]": 0.18382020227159185
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 10175870.7357,
+            "[participacao]": 0.955002336401367
+          },
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 203651.3093,
+            "[participacao]": 0.01911261269371054
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 162638.1601,
+            "[participacao]": 0.015263541265182463
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 113175.7536,
+            "[participacao]": 0.010621509639739972
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 10655335.9587,
+            "[participacao]": 1.0
+          }
+        ]
+      },
+      "bikes": {
+        "totais": [
+          {
+            "[receita]": 94651172.6987,
+            "[pedidos]": 18368,
+            "[unidades]": 90268,
+            "[ticket]": 5153.0473,
+            "[desconto]": 494640.6532,
+            "[clientes]": 9719,
+            "[taxa_desconto]": 0.005198764252196309,
+            "[top5]": 0.20048881434049717
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 94651172.6987,
+            "[participacao]": 1.0
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Southwest",
+            "[receita]": 20803673.9356,
+            "[participacao]": 0.21979309228237096
+          },
+          {
+            "dim_territory[territory_name]": "Northwest",
+            "[receita]": 13882022.9818,
+            "[participacao]": 0.14666509231734712
+          },
+          {
+            "dim_territory[territory_name]": "Canada",
+            "[receita]": 13457682.9835,
+            "[participacao]": 0.14218189378740614
+          },
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 10175870.7357,
+            "[participacao]": 0.10750918816497412
+          },
+          {
+            "dim_territory[territory_name]": "Central",
+            "[receita]": 6761069.9477,
+            "[participacao]": 0.07143144405851468
+          },
+          {
+            "dim_territory[territory_name]": "Southeast",
+            "[receita]": 6710273.2195,
+            "[participacao]": 0.07089477106491426
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 6688589.8658,
+            "[participacao]": 0.070665684059632
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 6114241.3579,
+            "[participacao]": 0.06459762920596099
+          },
+          {
+            "dim_territory[territory_name]": "Northeast",
+            "[receita]": 5675571.1632,
+            "[participacao]": 0.0599630305824827
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 4382176.508,
+            "[participacao]": 0.04629817447639703
+          }
+        ]
+      },
+      "2024_europe_loja": {
+        "totais": [
+          {
+            "[receita]": 6322513.1522,
+            "[pedidos]": 295,
+            "[unidades]": 21180,
+            "[ticket]": 21432.248,
+            "[desconto]": 88123.593,
+            "[clientes]": 104,
+            "[taxa_desconto]": 0.013746464899291483,
+            "[top5]": 0.19996169388118779
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 4879726.0248,
+            "[participacao]": 0.7718016407924808
+          },
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 1170688.5196,
+            "[participacao]": 0.18516189550236742
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 190263.1782,
+            "[participacao]": 0.03009296677125859
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 81835.4296,
+            "[participacao]": 0.012943496933893179
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 2705288.5831,
+            "[participacao]": 0.4278818434974168
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 2233702.6983,
+            "[participacao]": 0.3532934838613589
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 1383521.8708,
+            "[participacao]": 0.21882467264122427
+          }
+        ]
+      },
+      "2023_pacific_pessoa_bikes": {
+        "totais": [
+          {
+            "[receita]": 2114048.3731,
+            "[pedidos]": 889,
+            "[unidades]": 889,
+            "[ticket]": 2378.0072,
+            "[desconto]": 0.0,
+            "[clientes]": 889,
+            "[taxa_desconto]": 0.0,
+            "[top5]": 0.3317525412020573
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 2114048.3731,
+            "[participacao]": 1.0
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 2114048.3731,
+            "[participacao]": 1.0
+          }
+        ]
+      },
+      "2024_components_loja": {
+        "totais": [
+          {
+            "[receita]": 5612935.3405,
+            "[pedidos]": 1181,
+            "[unidades]": 24707,
+            "[ticket]": 4752.6972,
+            "[desconto]": 4212.9922,
+            "[clientes]": 499,
+            "[taxa_desconto]": 0.0007500233126254184,
+            "[top5]": 0.26848217279940356
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 5612935.3405,
+            "[participacao]": 1.0
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Southwest",
+            "[receita]": 1190042.1606,
+            "[participacao]": 0.21201779254666972
+          },
+          {
+            "dim_territory[territory_name]": "Canada",
+            "[receita]": 987020.4385,
+            "[participacao]": 0.17584746280224853
+          },
+          {
+            "dim_territory[territory_name]": "Northwest",
+            "[receita]": 884592.3283,
+            "[participacao]": 0.15759888091303054
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 524735.4416,
+            "[participacao]": 0.09348681389820832
+          },
+          {
+            "dim_territory[territory_name]": "Northeast",
+            "[receita]": 456916.8761,
+            "[participacao]": 0.08140426503813919
+          },
+          {
+            "dim_territory[territory_name]": "Central",
+            "[receita]": 418168.4704,
+            "[participacao]": 0.07450085294635686
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 388597.0716,
+            "[participacao]": 0.06923241548786196
+          },
+          {
+            "dim_territory[territory_name]": "Southeast",
+            "[receita]": 367045.1357,
+            "[participacao]": 0.06539272473915647
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 257356.0064,
+            "[participacao]": 0.04585052041185187
+          },
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 138461.4113,
+            "[participacao]": 0.024668271216476523
+          }
+        ]
+      }
+    },
+    "depois": {
+      "todos": {
+        "totais": [
+          {
+            "[receita]": 109846381.3872,
+            "[pedidos]": 31465,
+            "[unidades]": 274914,
+            "[ticket]": 3491.0657,
+            "[desconto]": 527507.9262,
+            "[clientes]": 19119,
+            "[taxa_desconto]": 0.004779281852632492,
+            "[top5]": 0.1727549069041182
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 94651172.6987,
+            "[participacao]": 0.8616685547889096
+          },
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 11802593.2861,
+            "[participacao]": 0.10744635496454609
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 2120542.5192,
+            "[participacao]": 0.019304618799642126
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 1272072.8832,
+            "[participacao]": 0.01158047144690221
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Southwest",
+            "[receita]": 24184609.5974,
+            "[participacao]": 0.22016755847560532
+          },
+          {
+            "dim_territory[territory_name]": "Canada",
+            "[receita]": 16355770.4522,
+            "[participacao]": 0.14889676151048775
+          },
+          {
+            "dim_territory[territory_name]": "Northwest",
+            "[receita]": 16084942.5453,
+            "[participacao]": 0.14643124645682976
+          },
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 10655335.9587,
+            "[participacao]": 0.0970021572321146
+          },
+          {
+            "dim_territory[territory_name]": "Central",
+            "[receita]": 7909009.0053,
+            "[participacao]": 0.07200063311527173
+          },
+          {
+            "dim_territory[territory_name]": "Southeast",
+            "[receita]": 7879655.0714,
+            "[participacao]": 0.07173340597925411
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 7670721.0352,
+            "[participacao]": 0.06983134936563182
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 7251555.6463,
+            "[participacao]": 0.06601542585857996
+          },
+          {
+            "dim_territory[territory_name]": "Northeast",
+            "[receita]": 6939374.4806,
+            "[participacao]": 0.0631734463435736
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 4915407.5948,
+            "[participacao]": 0.04474801566265136
+          }
+        ]
+      },
+      "2023": {
+        "totais": [
+          {
+            "[receita]": 31604921.9438,
+            "[pedidos]": 3830,
+            "[unidades]": 66441,
+            "[ticket]": 8251.9378,
+            "[desconto]": 186588.006,
+            "[clientes]": 3155,
+            "[taxa_desconto]": 0.005869114310538554,
+            "[top5]": 0.16806295918860797
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 27152551.0707,
+            "[participacao]": 0.8591241300637532
+          },
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 3802036.858,
+            "[participacao]": 0.12029888460920098
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 550054.1494,
+            "[participacao]": 0.017404066062181978
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 100279.8657,
+            "[participacao]": 0.0031729192648638103
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Southwest",
+            "[receita]": 7786323.6066,
+            "[participacao]": 0.24636427264226984
+          },
+          {
+            "dim_territory[territory_name]": "Canada",
+            "[receita]": 5580848.0447,
+            "[participacao]": 0.1765816113902729
+          },
+          {
+            "dim_territory[territory_name]": "Northwest",
+            "[receita]": 4254635.189,
+            "[participacao]": 0.13461938607428328
+          },
+          {
+            "dim_territory[territory_name]": "Northeast",
+            "[receita]": 2773503.8298,
+            "[participacao]": 0.08775543995115241
+          },
+          {
+            "dim_territory[territory_name]": "Central",
+            "[receita]": 2758256.6566,
+            "[participacao]": 0.08727300961238706
+          },
+          {
+            "dim_territory[territory_name]": "Southeast",
+            "[receita]": 2651805.1004,
+            "[participacao]": 0.0839048141019127
+          },
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 2114048.3731,
+            "[participacao]": 0.06688984636188026
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 1578277.47,
+            "[participacao]": 0.04993771137313673
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 1557152.9369,
+            "[participacao]": 0.04926931759771265
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 550070.7367,
+            "[participacao]": 0.01740459089499218
+          }
+        ]
+      },
+      "2024": {
+        "totais": [
+          {
+            "[receita]": 43671889.491,
+            "[pedidos]": 14244,
+            "[unidades]": 131936,
+            "[ticket]": 3065.9849,
+            "[desconto]": 299571.6703,
+            "[clientes]": 11145,
+            "[taxa_desconto]": 0.006812865945052058,
+            "[top5]": 0.21293233520881644
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 36313572.4768,
+            "[participacao]": 0.8315090759762886
+          },
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 5612935.3405,
+            "[participacao]": 0.12852513151867923
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 1068708.9247,
+            "[participacao]": 0.024471323250628802
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 676672.749,
+            "[participacao]": 0.015494469254403344
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Southwest",
+            "[receita]": 9121931.6523,
+            "[participacao]": 0.20887421539615014
+          },
+          {
+            "dim_territory[territory_name]": "Canada",
+            "[receita]": 6231209.9614,
+            "[participacao]": 0.14268239899911228
+          },
+          {
+            "dim_territory[territory_name]": "Northwest",
+            "[receita]": 6018432.574,
+            "[participacao]": 0.13781021714758396
+          },
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 4246450.5539,
+            "[participacao]": 0.09723532925625117
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 3816543.3268,
+            "[participacao]": 0.0873913029933482
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 3641619.7157,
+            "[participacao]": 0.08338589784283258
+          },
+          {
+            "dim_territory[territory_name]": "Central",
+            "[receita]": 2994225.3829,
+            "[participacao]": 0.06856184648289734
+          },
+          {
+            "dim_territory[territory_name]": "Northeast",
+            "[receita]": 2631259.5984,
+            "[participacao]": 0.06025064701957207
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 2570269.3475,
+            "[participacao]": 0.05885409075395483
+          },
+          {
+            "dim_territory[territory_name]": "Southeast",
+            "[receita]": 2399947.3781,
+            "[participacao]": 0.05495405410829743
+          }
+        ]
+      },
+      "loja": {
+        "totais": [
+          {
+            "[receita]": 80487704.1665,
+            "[pedidos]": 3806,
+            "[unidades]": 214516,
+            "[ticket]": 21147.5839,
+            "[desconto]": 527507.9262,
+            "[clientes]": 635,
+            "[taxa_desconto]": 0.006511220702556574,
+            "[top5]": 0.15431544262222313
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 66333028.048,
+            "[participacao]": 0.8241386524180254
+          },
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 11802593.2861,
+            "[participacao]": 0.14663846370477526
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 1780769.9092,
+            "[participacao]": 0.02212474473760899
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 571312.9232,
+            "[participacao]": 0.007098139139590313
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Southwest",
+            "[receita]": 18466458.7852,
+            "[participacao]": 0.22943204774482776
+          },
+          {
+            "dim_territory[territory_name]": "Canada",
+            "[receita]": 14377925.5901,
+            "[participacao]": 0.1786350566088612
+          },
+          {
+            "dim_territory[territory_name]": "Northwest",
+            "[receita]": 12435075.9941,
+            "[participacao]": 0.15449659203070717
+          },
+          {
+            "dim_territory[territory_name]": "Central",
+            "[receita]": 7906008.1757,
+            "[participacao]": 0.09822628509002224
+          },
+          {
+            "dim_territory[territory_name]": "Southeast",
+            "[receita]": 7867416.2218,
+            "[participacao]": 0.09774680869919157
+          },
+          {
+            "dim_territory[territory_name]": "Northeast",
+            "[receita]": 6932842.0124,
+            "[participacao]": 0.08613541762923754
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 4607537.932,
+            "[participacao]": 0.05724523987500833
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 4279008.8243,
+            "[participacao]": 0.05316350949019835
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 2021095.2566,
+            "[participacao]": 0.025110608850503223
+          },
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 1594335.3743,
+            "[participacao]": 0.01980843398144263
+          }
+        ]
+      },
+      "pessoa": {
+        "totais": [
+          {
+            "[receita]": 29358677.2207,
+            "[pedidos]": 27659,
+            "[unidades]": 60398,
+            "[ticket]": 1061.4511,
+            "[desconto]": 0.0,
+            "[clientes]": 18484,
+            "[taxa_desconto]": 0.0,
+            "[top5]": 0.22725958058136647
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 28318144.6507,
+            "[participacao]": 0.9645579205705376
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 700759.96,
+            "[participacao]": 0.023868921434440967
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 339772.61,
+            "[participacao]": 0.011573157995021507
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 9061000.5844,
+            "[participacao]": 0.308631091117802
+          },
+          {
+            "dim_territory[territory_name]": "Southwest",
+            "[receita]": 5718150.8122,
+            "[participacao]": 0.19476868011506623
+          },
+          {
+            "dim_territory[territory_name]": "Northwest",
+            "[receita]": 3649866.5512,
+            "[participacao]": 0.1243198569118972
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 3391712.2109,
+            "[participacao]": 0.11552673798629444
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 2894312.3382,
+            "[participacao]": 0.0985845621191441
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 2644017.7143,
+            "[participacao]": 0.09005915676731428
+          },
+          {
+            "dim_territory[territory_name]": "Canada",
+            "[receita]": 1977844.8621,
+            "[participacao]": 0.06736832341701947
+          },
+          {
+            "dim_territory[territory_name]": "Southeast",
+            "[receita]": 12238.8496,
+            "[participacao]": 0.00041687333213264534
+          },
+          {
+            "dim_territory[territory_name]": "Northeast",
+            "[receita]": 6532.4682,
+            "[participacao]": 0.0002225055356170521
+          },
+          {
+            "dim_territory[territory_name]": "Central",
+            "[receita]": 3000.8296,
+            "[participacao]": 0.00010221269771255897
+          }
+        ]
+      },
+      "europe": {
+        "totais": [
+          {
+            "[receita]": 19837684.2763,
+            "[pedidos]": 8514,
+            "[unidades]": 53148,
+            "[ticket]": 2330.0075,
+            "[desconto]": 102486.8087,
+            "[clientes]": 5607,
+            "[taxa_desconto]": 0.0051397156154339985,
+            "[top5]": 0.1953602809341027
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 17185007.7317,
+            "[participacao]": 0.8662809374494813
+          },
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 1920374.6512,
+            "[participacao]": 0.09680437617883977
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 404309.6637,
+            "[participacao]": 0.02038089013156778
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 327992.2297,
+            "[participacao]": 0.016533796240111098
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 7670721.0352,
+            "[participacao]": 0.38667421702865684
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 7251555.6463,
+            "[participacao]": 0.36554446301796445
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 4915407.5948,
+            "[participacao]": 0.2477813199533787
+          }
+        ]
+      },
+      "pacific": {
+        "totais": [
+          {
+            "[receita]": 10655335.9587,
+            "[pedidos]": 6843,
+            "[unidades]": 18293,
+            "[ticket]": 1557.1147,
+            "[desconto]": 28534.0476,
+            "[clientes]": 3625,
+            "[taxa_desconto]": 0.0026707595265736306,
+            "[top5]": 0.18382020227159185
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 10175870.7357,
+            "[participacao]": 0.955002336401367
+          },
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 203651.3093,
+            "[participacao]": 0.01911261269371054
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 162638.1601,
+            "[participacao]": 0.015263541265182463
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 113175.7536,
+            "[participacao]": 0.010621509639739972
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 10655335.9587,
+            "[participacao]": 1.0
+          }
+        ]
+      },
+      "bikes": {
+        "totais": [
+          {
+            "[receita]": 94651172.6987,
+            "[pedidos]": 18368,
+            "[unidades]": 90268,
+            "[ticket]": 5153.0473,
+            "[desconto]": 494640.6532,
+            "[clientes]": 9719,
+            "[taxa_desconto]": 0.005198764252196309,
+            "[top5]": 0.20048881434049717
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 94651172.6987,
+            "[participacao]": 1.0
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Southwest",
+            "[receita]": 20803673.9356,
+            "[participacao]": 0.21979309228237096
+          },
+          {
+            "dim_territory[territory_name]": "Northwest",
+            "[receita]": 13882022.9818,
+            "[participacao]": 0.14666509231734712
+          },
+          {
+            "dim_territory[territory_name]": "Canada",
+            "[receita]": 13457682.9835,
+            "[participacao]": 0.14218189378740614
+          },
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 10175870.7357,
+            "[participacao]": 0.10750918816497412
+          },
+          {
+            "dim_territory[territory_name]": "Central",
+            "[receita]": 6761069.9477,
+            "[participacao]": 0.07143144405851468
+          },
+          {
+            "dim_territory[territory_name]": "Southeast",
+            "[receita]": 6710273.2195,
+            "[participacao]": 0.07089477106491426
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 6688589.8658,
+            "[participacao]": 0.070665684059632
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 6114241.3579,
+            "[participacao]": 0.06459762920596099
+          },
+          {
+            "dim_territory[territory_name]": "Northeast",
+            "[receita]": 5675571.1632,
+            "[participacao]": 0.0599630305824827
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 4382176.508,
+            "[participacao]": 0.04629817447639703
+          }
+        ]
+      },
+      "2024_europe_loja": {
+        "totais": [
+          {
+            "[receita]": 6322513.1522,
+            "[pedidos]": 295,
+            "[unidades]": 21180,
+            "[ticket]": 21432.248,
+            "[desconto]": 88123.593,
+            "[clientes]": 104,
+            "[taxa_desconto]": 0.013746464899291483,
+            "[top5]": 0.19996169388118779
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 4879726.0248,
+            "[participacao]": 0.7718016407924808
+          },
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 1170688.5196,
+            "[participacao]": 0.18516189550236742
+          },
+          {
+            "dim_product[category_name]": "Clothing",
+            "[receita]": 190263.1782,
+            "[participacao]": 0.03009296677125859
+          },
+          {
+            "dim_product[category_name]": "Accessories",
+            "[receita]": 81835.4296,
+            "[participacao]": 0.012943496933893179
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 2705288.5831,
+            "[participacao]": 0.4278818434974168
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 2233702.6983,
+            "[participacao]": 0.3532934838613589
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 1383521.8708,
+            "[participacao]": 0.21882467264122427
+          }
+        ]
+      },
+      "2023_pacific_pessoa_bikes": {
+        "totais": [
+          {
+            "[receita]": 2114048.3731,
+            "[pedidos]": 889,
+            "[unidades]": 889,
+            "[ticket]": 2378.0072,
+            "[desconto]": 0.0,
+            "[clientes]": 889,
+            "[taxa_desconto]": 0.0,
+            "[top5]": 0.3317525412020573
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Bikes",
+            "[receita]": 2114048.3731,
+            "[participacao]": 1.0
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 2114048.3731,
+            "[participacao]": 1.0
+          }
+        ]
+      },
+      "2024_components_loja": {
+        "totais": [
+          {
+            "[receita]": 5612935.3405,
+            "[pedidos]": 1181,
+            "[unidades]": 24707,
+            "[ticket]": 4752.6972,
+            "[desconto]": 4212.9922,
+            "[clientes]": 499,
+            "[taxa_desconto]": 0.0007500233126254184,
+            "[top5]": 0.26848217279940356
+          }
+        ],
+        "categorias": [
+          {
+            "dim_product[category_name]": "Components",
+            "[receita]": 5612935.3405,
+            "[participacao]": 1.0
+          }
+        ],
+        "territorios": [
+          {
+            "dim_territory[territory_name]": "Southwest",
+            "[receita]": 1190042.1606,
+            "[participacao]": 0.21201779254666972
+          },
+          {
+            "dim_territory[territory_name]": "Canada",
+            "[receita]": 987020.4385,
+            "[participacao]": 0.17584746280224853
+          },
+          {
+            "dim_territory[territory_name]": "Northwest",
+            "[receita]": 884592.3283,
+            "[participacao]": 0.15759888091303054
+          },
+          {
+            "dim_territory[territory_name]": "France",
+            "[receita]": 524735.4416,
+            "[participacao]": 0.09348681389820832
+          },
+          {
+            "dim_territory[territory_name]": "Northeast",
+            "[receita]": 456916.8761,
+            "[participacao]": 0.08140426503813919
+          },
+          {
+            "dim_territory[territory_name]": "Central",
+            "[receita]": 418168.4704,
+            "[participacao]": 0.07450085294635686
+          },
+          {
+            "dim_territory[territory_name]": "United Kingdom",
+            "[receita]": 388597.0716,
+            "[participacao]": 0.06923241548786196
+          },
+          {
+            "dim_territory[territory_name]": "Southeast",
+            "[receita]": 367045.1357,
+            "[participacao]": 0.06539272473915647
+          },
+          {
+            "dim_territory[territory_name]": "Germany",
+            "[receita]": 257356.0064,
+            "[participacao]": 0.04585052041185187
+          },
+          {
+            "dim_territory[territory_name]": "Australia",
+            "[receita]": 138461.4113,
+            "[participacao]": 0.024668271216476523
+          }
+        ]
+      }
+    },
+    "anos": [
+      {
+        "dim_date[year]": 2022,
+        "[receita]": 14561051.5912,
+        "[crescimento]": null
+      },
+      {
+        "dim_date[year]": 2023,
+        "[receita]": 31604921.9438,
+        "[crescimento]": null
+      },
+      {
+        "dim_date[year]": 2024,
+        "[receita]": 43671889.491,
+        "[crescimento]": 0.38180659229779246
+      },
+      {
+        "dim_date[year]": 2025,
+        "[receita]": 20008518.3612,
+        "[crescimento]": null
+      }
+    ],
+    "offline_identico_ao_depois": true
+  },
+  "granularidade_diaria": {
+    "resumo": {
+      "mar2023": {
+        "dias_com_venda": 31,
+        "primeira_data": "2023-03-01T00:00:00",
+        "ultima_data": "2023-03-31T00:00:00",
+        "soma_diaria": 2975748.2386000003,
+        "total_mensal": 2975748.2386,
+        "soma_confere": true
+      },
+      "mar2024": {
+        "dias_com_venda": 31,
+        "primeira_data": "2024-03-01T00:00:00",
+        "ultima_data": "2024-03-31T00:00:00",
+        "soma_diaria": 3407037.4112,
+        "total_mensal": 3407037.4112,
+        "soma_confere": true
+      },
+      "mar2024_europe": {
+        "dias_com_venda": 30,
+        "primeira_data": "2024-03-01T00:00:00",
+        "ultima_data": "2024-03-31T00:00:00",
+        "soma_diaria": 478769.7822,
+        "total_mensal": 478769.7822,
+        "soma_confere": true
+      },
+      "mar2024_europe_loja": {
+        "dias_com_venda": 1,
+        "primeira_data": "2024-03-29T00:00:00",
+        "ultima_data": "2024-03-29T00:00:00",
+        "soma_diaria": 300351.1111,
+        "total_mensal": 300351.1111,
+        "soma_confere": true
+      },
+      "dez2023": {
+        "dias_com_venda": 31,
+        "primeira_data": "2023-12-01T00:00:00",
+        "ultima_data": "2023-12-31T00:00:00",
+        "soma_diaria": 2829404.8189,
+        "total_mensal": 2829404.8189,
+        "soma_confere": true
+      },
+      "jan2024": {
+        "dias_com_venda": 31,
+        "primeira_data": "2024-01-01T00:00:00",
+        "ultima_data": "2024-01-31T00:00:00",
+        "soma_diaria": 2087872.4623,
+        "total_mensal": 2087872.4623,
+        "soma_confere": true
+      },
+      "mai2022": {
+        "dias_com_venda": 2,
+        "primeira_data": "2022-05-30T00:00:00",
+        "ultima_data": "2022-05-31T00:00:00",
+        "soma_diaria": 517737.43690000003,
+        "total_mensal": 517737.4369,
+        "soma_confere": true
+      },
+      "jun2025": {
+        "dias_com_venda": 29,
+        "primeira_data": "2025-06-01T00:00:00",
+        "ultima_data": "2025-06-29T00:00:00",
+        "soma_diaria": 47491.55,
+        "total_mensal": 47491.55,
+        "soma_confere": true
+      }
+    },
+    "consultas_e_resultados": {
+      "mar2023": {
+        "dias": [
+          {
+            "dim_date[full_date]": "2023-03-01T00:00:00",
+            "[receita]": 10556.53,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2023-03-02T00:00:00",
+            "[receita]": 29121.9782,
+            "[pedidos]": 9
+          },
+          {
+            "dim_date[full_date]": "2023-03-03T00:00:00",
+            "[receita]": 24641.33,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2023-03-04T00:00:00",
+            "[receita]": 17688.07,
+            "[pedidos]": 5
+          },
+          {
+            "dim_date[full_date]": "2023-03-05T00:00:00",
+            "[receita]": 14833.8982,
+            "[pedidos]": 5
+          },
+          {
+            "dim_date[full_date]": "2023-03-06T00:00:00",
+            "[receita]": 26039.5264,
+            "[pedidos]": 9
+          },
+          {
+            "dim_date[full_date]": "2023-03-07T00:00:00",
+            "[receita]": 10734.81,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2023-03-08T00:00:00",
+            "[receita]": 17891.35,
+            "[pedidos]": 5
+          },
+          {
+            "dim_date[full_date]": "2023-03-09T00:00:00",
+            "[receita]": 14808.8982,
+            "[pedidos]": 5
+          },
+          {
+            "dim_date[full_date]": "2023-03-10T00:00:00",
+            "[receita]": 20884.78,
+            "[pedidos]": 6
+          },
+          {
+            "dim_date[full_date]": "2023-03-11T00:00:00",
+            "[receita]": 36774.3364,
+            "[pedidos]": 12
+          },
+          {
+            "dim_date[full_date]": "2023-03-12T00:00:00",
+            "[receita]": 13931.52,
+            "[pedidos]": 4
+          },
+          {
+            "dim_date[full_date]": "2023-03-13T00:00:00",
+            "[receita]": 7855.6382,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2023-03-14T00:00:00",
+            "[receita]": 46135.95,
+            "[pedidos]": 13
+          },
+          {
+            "dim_date[full_date]": "2023-03-15T00:00:00",
+            "[receita]": 24309.77,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2023-03-16T00:00:00",
+            "[receita]": 31847.87,
+            "[pedidos]": 9
+          },
+          {
+            "dim_date[full_date]": "2023-03-17T00:00:00",
+            "[receita]": 22168.7182,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2023-03-18T00:00:00",
+            "[receita]": 11230.6282,
+            "[pedidos]": 4
+          },
+          {
+            "dim_date[full_date]": "2023-03-19T00:00:00",
+            "[receita]": 33196.0664,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2023-03-20T00:00:00",
+            "[receita]": 14630.6182,
+            "[pedidos]": 5
+          },
+          {
+            "dim_date[full_date]": "2023-03-21T00:00:00",
+            "[receita]": 14134.8,
+            "[pedidos]": 4
+          },
+          {
+            "dim_date[full_date]": "2023-03-22T00:00:00",
+            "[receita]": 32725.2482,
+            "[pedidos]": 10
+          },
+          {
+            "dim_date[full_date]": "2023-03-23T00:00:00",
+            "[receita]": 11230.6282,
+            "[pedidos]": 4
+          },
+          {
+            "dim_date[full_date]": "2023-03-24T00:00:00",
+            "[receita]": 22307.9764,
+            "[pedidos]": 8
+          },
+          {
+            "dim_date[full_date]": "2023-03-25T00:00:00",
+            "[receita]": 14313.08,
+            "[pedidos]": 4
+          },
+          {
+            "dim_date[full_date]": "2023-03-26T00:00:00",
+            "[receita]": 32001.15,
+            "[pedidos]": 9
+          },
+          {
+            "dim_date[full_date]": "2023-03-27T00:00:00",
+            "[receita]": 16410.3746,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2023-03-28T00:00:00",
+            "[receita]": 38979.41,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2023-03-29T00:00:00",
+            "[receita]": 40174.3264,
+            "[pedidos]": 13
+          },
+          {
+            "dim_date[full_date]": "2023-03-30T00:00:00",
+            "[receita]": 2306297.6082,
+            "[pedidos]": 97
+          },
+          {
+            "dim_date[full_date]": "2023-03-31T00:00:00",
+            "[receita]": 17891.35,
+            "[pedidos]": 5
+          }
+        ],
+        "mes": [
+          {
+            "[receita]": 2975748.2386,
+            "[pedidos]": 304
+          }
+        ]
+      },
+      "mar2024": {
+        "dias": [
+          {
+            "dim_date[full_date]": "2024-03-01T00:00:00",
+            "[receita]": 8195.6507,
+            "[pedidos]": 5
+          },
+          {
+            "dim_date[full_date]": "2024-03-02T00:00:00",
+            "[receita]": 19375.0342,
+            "[pedidos]": 12
+          },
+          {
+            "dim_date[full_date]": "2024-03-03T00:00:00",
+            "[receita]": 16363.3034,
+            "[pedidos]": 10
+          },
+          {
+            "dim_date[full_date]": "2024-03-04T00:00:00",
+            "[receita]": 8413.0982,
+            "[pedidos]": 5
+          },
+          {
+            "dim_date[full_date]": "2024-03-05T00:00:00",
+            "[receita]": 18831.5103,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2024-03-06T00:00:00",
+            "[receita]": 23720.8823,
+            "[pedidos]": 13
+          },
+          {
+            "dim_date[full_date]": "2024-03-07T00:00:00",
+            "[receita]": 19119.8052,
+            "[pedidos]": 10
+          },
+          {
+            "dim_date[full_date]": "2024-03-08T00:00:00",
+            "[receita]": 12316.9106,
+            "[pedidos]": 6
+          },
+          {
+            "dim_date[full_date]": "2024-03-09T00:00:00",
+            "[receita]": 24067.653,
+            "[pedidos]": 13
+          },
+          {
+            "dim_date[full_date]": "2024-03-10T00:00:00",
+            "[receita]": 12622.5988,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2024-03-11T00:00:00",
+            "[receita]": 29402.3356,
+            "[pedidos]": 18
+          },
+          {
+            "dim_date[full_date]": "2024-03-12T00:00:00",
+            "[receita]": 13693.5809,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2024-03-13T00:00:00",
+            "[receita]": 16742.0717,
+            "[pedidos]": 10
+          },
+          {
+            "dim_date[full_date]": "2024-03-14T00:00:00",
+            "[receita]": 13911.0284,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2024-03-15T00:00:00",
+            "[receita]": 25764.1939,
+            "[pedidos]": 16
+          },
+          {
+            "dim_date[full_date]": "2024-03-16T00:00:00",
+            "[receita]": 22504.5113,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2024-03-17T00:00:00",
+            "[receita]": 11094.4003,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2024-03-18T00:00:00",
+            "[receita]": 13772.0056,
+            "[pedidos]": 9
+          },
+          {
+            "dim_date[full_date]": "2024-03-19T00:00:00",
+            "[receita]": 5530.97,
+            "[pedidos]": 5
+          },
+          {
+            "dim_date[full_date]": "2024-03-20T00:00:00",
+            "[receita]": 8453.555,
+            "[pedidos]": 6
+          },
+          {
+            "dim_date[full_date]": "2024-03-21T00:00:00",
+            "[receita]": 10159.7657,
+            "[pedidos]": 6
+          },
+          {
+            "dim_date[full_date]": "2024-03-22T00:00:00",
+            "[receita]": 27973.8644,
+            "[pedidos]": 15
+          },
+          {
+            "dim_date[full_date]": "2024-03-23T00:00:00",
+            "[receita]": 23318.8641,
+            "[pedidos]": 15
+          },
+          {
+            "dim_date[full_date]": "2024-03-24T00:00:00",
+            "[receita]": 11434.9153,
+            "[pedidos]": 9
+          },
+          {
+            "dim_date[full_date]": "2024-03-25T00:00:00",
+            "[receita]": 19600.3645,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2024-03-26T00:00:00",
+            "[receita]": 15940.9463,
+            "[pedidos]": 8
+          },
+          {
+            "dim_date[full_date]": "2024-03-27T00:00:00",
+            "[receita]": 11510.115,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2024-03-28T00:00:00",
+            "[receita]": 17193.4717,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2024-03-29T00:00:00",
+            "[receita]": 2902832.6855,
+            "[pedidos]": 147
+          },
+          {
+            "dim_date[full_date]": "2024-03-30T00:00:00",
+            "[receita]": 21870.7934,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2024-03-31T00:00:00",
+            "[receita]": 21306.5259,
+            "[pedidos]": 15
+          }
+        ],
+        "mes": [
+          {
+            "[receita]": 3407037.4112,
+            "[pedidos]": 443
+          }
+        ]
+      },
+      "mar2024_europe": {
+        "dias": [
+          {
+            "dim_date[full_date]": "2024-03-01T00:00:00",
+            "[receita]": 3182.0,
+            "[pedidos]": 2
+          },
+          {
+            "dim_date[full_date]": "2024-03-02T00:00:00",
+            "[receita]": 10506.5364,
+            "[pedidos]": 6
+          },
+          {
+            "dim_date[full_date]": "2024-03-03T00:00:00",
+            "[receita]": 5120.9553,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2024-03-04T00:00:00",
+            "[receita]": 3182.0,
+            "[pedidos]": 2
+          },
+          {
+            "dim_date[full_date]": "2024-03-06T00:00:00",
+            "[receita]": 9550.7417,
+            "[pedidos]": 5
+          },
+          {
+            "dim_date[full_date]": "2024-03-07T00:00:00",
+            "[receita]": 6586.1892,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2024-03-08T00:00:00",
+            "[receita]": 2049.0982,
+            "[pedidos]": 1
+          },
+          {
+            "dim_date[full_date]": "2024-03-09T00:00:00",
+            "[receita]": 11577.5185,
+            "[pedidos]": 6
+          },
+          {
+            "dim_date[full_date]": "2024-03-10T00:00:00",
+            "[receita]": 2964.5525,
+            "[pedidos]": 2
+          },
+          {
+            "dim_date[full_date]": "2024-03-11T00:00:00",
+            "[receita]": 14121.6146,
+            "[pedidos]": 9
+          },
+          {
+            "dim_date[full_date]": "2024-03-12T00:00:00",
+            "[receita]": 2854.4096,
+            "[pedidos]": 2
+          },
+          {
+            "dim_date[full_date]": "2024-03-13T00:00:00",
+            "[receita]": 6806.475,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2024-03-14T00:00:00",
+            "[receita]": 7696.7696,
+            "[pedidos]": 4
+          },
+          {
+            "dim_date[full_date]": "2024-03-15T00:00:00",
+            "[receita]": 5625.35,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2024-03-16T00:00:00",
+            "[receita]": 6279.7589,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2024-03-17T00:00:00",
+            "[receita]": 4398.0682,
+            "[pedidos]": 4
+          },
+          {
+            "dim_date[full_date]": "2024-03-18T00:00:00",
+            "[receita]": 6819.3996,
+            "[pedidos]": 5
+          },
+          {
+            "dim_date[full_date]": "2024-03-19T00:00:00",
+            "[receita]": 2964.5525,
+            "[pedidos]": 2
+          },
+          {
+            "dim_date[full_date]": "2024-03-20T00:00:00",
+            "[receita]": 2443.35,
+            "[pedidos]": 1
+          },
+          {
+            "dim_date[full_date]": "2024-03-21T00:00:00",
+            "[receita]": 5146.115,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2024-03-22T00:00:00",
+            "[receita]": 7327.6775,
+            "[pedidos]": 4
+          },
+          {
+            "dim_date[full_date]": "2024-03-23T00:00:00",
+            "[receita]": 6797.0782,
+            "[pedidos]": 5
+          },
+          {
+            "dim_date[full_date]": "2024-03-24T00:00:00",
+            "[receita]": 2000.875,
+            "[pedidos]": 2
+          },
+          {
+            "dim_date[full_date]": "2024-03-25T00:00:00",
+            "[receita]": 2964.5525,
+            "[pedidos]": 2
+          },
+          {
+            "dim_date[full_date]": "2024-03-26T00:00:00",
+            "[receita]": 5363.5625,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2024-03-27T00:00:00",
+            "[receita]": 5363.5625,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2024-03-28T00:00:00",
+            "[receita]": 11289.5264,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2024-03-29T00:00:00",
+            "[receita]": 307458.5028,
+            "[pedidos]": 18
+          },
+          {
+            "dim_date[full_date]": "2024-03-30T00:00:00",
+            "[receita]": 6544.6875,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2024-03-31T00:00:00",
+            "[receita]": 3784.3025,
+            "[pedidos]": 4
+          }
+        ],
+        "mes": [
+          {
+            "[receita]": 478769.7822,
+            "[pedidos]": 120
+          }
+        ]
+      },
+      "mar2024_europe_loja": {
+        "dias": [
+          {
+            "dim_date[full_date]": "2024-03-29T00:00:00",
+            "[receita]": 300351.1111,
+            "[pedidos]": 14
+          }
+        ],
+        "mes": [
+          {
+            "[receita]": 300351.1111,
+            "[pedidos]": 14
+          }
+        ]
+      },
+      "dez2023": {
+        "dias": [
+          {
+            "dim_date[full_date]": "2023-12-01T00:00:00",
+            "[receita]": 19703.4831,
+            "[pedidos]": 12
+          },
+          {
+            "dim_date[full_date]": "2023-12-02T00:00:00",
+            "[receita]": 13519.6149,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2023-12-03T00:00:00",
+            "[receita]": 18628.9732,
+            "[pedidos]": 8
+          },
+          {
+            "dim_date[full_date]": "2023-12-04T00:00:00",
+            "[receita]": 13497.2935,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2023-12-05T00:00:00",
+            "[receita]": 4363.125,
+            "[pedidos]": 2
+          },
+          {
+            "dim_date[full_date]": "2023-12-06T00:00:00",
+            "[receita]": 14623.171,
+            "[pedidos]": 9
+          },
+          {
+            "dim_date[full_date]": "2023-12-07T00:00:00",
+            "[receita]": 15733.2823,
+            "[pedidos]": 10
+          },
+          {
+            "dim_date[full_date]": "2023-12-08T00:00:00",
+            "[receita]": 18141.6891,
+            "[pedidos]": 9
+          },
+          {
+            "dim_date[full_date]": "2023-12-09T00:00:00",
+            "[receita]": 15558.2714,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2023-12-10T00:00:00",
+            "[receita]": 13976.5285,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2023-12-11T00:00:00",
+            "[receita]": 13254.6863,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2023-12-12T00:00:00",
+            "[receita]": 20861.731,
+            "[pedidos]": 12
+          },
+          {
+            "dim_date[full_date]": "2023-12-13T00:00:00",
+            "[receita]": 12339.232,
+            "[pedidos]": 6
+          },
+          {
+            "dim_date[full_date]": "2023-12-14T00:00:00",
+            "[receita]": 15997.9081,
+            "[pedidos]": 10
+          },
+          {
+            "dim_date[full_date]": "2023-12-15T00:00:00",
+            "[receita]": 20057.2781,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2023-12-16T00:00:00",
+            "[receita]": 11047.222,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2023-12-17T00:00:00",
+            "[receita]": 12972.2078,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2023-12-18T00:00:00",
+            "[receita]": 9418.2774,
+            "[pedidos]": 5
+          },
+          {
+            "dim_date[full_date]": "2023-12-19T00:00:00",
+            "[receita]": 15176.8338,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2023-12-20T00:00:00",
+            "[receita]": 12316.1685,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2023-12-21T00:00:00",
+            "[receita]": 16608.7489,
+            "[pedidos]": 10
+          },
+          {
+            "dim_date[full_date]": "2023-12-22T00:00:00",
+            "[receita]": 21357.5874,
+            "[pedidos]": 14
+          },
+          {
+            "dim_date[full_date]": "2023-12-23T00:00:00",
+            "[receita]": 13759.081,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2023-12-24T00:00:00",
+            "[receita]": 6298.1971,
+            "[pedidos]": 4
+          },
+          {
+            "dim_date[full_date]": "2023-12-25T00:00:00",
+            "[receita]": 20300.6274,
+            "[pedidos]": 10
+          },
+          {
+            "dim_date[full_date]": "2023-12-26T00:00:00",
+            "[receita]": 5275.4382,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2023-12-27T00:00:00",
+            "[receita]": 11450.5678,
+            "[pedidos]": 5
+          },
+          {
+            "dim_date[full_date]": "2023-12-28T00:00:00",
+            "[receita]": 13474.23,
+            "[pedidos]": 8
+          },
+          {
+            "dim_date[full_date]": "2023-12-29T00:00:00",
+            "[receita]": 9240.4282,
+            "[pedidos]": 6
+          },
+          {
+            "dim_date[full_date]": "2023-12-30T00:00:00",
+            "[receita]": 17468.5392,
+            "[pedidos]": 8
+          },
+          {
+            "dim_date[full_date]": "2023-12-31T00:00:00",
+            "[receita]": 2402984.3967,
+            "[pedidos]": 142
+          }
+        ],
+        "mes": [
+          {
+            "[receita]": 2829404.8189,
+            "[pedidos]": 378
+          }
+        ]
+      },
+      "jan2024": {
+        "dias": [
+          {
+            "dim_date[full_date]": "2024-01-01T00:00:00",
+            "[receita]": 19623.8971,
+            "[pedidos]": 10
+          },
+          {
+            "dim_date[full_date]": "2024-01-02T00:00:00",
+            "[receita]": 11302.451,
+            "[pedidos]": 9
+          },
+          {
+            "dim_date[full_date]": "2024-01-03T00:00:00",
+            "[receita]": 30851.0645,
+            "[pedidos]": 17
+          },
+          {
+            "dim_date[full_date]": "2024-01-04T00:00:00",
+            "[receita]": 16834.8213,
+            "[pedidos]": 8
+          },
+          {
+            "dim_date[full_date]": "2024-01-05T00:00:00",
+            "[receita]": 22601.3742,
+            "[pedidos]": 14
+          },
+          {
+            "dim_date[full_date]": "2024-01-06T00:00:00",
+            "[receita]": 15937.8052,
+            "[pedidos]": 8
+          },
+          {
+            "dim_date[full_date]": "2024-01-07T00:00:00",
+            "[receita]": 17215.7931,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2024-01-08T00:00:00",
+            "[receita]": 20491.4012,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2024-01-09T00:00:00",
+            "[receita]": 14937.3677,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2024-01-10T00:00:00",
+            "[receita]": 8351.1785,
+            "[pedidos]": 4
+          },
+          {
+            "dim_date[full_date]": "2024-01-11T00:00:00",
+            "[receita]": 18597.0887,
+            "[pedidos]": 10
+          },
+          {
+            "dim_date[full_date]": "2024-01-12T00:00:00",
+            "[receita]": 20359.7088,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2024-01-13T00:00:00",
+            "[receita]": 18595.1853,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2024-01-14T00:00:00",
+            "[receita]": 18592.0442,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2024-01-15T00:00:00",
+            "[receita]": 8241.0356,
+            "[pedidos]": 4
+          },
+          {
+            "dim_date[full_date]": "2024-01-16T00:00:00",
+            "[receita]": 24793.3784,
+            "[pedidos]": 12
+          },
+          {
+            "dim_date[full_date]": "2024-01-17T00:00:00",
+            "[receita]": 24439.5834,
+            "[pedidos]": 13
+          },
+          {
+            "dim_date[full_date]": "2024-01-18T00:00:00",
+            "[receita]": 19122.6435,
+            "[pedidos]": 10
+          },
+          {
+            "dim_date[full_date]": "2024-01-19T00:00:00",
+            "[receita]": 17484.3021,
+            "[pedidos]": 10
+          },
+          {
+            "dim_date[full_date]": "2024-01-20T00:00:00",
+            "[receita]": 20287.6502,
+            "[pedidos]": 13
+          },
+          {
+            "dim_date[full_date]": "2024-01-21T00:00:00",
+            "[receita]": 21481.0103,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2024-01-22T00:00:00",
+            "[receita]": 4009.33,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2024-01-23T00:00:00",
+            "[receita]": 19663.0263,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2024-01-24T00:00:00",
+            "[receita]": 28936.5003,
+            "[pedidos]": 15
+          },
+          {
+            "dim_date[full_date]": "2024-01-25T00:00:00",
+            "[receita]": 10067.7582,
+            "[pedidos]": 7
+          },
+          {
+            "dim_date[full_date]": "2024-01-26T00:00:00",
+            "[receita]": 5363.5625,
+            "[pedidos]": 3
+          },
+          {
+            "dim_date[full_date]": "2024-01-27T00:00:00",
+            "[receita]": 12771.5681,
+            "[pedidos]": 8
+          },
+          {
+            "dim_date[full_date]": "2024-01-28T00:00:00",
+            "[receita]": 1573991.4236,
+            "[pedidos]": 115
+          },
+          {
+            "dim_date[full_date]": "2024-01-29T00:00:00",
+            "[receita]": 19707.6691,
+            "[pedidos]": 11
+          },
+          {
+            "dim_date[full_date]": "2024-01-30T00:00:00",
+            "[receita]": 11315.731,
+            "[pedidos]": 6
+          },
+          {
+            "dim_date[full_date]": "2024-01-31T00:00:00",
+            "[receita]": 11905.1089,
+            "[pedidos]": 6
+          }
+        ],
+        "mes": [
+          {
+            "[receita]": 2087872.4623,
+            "[pedidos]": 400
+          }
+        ]
+      },
+      "mai2022": {
+        "dias": [
+          {
+            "dim_date[full_date]": "2022-05-30T00:00:00",
+            "[receita]": 503805.9169,
+            "[pedidos]": 43
+          },
+          {
+            "dim_date[full_date]": "2022-05-31T00:00:00",
+            "[receita]": 13931.52,
+            "[pedidos]": 4
+          }
+        ],
+        "mes": [
+          {
+            "[receita]": 517737.4369,
+            "[pedidos]": 47
+          }
+        ]
+      },
+      "jun2025": {
+        "dias": [
+          {
+            "dim_date[full_date]": "2025-06-01T00:00:00",
+            "[receita]": 1796.83,
+            "[pedidos]": 34
+          },
+          {
+            "dim_date[full_date]": "2025-06-02T00:00:00",
+            "[receita]": 1301.33,
+            "[pedidos]": 24
+          },
+          {
+            "dim_date[full_date]": "2025-06-03T00:00:00",
+            "[receita]": 1231.61,
+            "[pedidos]": 29
+          },
+          {
+            "dim_date[full_date]": "2025-06-04T00:00:00",
+            "[receita]": 1714.65,
+            "[pedidos]": 30
+          },
+          {
+            "dim_date[full_date]": "2025-06-05T00:00:00",
+            "[receita]": 1318.51,
+            "[pedidos]": 29
+          },
+          {
+            "dim_date[full_date]": "2025-06-06T00:00:00",
+            "[receita]": 2525.87,
+            "[pedidos]": 51
+          },
+          {
+            "dim_date[full_date]": "2025-06-07T00:00:00",
+            "[receita]": 1045.6,
+            "[pedidos]": 26
+          },
+          {
+            "dim_date[full_date]": "2025-06-08T00:00:00",
+            "[receita]": 1470.51,
+            "[pedidos]": 28
+          },
+          {
+            "dim_date[full_date]": "2025-06-09T00:00:00",
+            "[receita]": 1423.14,
+            "[pedidos]": 33
+          },
+          {
+            "dim_date[full_date]": "2025-06-10T00:00:00",
+            "[receita]": 1817.93,
+            "[pedidos]": 30
+          },
+          {
+            "dim_date[full_date]": "2025-06-11T00:00:00",
+            "[receita]": 949.64,
+            "[pedidos]": 19
+          },
+          {
+            "dim_date[full_date]": "2025-06-12T00:00:00",
+            "[receita]": 1909.99,
+            "[pedidos]": 33
+          },
+          {
+            "dim_date[full_date]": "2025-06-13T00:00:00",
+            "[receita]": 1379.5,
+            "[pedidos]": 34
+          },
+          {
+            "dim_date[full_date]": "2025-06-14T00:00:00",
+            "[receita]": 1623.17,
+            "[pedidos]": 32
+          },
+          {
+            "dim_date[full_date]": "2025-06-15T00:00:00",
+            "[receita]": 1927.94,
+            "[pedidos]": 39
+          },
+          {
+            "dim_date[full_date]": "2025-06-16T00:00:00",
+            "[receita]": 1364.4,
+            "[pedidos]": 29
+          },
+          {
+            "dim_date[full_date]": "2025-06-17T00:00:00",
+            "[receita]": 2059.63,
+            "[pedidos]": 35
+          },
+          {
+            "dim_date[full_date]": "2025-06-18T00:00:00",
+            "[receita]": 1821.77,
+            "[pedidos]": 30
+          },
+          {
+            "dim_date[full_date]": "2025-06-19T00:00:00",
+            "[receita]": 1153.38,
+            "[pedidos]": 27
+          },
+          {
+            "dim_date[full_date]": "2025-06-20T00:00:00",
+            "[receita]": 1823.92,
+            "[pedidos]": 32
+          },
+          {
+            "dim_date[full_date]": "2025-06-21T00:00:00",
+            "[receita]": 1505.83,
+            "[pedidos]": 30
+          },
+          {
+            "dim_date[full_date]": "2025-06-22T00:00:00",
+            "[receita]": 1937.95,
+            "[pedidos]": 40
+          },
+          {
+            "dim_date[full_date]": "2025-06-23T00:00:00",
+            "[receita]": 1351.26,
+            "[pedidos]": 24
+          },
+          {
+            "dim_date[full_date]": "2025-06-24T00:00:00",
+            "[receita]": 1817.99,
+            "[pedidos]": 32
+          },
+          {
+            "dim_date[full_date]": "2025-06-25T00:00:00",
+            "[receita]": 1502.85,
+            "[pedidos]": 29
+          },
+          {
+            "dim_date[full_date]": "2025-06-26T00:00:00",
+            "[receita]": 1747.67,
+            "[pedidos]": 32
+          },
+          {
+            "dim_date[full_date]": "2025-06-27T00:00:00",
+            "[receita]": 1847.46,
+            "[pedidos]": 31
+          },
+          {
+            "dim_date[full_date]": "2025-06-28T00:00:00",
+            "[receita]": 1477.61,
+            "[pedidos]": 23
+          },
+          {
+            "dim_date[full_date]": "2025-06-29T00:00:00",
+            "[receita]": 2643.61,
+            "[pedidos]": 40
+          }
+        ],
+        "mes": [
+          {
+            "[receita]": 47491.55,
+            "[pedidos]": 905
+          }
+        ]
+      }
+    }
+  },
+  "layout": {
+    "paginas": [
+      {
+        "pagina": "2. Evolução das vendas",
+        "visuais": 20,
+        "fora_do_canvas": 0,
+        "sobreposicoes_area_analitica": 0,
+        "tabulacao_unica": true
+      },
+      {
+        "pagina": "3. Produtos e categorias",
+        "visuais": 22,
+        "fora_do_canvas": 0,
+        "sobreposicoes_area_analitica": 0,
+        "tabulacao_unica": true
+      },
+      {
+        "pagina": "4. Territórios e clientes",
+        "visuais": 18,
+        "fora_do_canvas": 0,
+        "sobreposicoes_area_analitica": 0,
+        "tabulacao_unica": true
+      },
+      {
+        "pagina": "1. Visão executiva",
+        "visuais": 20,
+        "fora_do_canvas": 0,
+        "sobreposicoes_area_analitica": 0,
+        "tabulacao_unica": true
+      }
+    ],
+    "arquivos_anteriores_protegidos": 40
+  },
+  "schemas": {
+    "json_validados": 87,
+    "erros": [],
+    "validacao_compativel_2_14_com_schema_2_12": [
+      "dashboard_adventureworks.Report\\definition\\pages\\094a4389-e13f-53b4-9\\visuals\\15dfda2e-d702-53c5-9\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\094a4389-e13f-53b4-9\\visuals\\3b7456fa-2ca6-5a73-b\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\094a4389-e13f-53b4-9\\visuals\\8cc34c62-38f0-5ca7-9\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\094a4389-e13f-53b4-9\\visuals\\9c6e14d2b13e448591fa\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\0c9df818-4b5f-576f-a\\visuals\\01053d43-2d4e-5048-9\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\0c9df818-4b5f-576f-a\\visuals\\8dc2e292-7167-5b44-9\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\0c9df818-4b5f-576f-a\\visuals\\c32d1423-88da-5a67-9\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\0de72648-ce2c-5b92-b\\visuals\\4643dda8-a3b9-5866-8\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\0de72648-ce2c-5b92-b\\visuals\\e1dbcc33-c493-5438-a\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\31fbd45c-4884-5d84-8\\visuals\\45c404ae-0432-5421-8\\visual.json",
+      "dashboard_adventureworks.Report\\definition\\pages\\31fbd45c-4884-5d84-8\\visuals\\bf6347f5-a0cb-5974-8\\visual.json"
+    ]
+  },
+  "limite_schema": "11 visuais 2.14.0 validados por compatibilidade com schema público 2.12.0; URL pública 2.14.0 retornou HTTP 404. Todos foram carregados e renderizados no Desktop 2.159.883.0.",
+  "testes_de_interacao": [
+    {
+      "id": "U01",
+      "pagina": 1,
+      "acao": "Clique comum em mar/2024, antes da mudança",
+      "resultado": "US$ 3.407.037,41, 443 pedidos; sem dias e sem opção de drill no menu. Defeito reproduzido."
+    },
+    {
+      "id": "U02",
+      "pagina": 1,
+      "acao": "Botão direito em mar/2023 → Fazer drill down → ↑",
+      "resultado": "01–31/03/2023; título diário; cartões globais mantidos; retorno mensal."
+    },
+    {
+      "id": "U03",
+      "pagina": 1,
+      "acao": "Modo de drill ativado e clique em mar/2024 → ↑",
+      "resultado": "Dias de março/2024 e retorno. A ativação não foi assumida como estado padrão da cópia reaberta."
+    },
+    {
+      "id": "U04",
+      "pagina": 1,
+      "acao": "2024 + Europe + Loja; mar/2024 → dias → ↑",
+      "resultado": "29/03/2024 é o único dia com venda no recorte; filtros e cartões (295 pedidos, 104 compradores) preservados; retorno mensal."
+    },
+    {
+      "id": "U05",
+      "pagina": "1–4",
+      "acao": "Navegadores e limpeza nativos no modo de edição",
+      "resultado": "Clique comum seleciona o botão; Ctrl+Enter aciona o destino/limpador. Texto laranja explica Ctrl+clique no modo de edição."
+    },
+    {
+      "id": "U06",
+      "pagina": "1–2",
+      "acao": "Ano, Grupo e Tipo; navegação 1→2",
+      "resultado": "Filtros sincronizados. KPI 07 e sazonalidade ignoram Ano e respeitam Grupo/Tipo; 210,76% e ticket US$ 21.432,25 em 2024/Europe/Loja."
+    },
+    {
+      "id": "U07",
+      "pagina": 2,
+      "acao": "2023 e 2024 por cliques sem Ctrl; limpar",
+      "resultado": "Seleção múltipla após configurar seleção nativa; duas linhas anuais; limpeza recupera ticket US$ 3.491,07 e crescimento 38,18%."
+    },
+    {
+      "id": "U08",
+      "pagina": 2,
+      "acao": "Pedidos: 2024→trimestre 2→abr/mai/jun→subir duas vezes; ticket: 2024→trimestres→subir",
+      "resultado": "Hierarquias funcionais. No recorte Europe/Loja: pedidos 10/18/46 no trimestre 2. Cartões/segmentadores preservados."
+    },
+    {
+      "id": "U09",
+      "pagina": 3,
+      "acao": "Categoria Accessories; navegar 3→4→3; limpar",
+      "resultado": "TOP 5 65,01%, desconto 6,69 mil e taxa 0,52%; categoria 100% do recorte. Filtro permaneceu local e foi recuperado na volta; limpeza funcionou."
+    },
+    {
+      "id": "U10",
+      "pagina": 3,
+      "acao": "Bikes→Mountain Bikes→produtos→subir duas vezes; matriz + e −",
+      "resultado": "Três níveis funcionais; nomes completos corrigidos; cartões globais preservados; matriz expande/recolhe sem perder totais."
+    },
+    {
+      "id": "U11",
+      "pagina": 4,
+      "acao": "Territórios→↑ grupos→Europe por ponto→↑→próximo nível de todos os grupos",
+      "resultado": "Grupos e territórios corretos; participação contextual; tabela permanece no recorte; restauração dos dez territórios."
+    },
+    {
+      "id": "U12",
+      "pagina": 4,
+      "acao": "Selecionar Loja na barra e clicar novamente",
+      "resultado": "Tabela e gráfico geográfico filtrados; 635 compradores e receita US$ 80.487.704,17. Segundo clique restaura totais."
+    },
+    {
+      "id": "O01",
+      "pagina": "1–4",
+      "acao": "Reabrir cópia idêntica com os cinco serviços parados",
+      "resultado": "Quatro páginas renderizadas, DAX idêntico nos onze contextos; PostgreSQL 5433 inacessível. Nenhum refresh."
+    },
+    {
+      "id": "O02",
+      "pagina": 1,
+      "acao": "Jan/2024→dias; selecionar 28/01; desfazer; ↑. Receita anual: 2024→trimestres→↑",
+      "resultado": "Título jan/2024 e eixo 01–31/01; 115 pedidos no dia 28, receita DAX US$ 1.573.991,4236; cartões e visão mensal restaurados."
+    },
+    {
+      "id": "O03",
+      "pagina": "1–2",
+      "acao": "2023+2024 sem Ctrl após reabrir; navegar e limpar",
+      "resultado": "Configuração persistiu; 18.074 pedidos e 198.377 itens; ticket combinado US$ 4.164,92 na página 2; limpeza offline funcionou."
+    }
+  ],
+  "offline": {
+    "servicos": {
+      "antes": [
+        {
+          "ID": "be8ec3a0e285",
+          "Name": "unisales-etl-airflow-apiserver-1",
+          "Service": "airflow-apiserver",
+          "State": "running",
+          "Health": "healthy"
+        },
+        {
+          "ID": "2cf421bb713e",
+          "Name": "unisales-etl-airflow-dag-processor-1",
+          "Service": "airflow-dag-processor",
+          "State": "running",
+          "Health": ""
+        },
+        {
+          "ID": "7c51eb95a6a3",
+          "Name": "unisales-etl-airflow-scheduler-1",
+          "Service": "airflow-scheduler",
+          "State": "running",
+          "Health": "healthy"
+        },
+        {
+          "ID": "1e6418d5bbc9",
+          "Name": "unisales-etl-airflow-triggerer-1",
+          "Service": "airflow-triggerer",
+          "State": "running",
+          "Health": ""
+        },
+        {
+          "ID": "acbc13aef045",
+          "Name": "unisales-etl-postgres-1",
+          "Service": "postgres",
+          "State": "running",
+          "Health": "healthy"
+        }
+      ],
+      "durante": [
+        {
+          "ID": "be8ec3a0e285",
+          "Name": "unisales-etl-airflow-apiserver-1",
+          "Service": "airflow-apiserver",
+          "State": "exited",
+          "Health": ""
+        },
+        {
+          "ID": "2cf421bb713e",
+          "Name": "unisales-etl-airflow-dag-processor-1",
+          "Service": "airflow-dag-processor",
+          "State": "exited",
+          "Health": ""
+        },
+        {
+          "ID": "7c51eb95a6a3",
+          "Name": "unisales-etl-airflow-scheduler-1",
+          "Service": "airflow-scheduler",
+          "State": "exited",
+          "Health": ""
+        },
+        {
+          "ID": "1e6418d5bbc9",
+          "Name": "unisales-etl-airflow-triggerer-1",
+          "Service": "airflow-triggerer",
+          "State": "exited",
+          "Health": ""
+        },
+        {
+          "ID": "acbc13aef045",
+          "Name": "unisales-etl-postgres-1",
+          "Service": "postgres",
+          "State": "exited",
+          "Health": ""
+        }
+      ],
+      "depois": [
+        {
+          "ID": "be8ec3a0e285",
+          "Name": "unisales-etl-airflow-apiserver-1",
+          "Service": "airflow-apiserver",
+          "State": "running",
+          "Health": "healthy"
+        },
+        {
+          "ID": "2cf421bb713e",
+          "Name": "unisales-etl-airflow-dag-processor-1",
+          "Service": "airflow-dag-processor",
+          "State": "running",
+          "Health": ""
+        },
+        {
+          "ID": "7c51eb95a6a3",
+          "Name": "unisales-etl-airflow-scheduler-1",
+          "Service": "airflow-scheduler",
+          "State": "running",
+          "Health": "healthy"
+        },
+        {
+          "ID": "1e6418d5bbc9",
+          "Name": "unisales-etl-airflow-triggerer-1",
+          "Service": "airflow-triggerer",
+          "State": "running",
+          "Health": ""
+        },
+        {
+          "ID": "acbc13aef045",
+          "Name": "unisales-etl-postgres-1",
+          "Service": "postgres",
+          "State": "running",
+          "Health": "healthy"
+        }
+      ]
+    },
+    "porta_5433_acessivel_durante": false,
+    "runs_ativos_ou_em_fila_antes": 0,
+    "runs_ativos_ou_em_fila_depois": 0,
+    "restauracao": "docker start dos mesmos IDs, PostgreSQL saudável primeiro; airflow-init não executado",
+    "copia_fechada_sem_salvar": true
+  },
+  "preservacao": {
+    "ETL_SQL_Docker_DOCX_inalterados": true,
+    "refresh_executado": false,
+    "DAG_disparada": false,
+    "22_requisitos_revisados": false,
+    "logo_sha256_preservado": "2e3bc5cce4229a637bd27411762a68d7061dc821bd3793ffefaef9de3d00349b"
+  },
+  "evidencias": {
+    "antes_1.png": {
+      "bytes": 321092,
+      "sha256": "9aea9430e269ea43e41559b30424dced460c359dccd8db089ce2e64734776e9e"
+    },
+    "antes_2.png": {
+      "bytes": 354366,
+      "sha256": "32f9071dd0688e2b4ccff5ec4c029856e4a8e9d8faab1b8d1023c5a763f61d3f"
+    },
+    "antes_3.png": {
+      "bytes": 341883,
+      "sha256": "b7fe1c8217cf70f9daca22fc2f2c22a1f9280d4c1b8b1a6833177f3a98c67ecd"
+    },
+    "antes_4.png": {
+      "bytes": 384828,
+      "sha256": "b275422d1657957501ff911bc5815aa2f89097eeff6cde577f6385a7b2868a40"
+    },
+    "categoria_accessories.png": {
+      "bytes": 337944,
+      "sha256": "b3512bf667ac222d7194a813940bc0da962afdddacb05ad1db94a7296204807f"
+    },
+    "defeito_antes_menu.png": {
+      "bytes": 275953,
+      "sha256": "451a4e4f125e7378b01dc11a26ed128127dbd5a538fe58d2880fbb7161f03eed"
+    },
+    "depois_1.png": {
+      "bytes": 325413,
+      "sha256": "2873c03eda84302de5c9bde32b2d8e50864fd70f2919ffcd3d82bbf04b1de13b"
+    },
+    "depois_2.png": {
+      "bytes": 367701,
+      "sha256": "7d38bc25b34f6efc65700710c25cd5abb8fa185b6bd325940219aa2214f0939b"
+    },
+    "depois_3_offline.png": {
+      "bytes": 368322,
+      "sha256": "e1c20d7fdc63cbecb606bba58c14e66c1668ee7662317569d7224f6395a3edb9"
+    },
+    "depois_4_offline.png": {
+      "bytes": 405805,
+      "sha256": "c1793a02bdf928320264d836469c5533014def447d1452808b46115e0abd09b1"
+    },
+    "drill_mar2023.png": {
+      "bytes": 314484,
+      "sha256": "ca1d71cc5eb00c75aa3ad40098cd51fc85caf557c1afc9d8fd0774166c01d633"
+    },
+    "drill_mar2024_filtrado.png": {
+      "bytes": 282136,
+      "sha256": "16193d3ca70463122c47ed50b1f409b2d273eefc023d3aad3d955bff0b91d26e"
+    },
+    "filtros_sincronizados.png": {
+      "bytes": 350554,
+      "sha256": "697f0cc4e78294b5029a385f6a64741a8276fb73f85d3cb679ae17997e292d40"
+    },
+    "offline_2_multiplos_anos.png": {
+      "bytes": 350906,
+      "sha256": "de98d91fc361244041543cb001f55cf0ab2c60ee8e323b7d49c73c217ffb0465"
+    },
+    "offline_jan2024_janela.png": {
+      "bytes": 284645,
+      "sha256": "1426166c3b70cd61e136150fc9cb313f15619fc089f4f5500d3ed12b94139eb6"
+    },
+    "produtos_nomes_completos.png": {
+      "bytes": 384129,
+      "sha256": "a42723997deb6f00c5efbb82a12c7416199a9841a9453be0979688020c6d3707"
+    },
+    "retorno_mensal_filtrado.png": {
+      "bytes": 308000,
+      "sha256": "7a351d918a349c90fa5eefaa805eb10d2428574b9b90bb1acd3d2f49e0890d80"
+    }
+  },
+  "limites_e_pendencias": [
+    "Revisão estética e de preferência pelo usuário antes de publicar.",
+    "Push deliberadamente não executado.",
+    "Gesto físico Ctrl+clique não injetado; tooltip e clique de seleção observados, ação equivalente Ctrl+Enter testada.",
+    "Leitura no serviço Power BI, celular e outras versões de Desktop não homologadas.",
+    "Combinações de filtros e modos alternativos de expansão não foram testados exaustivamente.",
+    "Schema público 2.14.0 indisponível; validação compatível não equivale à validação integral desse contrato."
+  ],
+  "validacao_entrega": {
+    "links_locais_validos": 34,
+    "capturas_hashes_validos": 17,
+    "fontes_PBIP": 108,
+    "arquivos_versionados_finais": 175,
+    "git_diff_check": "sem erros",
+    "gerador_fundos_sintaxe": "ok",
+    "remoto_conferido_sem_alteracao": "6d40f78d960f603a700fff7f3d003e777e87c0ba"
+  }
+}
