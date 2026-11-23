@@ -2,7 +2,7 @@
 
 Data: 23/11/2026. Branch local: `feat/marco17-redesign-dashboard`.
 
-**Estado: fontes preparadas e regressão numérica aprovada; revisão visual do candidato no Desktop pendente. Marco 17 ainda não concluído. O PBIX oficial permanece na versão estável do Marco 16.**
+**Estado: primeira passagem visual real concluída nas quatro páginas do candidato; ajustes de legibilidade preparados no gerador. Salvamento final bloqueado por falta de espaço em disco. Marco 17 ainda não concluído. O PBIX oficial permanece na versão estável do Marco 16.**
 
 ## A. Git e preservação
 
@@ -29,7 +29,7 @@ Quatro SVGs próprios, editáveis e sem textos/números/gráficos incorporados g
 
 Foram coletadas novas capturas antes no Desktop, com a janela maximizada, Ajustar à página e painéis recolhidos: [página 1](capturas/marco17/antes_1.png), [página 2](capturas/marco17/antes_2.png), [página 3](capturas/marco17/antes_3.png), [página 4](capturas/marco17/antes_4.png).
 
-**Não existem capturas depois homologadas neste marco.** Fundos e definições PBIR não comprovam a renderização do Desktop. A comparação antes/depois na mesma resolução, com painéis recolhidos e Ajustar à página, permanece obrigatória.
+As quatro páginas do candidato foram observadas diretamente no Desktop em 1536 × 816, Ajustar à página, com painéis recolhidos. A composição mostrou a nova hierarquia; a revisão encontrou textos cortados, contagens arredondadas automaticamente e tabelas com poucas linhas visíveis. O gerador foi corrigido para desligar títulos nativos herdados nas caixas de texto, exibir contagens exatas, ampliar eixos e reequilibrar as tabelas. Essas correções ainda não foram renderizadas. **Não existem capturas depois homologadas neste marco.** A comparação final na mesma resolução permanece obrigatória.
 
 ## C. Fontes das quatro páginas
 
@@ -63,11 +63,21 @@ Seis medidas auxiliares propostas estão em [medidas_de_apresentacao.json](fonte
 
 Os IDs dos segmentadores, grupos de sincronização e hierarquias existentes foram preservados nas fontes. Ano, Grupo e Tipo seguem globais; Categoria permanece local. Navegador nativo e limpador de segmentadores foram mantidos. O texto orienta Ctrl + clique nos botões laterais em edição e clique simples nas abas inferiores. Isso é configuração, não prova de uso.
 
-Foram operadas as abas 1 → 2 → 3 → 4, recolhidos Filtros/Visualizações/Dados, maximizada a janela e coletadas as quatro páginas em Ajustar à página. O modelo com medidas foi salvo pelo Desktop. Ainda não foram executados os testes de filtros, navegação lateral, multisseleção ou drill no redesign. A ferramenta não oferece combinação de tecla mantida e clique físico; Ctrl+Enter poderá comprovar a ação equivalente, mas não deve ser registrado como Ctrl+clique de mouse.
+Foram operadas as abas 1 → 2 → 3 → 4, recolhidos Filtros/Visualizações/Dados, maximizada a janela e coletadas as quatro páginas em Ajustar à página. O modelo com medidas foi salvo pelo Desktop. No redesign foram testados Categoria Accessories e Limpar segmentadores por Ctrl+Enter, além das quatro abas. Os testes completos de filtros sincronizados, navegação lateral, multisseleção e drill continuam pendentes. A ferramenta não oferece combinação de tecla mantida e clique físico; Ctrl+Enter poderá comprovar a ação equivalente, mas não deve ser registrado como Ctrl+clique de mouse.
 
 Nesta máquina não havia instalação do Power BI Desktop. Foi obtido o runtime oficial 2.159.1231.0, com assinatura Microsoft válida, preparado temporariamente fora do repositório. A extração administrativa inicial por MSI falhou por espaço em disco; a extração dos arquivos foi concluída sem instalação global. Não há DLL, executável ou instalador novo na entrega versionada.
 
 O aplicativo iniciou e expôs uma janela “Sem título - Power BI Desktop”, com pedido de e-mail. A captura retornou a tela de bloqueio do Windows. Nesse momento o controle de interface foi interrompido, conforme a [skill de controle do Windows](C:/Users/luiz.ferreira/.codex/plugins/cache/openai-bundled/computer-use/26.1027.30824/skills/computer-use/SKILL.md), cuja orientação determina: “If the Windows desktop is locked, stop immediately and ask the user to unlock the desktop.” Foi solicitado ao usuário desbloquear o Windows e cancelar o pedido de e-mail. Não foi operado login nem a tela de bloqueio. O usuário confirmou o desbloqueio e o cancelamento inicial. Uma interrupção posterior por Escape físico foi respeitada; após nova autorização, o controle foi retomado. A abertura do candidato criou novas instâncias com outro pedido de e-mail; foi solicitado seu cancelamento manual, sem login. Nenhum pedido de autenticação foi automatizado.
+
+### Retomada de 23/11 — observações reais e impedimento atual
+
+O usuário deixou o candidato visível após cancelar o pedido opcional de e-mail. Foram observadas as quatro páginas em primeira leitura, usando abas inferiores. Categoria **Accessories** retornou Bikes **0,00%**, TOP 5 **65,01%**, desconto **US$ 6,69 mil** e taxa **0,52%**. Selecionar o botão **Limpar segmentadores** e usar **Ctrl+Enter** restaurou os indicadores globais. Esse gesto equivalente não comprova Ctrl+clique físico.
+
+O motor do candidato aberto executou **52 consultas**, com **23 medidas**. A comparação com a cópia nativamente salva com as auxiliares resultou em **572 comparações numéricas, zero divergências**, incluindo os indicadores novos. As expressões e formatos das 17 medidas anteriores permanecem idênticos. Nenhum refresh foi feito.
+
+A primeira revisão visual exigiu correções: cabeçalhos/textos de uso cortados, contagens como “18 Mil” em vez de 18.484, fonte de navegação truncada e tabelas com área insuficiente. As correções estão em `redesenhar.py`, com sintaxe Python aprovada. As fontes PBIR e o candidato ainda refletem a primeira composição até que o gerador corrigido seja executado. Não salvar/publicar esse candidato como homologado.
+
+O disco C: chegou a cerca de **40 MB livres**. Uma chamada de verificação não foi executada porque a revisão automática falhou ao iniciar por **“Espaço insuficiente no disco (os error 112)”**; não foi uma reprovação por insegurança. Leituras posteriores funcionaram. Foi solicitado ao usuário liberar pelo menos 2 GB, preservando a pasta temporária com o runtime e os backups. Não houve limpeza de arquivos pessoais nem alteração de serviços. O salvamento, a reabertura e a homologação offline completa continuam pendentes.
 
 ## F. Verificações realizadas e portões pendentes
 
@@ -80,21 +90,20 @@ O aplicativo iniciou e expôs uma janela “Sem título - Power BI Desktop”, c
 | Geometria | Zero objetos fora do canvas; zero sobreposição entre visuais interativos. |
 | JSON | 120 arquivos de definição analisados. Schema 2.14 público permanece indisponível; a verificação de compatibilidade 2.12 exige normalizar apenas a URI declarada durante o teste. Não equivale a homologar o formato 2.14 no Desktop. |
 | Sintaxe dos utilitários | Python e PowerShell analisados sem erro sintático; bibliotecas TOM e ADOMD oficiais carregaram. 40 consultas de referência foram executadas antes, mais consultas dos indicadores auxiliares depois. Nenhum refresh. |
-| Candidato temporário | ZIP íntegro; `DataModel` idêntico à cópia com as seis medidas salva pelo Desktop. As definições visuais foram aplicadas em candidato separado. Falta sua renderização, revisão e salvamento nativo; não é entrega homologada. |
+| Candidato temporário | ZIP íntegro; `DataModel` idêntico à cópia com as seis medidas salva pelo Desktop. Quatro páginas renderizadas na primeira passagem; correções no gerador aguardam nova renderização e salvamento nativo. Não é entrega homologada. |
 | PostgreSQL/Airflow | Docker já estava desligado; porta 5433 indisponível. Nenhum serviço foi iniciado/parado; estado original mantido. Isso não comprova navegação offline. |
 | KPIs antes/depois no motor | 321 comparações contra Marco 16 e 502 antes/depois das auxiliares, sem divergências. Seis partições Import Ready, 23 medidas (17 anteriores + 6 auxiliares), quatro relacionamentos ativos. O [validador DAX/TOM](fontes_de_edicao/design_marco17/validar_modelo.ps1) registra onze recortes, evidências anuais e a borda temporal. Repetição sobre a cópia final reaberta ainda pendente. |
-| Reabertura, salvamento e quatro páginas offline | Pendente: a interface foi desbloqueada, mas a nova instância aguarda cancelamento manual do pedido de e-mail. |
+| Reabertura, salvamento e quatro páginas offline | Pendente por falta de espaço em disco. O pedido opcional de e-mail foi cancelado manualmente pelo usuário. |
 | Comparação visual antes/depois | Pendente; nenhuma imagem simulada é apresentada como captura do Power BI. |
 
 ## G. Continuação segura e entrega
 
-1. Desbloquear o Windows e cancelar o pedido de e-mail no Desktop. Abrir a cópia estável de trabalho, sem atualizar dados.
-2. Capturar as quatro páginas antes em Ajustar à página, com os painéis recolhidos, e consultar os KPIs no motor.
-3. Adicionar as seis medidas auxiliares por TOM; salvar uma cópia de trabalho pelo Desktop, preservando as 17 medidas anteriores.
-4. Gerar o candidato com `redesenhar.py`, usando o PBIX estável como baseline e a cópia com medidas como candidate. Abrir, verificar e ajustar no Desktop.
-5. Concluir as duas passagens visuais, filtros, cross-filter, navegação, limpeza, Categoria local, drill e retorno. Salvar e reabrir.
-6. Validar uma cópia com PostgreSQL/Airflow indisponíveis, incluindo as quatro páginas e consultas de referência. Manter os serviços no estado inicial.
-7. Somente depois de todos os portões, substituir `powerbi/dashboard_adventureworks.pbix`, sincronizar as fontes com o arquivo salvo, coletar hashes e capturas finais e criar os commits locais de homologação.
+1. Liberar pelo menos 2 GB em C:, preservando `%LOCALAPPDATA%/Temp/adventureworks_marco17/`. Os arquivos extraídos e o runtime usam hardlinks; remover apenas a pasta de arquivos extraídos não recupera seus 2,89 GB, pois o runtime ainda precisa deles.
+2. Executar o gerador corrigido em **outro candidato**, usando `baseline_estavel.pbix` e `modelo_apresentacao_salvo.pbix`. Nunca sobrescrever um arquivo aberto ou o PBIX oficial pelo gerador.
+3. Abrir a nova cópia, conferir os quatro capítulos e corrigir qualquer corte restante. Validar contagens exatas, navegação completa, tabelas e datas da carga. Os 10 KPIs devem permanecer acessíveis.
+4. Concluir filtros sincronizados, navegação lateral, multisseleção, cross-filter, drill e retorno. Registrar gestos reais; Ctrl+Enter já observado não equivale a Ctrl+clique físico.
+5. Salvar nativamente e reabrir uma cópia com PostgreSQL/Airflow indisponíveis. Percorrer quatro páginas, filtros e drill; executar novamente `validar_modelo.ps1` no motor dessa cópia e comparar os resultados.
+6. Capturar antes/depois na mesma resolução e modo. Somente após os portões técnicos, sincronizar fontes com o PBIX salvo, substituir o arquivo oficial e registrar hashes/commits locais, sem push ou merge.
 
 Para abrir **a versão estável existente**, o caminho é `powerbi/dashboard_adventureworks.pbix`. **Ainda não há PBIX do Marco 17 pronto para aprovação visual.** Não publicar esta preparação como se fosse a entrega concluída. As fontes estão apenas na branch dedicada local; não executar push nem merge sem nova ordem do usuário.
 

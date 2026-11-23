@@ -1,7 +1,7 @@
 {
   "marco": 17,
   "date_local": "2026-11-23",
-  "status": "Fontes preparadas e regressão numérica aprovada; revisão visual do candidato pendente",
+  "status": "Primeira passagem real das quatro páginas realizada; correções de legibilidade no gerador; salvamento final bloqueado por espaço em disco",
   "git": {
     "branch": "feat/marco17-redesign-dashboard",
     "initial_head": "ec5c4755121ba7ed05b95dbd6b5f9cebcdce3602",
@@ -87,13 +87,25 @@
     "runtime": "2.159.1231.0",
     "authenticode": "Microsoft Corporation; Valid",
     "installed_globally": false,
-    "state": "Usuário desbloqueou Windows e cancelou primeiro pedido; retomada autorizada após Escape. Candidato aguarda cancelamento de novo pedido de e-mail.",
+    "state": "Candidato aberto após cancelamento manual do pedido de e-mail; quatro páginas observadas em 1536x816, Ajustar à página, painéis recolhidos.",
     "gestures_tested": [
       "Abas 1,2,3,4 no relatório anterior",
       "Recolhimento de Filtros, Visualizações e Dados",
       "Maximização e Ajustar à página",
-      "Salvamento nativo do modelo com seis auxiliares"
-    ]
+      "Salvamento nativo do modelo com seis auxiliares",
+      "Candidato: abas 4→1→2→3",
+      "Categoria Accessories: Bikes 0%, TOP5 65,01%, desconto US$ 6,69 mil, taxa 0,52%",
+      "Selecionar Limpar segmentadores e Ctrl+Enter: retorno aos valores globais"
+    ],
+    "first_pass_findings": [
+      "Textos cortados por espaço ocupado pelo título nativo herdado; corrigido no gerador, nova renderização pendente",
+      "Contagens com unidades automáticas; gerador ajustado para valores exatos",
+      "Tabela de clientes mostrava só uma linha e tabela territorial exigia rolagem; gerador ajustado",
+      "Navegação local da página 3 truncada; fonte ajustada no gerador"
+    ],
+    "physical_ctrl_click_tested": false,
+    "native_save_of_redesign": false,
+    "adjusted_generator_rendered": false
   },
   "offline": {
     "docker_initial_state": "Daemon indisponível",
@@ -106,13 +118,11 @@
     "powershell": "OK"
   },
   "pending": [
-    "Desbloqueio do Windows e cancelamento do pedido de e-mail pelo usuário",
-    "Baseline e novo modelo consultados no Desktop",
-    "Salvar e reabrir candidato",
-    "Capturas reais antes/depois",
-    "Filtros, navegação, limpeza, drill e retorno",
-    "Validação offline",
-    "Atualização do PBIX oficial e sincronização das fontes após aceite técnico"
+    "Liberar espaço em C: (solicitado ao usuário)",
+    "Gerar e abrir candidato corrigido; revisão visual novamente",
+    "Filtros sincronizados, navegação lateral, multisseleção e drill nas quatro páginas",
+    "Salvar e reabrir a cópia; validar offline e capturar depois",
+    "Sincronizar fontes com o PBIX salvo e atualizar arquivo oficial após portões técnicos"
   ],
   "numerical_validation": {
     "historical_reference": {
@@ -128,12 +138,24 @@
     "current_measures": 23,
     "import_partitions_ready": 6,
     "active_relationships": 4,
-    "final_reopened_pbix_tested": false
+    "final_reopened_pbix_tested": false,
+    "open_visual_candidate": {
+      "queries": 52,
+      "comparisons_with_aux_model": 572,
+      "differences": 0,
+      "original_measure_expressions_and_formats_preserved": true
+    }
   },
   "before_screenshots": [
     "auxiliares/capturas/marco17/antes_1.png",
     "auxiliares/capturas/marco17/antes_2.png",
     "auxiliares/capturas/marco17/antes_3.png",
     "auxiliares/capturas/marco17/antes_4.png"
-  ]
+  ],
+  "blocking_disk": {
+    "last_observed_free_bytes": 30892032,
+    "user_requested_to_free_bytes": 2147483648,
+    "automatic_review_error": "Failed to initialize session: Espaço insuficiente no disco (os error 112); ação não executada; leitura posterior funcionou",
+    "global_cleanup_performed": false
+  }
 }

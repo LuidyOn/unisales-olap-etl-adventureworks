@@ -65,6 +65,9 @@ def text(v, x, y, w, h, lines):
     v['visual']['objects'] = {'general': [{'properties': {'paragraphs': paragraphs(lines)}}]}
     container(v, 'padding', top=lit(0), bottom=lit(0), left=lit(0), right=lit(0))
     container(v, 'background', show=lit(False))
+    container(v, 'title', show=lit(False))
+    container(v, 'subTitle', show=lit(False))
+    container(v, 'visualHeader', show=lit(False))
     container(v, 'general', altText=lit(' '.join(line[0] for line in lines)))
 
 
@@ -78,7 +81,7 @@ def card(v, x, y, w, h, label, size=32, col=BLUE, units=0, precision=0, subtitle
     pos(v, x, y, w, h)
     title(v, label, subtitle)
     container(v, 'title', fontSize=lit(12), fontColor=color('#DCE8FB' if col == '#FFFFFF' else MUTED))
-    props(v, 'labels', color=color(col), fontSize=lit(size), fontFamily=lit('Segoe UI Semibold'), labelDisplayUnits=lit(units), labelPrecision=lit(precision))
+    props(v, 'labels', color=color(col), fontSize=lit(size), fontFamily=lit('Segoe UI Semibold'), labelDisplayUnits=lit(1 if units == 0 else units), labelPrecision=lit(precision))
     props(v, 'categoryLabels', show=lit(False))
     container(v, 'background', show=lit(False))
     container(v, 'padding', top=lit(12), bottom=lit(8), left=lit(18), right=lit(18))
@@ -116,8 +119,8 @@ def background(index):
     if index == 0:
         rect(240, 128, 440, 132, NAVY, 12)
         for x, w in [(704, 160), (880, 168), (1064, 168)]: rect(x, 128, w, 132, '#FFFFFF', 10)
-        rect(240, 328, 992, 340, '#FFFFFF', 12)
-        rect(240, 712, 992, 164, '#FFFFFF', 12)
+        rect(240, 328, 992, 304, '#FFFFFF', 12)
+        rect(240, 680, 992, 196, '#FFFFFF', 12)
     elif index == 1:
         rect(240, 128, 480, 132, NAVY, 12)
         rect(744, 128, 488, 132, PALE, 12)
@@ -137,8 +140,8 @@ def background(index):
         rect(480, 180, 1, 92, '#6C86AC')
         rect(988, 180, 1, 92, '#C8D7EC')
         rect(240, 352, 480, 524, '#FFFFFF', 12)
-        rect(744, 352, 488, 160, '#FFFFFF', 12)
-        rect(744, 548, 488, 328, '#FFFFFF', 12)
+        rect(744, 352, 488, 144, '#FFFFFF', 12)
+        rect(744, 520, 488, 356, '#FFFFFF', 12)
     svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">\n' + '\n'.join(elements) + '\n</svg>\n'
     (HERE / (NAMES[index] + '.svg')).write_text(svg, encoding='utf-8')
     doc = fitz.open('svg', svg.encode())
@@ -185,12 +188,12 @@ def run(args):
                 for bucket in ['text', 'fill', 'accentBar']:
                     for entry in v['visual'].get('objects', {}).get(bucket, []):
                         pp = entry['properties']
-                        if bucket == 'text': pp['fontSize'] = lit(11)
+                        if bucket == 'text': pp['fontSize'] = lit(10)
                         if bucket == 'fill' and entry.get('selector', {}).get('id') == 'selected': pp['fillColor'] = color(BLUE)
             elif typ == 'actionButton': pos(v, 24, 488, 180, 40)
             elif typ == 'card' and p['x'] == 24:
                 card(v, 20, 846, 188, 42, 'Dados incorporados · UTC', 10, MUTED)
-                container(v, 'title', fontSize=lit(8))
+                container(v, 'title', fontSize=lit(8), show=lit(False))
                 container(v, 'padding', top=lit(2), bottom=lit(2), left=lit(4), right=lit(4))
             elif typ == 'textbox':
                 x, y = p['x'], p['y']
@@ -210,9 +213,9 @@ def run(args):
                 elif y == 454: text(v, 24, 552, 180, 22, [('Capítulos do relatório', 11, NAVY, True)])
                 elif y == 700: text(v, 240, 882, 992, 16, [('AdventureWorks · US$ · modelo Import · dados incorporados', 8, MUTED, False)])
             if typ in ['clusteredBarChart', 'clusteredColumnChart', 'lineChart']:
-                props(v, 'categoryAxis', fontSize=lit(11), showAxisTitle=lit(False))
-                props(v, 'valueAxis', fontSize=lit(11), showAxisTitle=lit(False), start=lit(0))
-                props(v, 'labels', fontSize=lit(11), color=color(INK))
+                props(v, 'categoryAxis', fontSize=lit(12), showAxisTitle=lit(False))
+                props(v, 'valueAxis', fontSize=lit(12), showAxisTitle=lit(False), start=lit(0))
+                props(v, 'labels', fontSize=lit(12), color=color(INK))
                 container(v, 'title', fontSize=lit(14), fontColor=color(INK))
                 container(v, 'subTitle', fontSize=lit(11), fontColor=color(MUTED))
                 container(v, 'visualHeader', show=lit(True))
@@ -227,15 +230,15 @@ def run(args):
             card(get('f42de1e8-db17-597d-8'), 704, 128, 160, 132, 'KPI 02 · Pedidos', 28)
             card(get('66ac3c39-79a7-55d6-8'), 880, 128, 168, 132, 'KPI 03 · Itens vendidos', 28)
             card(get('ed124220-67bf-53a9-8'), 1064, 128, 168, 132, 'KPI 06 · Clientes', 28)
-            line = get('bf6347f5-a0cb-5974-8'); pos(line, 240, 328, 992, 340)
+            line = get('bf6347f5-a0cb-5974-8'); pos(line, 240, 328, 992, 304)
             container(line, 'title', fontSize=lit(16))
             container(line, 'subTitle', text=lit('Mês → dia: botão direito no ponto e Fazer drill down. ↑ retorna ao mês.'))
             props(line, 'valueAxis', labelDisplayUnits=lit(1000000), labelPrecision=lit(1))
             props(line, 'lineStyles', showMarker=lit(True), markerSize=lit(4), strokeWidth=lit(3))
-            annual = get('45c404ae-0432-5421-8'); pos(annual, 240, 712, 992, 164)
-            title(annual, 'Cobertura anual · compare 2024 com 2023', '2022: 8 meses  ·  2023/2024: 12 meses cada  ·  2025: 6 meses. ↑/↓: ano, trimestre e mês.')
+            annual = get('45c404ae-0432-5421-8'); pos(annual, 240, 680, 992, 196)
+            title(annual, 'Cobertura anual · compare 2024 com 2023', 'Meses na base: 2022 = 8 · 2023/2024 = 12 · 2025 = 6. ↑/↓: ano, trimestre e mês.')
             add_text('context', 240, 282, 992, 30, [('Resultados no recorte atual  /  filtros sincronizados nos quatro capítulos', 12, MUTED, False)])
-            add_text('endnote', 240, 676, 992, 26, [('Jun/2025: US$ 47,49 mil até dia 29; só Pessoa, Clothing e Accessories. A série mantém o ponto mensal.', 11, MUTED, False)])
+            add_text('endnote', 240, 640, 992, 32, [('Jun/2025: US$ 47,49 mil até dia 29; só Pessoa, Clothing e Accessories. A série mantém o ponto mensal.', 11, MUTED, False)])
             evidence = '2023: US$ 31,60 Mi.\n2024: US$ 43,67 Mi.\nAmbos têm 12 meses na base.'
             caution = '2022 tem 8 meses; 2025 tem 6. Junho/2025 não tem vendas de Bikes, Components ou Loja. A base não demonstra o motivo.'
             helptext = 'Clique comum seleciona e filtra. Clique de novo desfaz a seleção. O drill detalha apenas a série.'
@@ -294,15 +297,17 @@ def run(args):
             rank = get('4643dda8-a3b9-5866-8'); pos(rank, 240, 352, 480, 524)
             title(rank, 'KPI 09 · Participação por território (%)', '↑ reúne por grupo · botão direito no grupo → drill down')
             props(rank, 'categoryAxis', fontSize=lit(12), maxMarginFactor=lit(46))
-            customers = get('aea774b2-146b-511a-9'); pos(customers, 744, 352, 488, 160)
-            title(customers, 'Compradores e ticket por pedido', 'Clique em uma linha para explorar o perfil; clique de novo para voltar')
-            table = get('095433d5-4ef1-57ee-b'); pos(table, 744, 548, 488, 328)
-            title(table, 'Evidência por território · US$', 'Participação no recorte externo; não muda com o drill do gráfico')
+            customers = get('aea774b2-146b-511a-9'); pos(customers, 744, 352, 488, 144)
+            title(customers, 'Compradores e ticket por pedido', '')
+            props(customers, 'grid', rowPadding=lit(1))
+            table = get('095433d5-4ef1-57ee-b'); pos(table, 744, 520, 488, 356)
+            title(table, 'Evidência por território · US$', '')
+            props(table, 'grid', rowPadding=lit(1))
             projs = table['visual']['query']['queryState']['Values']['projections']
             projs[:] = [p for p in projs if p['queryRef'] != 'fact_sales.Ticket Médio']
             for p in projs:
                 if 'Participação' in p['queryRef']: p['displayName'] = '% recorte'
-            add_text('geography', 744, 522, 488, 24, [('Grupo North America ≠ território Southwest', 11, MUTED, True)])
+            add_text('geography', 744, 498, 488, 22, [('Grupo North America ≠ território Southwest', 11, MUTED, True)])
             evidence = 'Loja: 635 compradores; 73,27% da receita.\nPessoa: 18.484; 26,73%.\nNorth America: 72,24% (grupo).'
             caution = 'Southwest lidera os territórios: 22,02%. Receita não é lucro; a base não mede potencial de mercado ou retenção.'
             helptext = 'Investigar a composição dos pedidos é uma pergunta de análise, não uma conclusão causal.'
@@ -319,7 +324,7 @@ def run(args):
         ids = {v['name'] for v in vis}
         page['visualInteractions'] = [it for it in page.get('visualInteractions', []) if it['source'] in ids and it['target'] in ids]
         pages.append((base, page, vis))
-    replacements = {}
+    replacements = {'Report/definition/pages/pages.json': original['Report/definition/pages/pages.json']}
     for base, page, vis in pages:
         replacements[base + 'page.json'] = json.dumps(page, ensure_ascii=False, indent=2).encode()
         for v in vis: replacements[base + 'visuals/' + v['name'] + '/visual.json'] = json.dumps(v, ensure_ascii=False, indent=2).encode()
