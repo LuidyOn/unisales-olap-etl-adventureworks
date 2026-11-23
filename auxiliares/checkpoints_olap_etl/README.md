@@ -22,12 +22,12 @@ Esta pasta permite retomar o trabalho em outro computador ou por outra pessoa se
 |---|---|---|---|
 | 00 | [checkpoint_00_integracao.md](checkpoint_00_integracao.md) | Integração do Marco 17 na `main` local e criação da branch | Concluído |
 | 01 | [checkpoint_01_diagnostico.md](checkpoint_01_diagnostico.md) | Leitura do projeto, lacunas e plano técnico | Concluído |
-| 02 | checkpoint_02_incremental.md | Incrementalidade e testes em isolamento | A fazer |
+| 02 | [checkpoint_02_incremental.md](checkpoint_02_incremental.md) | Incrementalidade e testes em isolamento | Concluído |
 | 03 | checkpoint_03_evidencias.md | Evidências reais, DBeaver e diagrama | A fazer |
 | 04 | checkpoint_04_artigo.md | Artigo e normalização institucional | A fazer |
 | 05 | checkpoint_05_homologacao.md | Guia de estudo, regressão e homologação | A fazer |
 
-Último checkpoint concluído: **01**.
+Último checkpoint concluído: **02**.
 
 ## Árvore mínima
 

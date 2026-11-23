@@ -7,6 +7,8 @@ Esta pasta acompanha o Git e permite continuar a edicao em outro PC. Nenhum serv
 - `fontes_de_edicao/design_marco16/`: quatro fundos SVG editaveis e o gerador vetorial (ReportLab + Poppler). Os PNGs prontos estao nos recursos do PBIP/PBIX; o gerador nao participa da abertura nem da ETL.
 - `fontes_de_edicao/star_schema.dbml`: fonte editavel do diagrama incorporado ao artigo.
 - `capturas/`: nove evidencias historicas selecionadas e cinco capturas reais do PBIX final em `marco15/`. As 17 capturas do Marco 16, em `marco16/`, registram antes/depois, diagnostico, drill diario, filtros, produtos e a homologacao offline. As capturas Marco 15 registram as quatro paginas e Accessories, em copia reaberta com PostgreSQL parado; as Marco 10 continuam historicas. As 44 capturas do Marco 17, em `marco17/`, registram antes/depois na mesma resolucao, a correcao final de dois cartoes, os testes de interacao da versao final reaberta offline e 21 capturas historicas da execucao, feitas em versoes intermediarias.
+- `checkpoints_olap_etl/`: checkpoints do Marco 18, com o estado real de cada etapa, pendencias e instrucoes para retomar o trabalho em outro computador. Comece por [checkpoints_olap_etl/README.md](checkpoints_olap_etl/README.md).
+- `testes_olap_etl/`: roteiro, instrucoes e resultados dos testes da carga incremental em banco descartavel. Nao roda no ambiente real.
 - `documentacao/`: dicionario, indicadores e matriz historica do Marco 11. Sua preservacao nao constitui nova revisao dos 22 requisitos.
 - `dados_bootstrap.json`: fontes publicas, hashes e lista dos 69 CSVs/68 cargas do instalador.
 - `verificacoes_marco11.json` e `verificacoes_marco13.json`: resultados datados e limites de verificacao, sem credenciais ou caminhos de sessoes locais.
