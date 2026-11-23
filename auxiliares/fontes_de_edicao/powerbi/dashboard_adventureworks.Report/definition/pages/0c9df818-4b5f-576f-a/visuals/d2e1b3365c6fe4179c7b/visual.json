@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "d2e1b3365c6fe4179c7b",
   "position": {
-    "x": 1028,
-    "y": 96,
+    "x": 1280,
+    "y": 150,
     "z": 1,
-    "width": 230,
-    "height": 46,
-    "tabOrder": 6
+    "width": 272,
+    "height": 58,
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,7 @@
                     "value": "O QUE OS DADOS MOSTRAM",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "10.5pt",
+                      "fontSize": "12pt",
                       "color": "#FFFFFF"
                     }
                   }
@@ -31,11 +31,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "ANÁLISE DA BASE COMPLETA",
+                    "value": "Base completa · texto de referência",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8.6pt",
-                      "color": "#CFDCF0"
+                      "fontSize": "10pt",
+                      "color": "#BDCCE4"
                     }
                   }
                 ]
@@ -99,7 +99,46 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'O QUE OS DADOS MOSTRAM ANÁLISE DA BASE COMPLETA'"
+                  "Value": "'O QUE OS DADOS MOSTRAM Base completa · texto de referência'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

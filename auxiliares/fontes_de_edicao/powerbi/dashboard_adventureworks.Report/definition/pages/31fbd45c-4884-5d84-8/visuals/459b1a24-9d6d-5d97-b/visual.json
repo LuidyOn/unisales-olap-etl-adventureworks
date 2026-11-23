@@ -3,11 +3,11 @@
   "name": "459b1a24-9d6d-5d97-b",
   "position": {
     "x": 24,
-    "y": 476,
+    "y": 582,
     "z": 0,
-    "height": 148,
-    "width": 200,
-    "tabOrder": 16
+    "height": 160,
+    "width": 180,
+    "tabOrder": 18
   },
   "visual": {
     "visualType": "pageNavigator",
@@ -108,6 +108,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
             }
           }
         },
@@ -116,7 +123,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
                 }
               }
             },
@@ -167,6 +174,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }
@@ -266,6 +280,45 @@
               "expr": {
                 "Literal": {
                   "Value": "'No modo de edição do Power BI Desktop: Ctrl + clique para navegar. Na leitura: clique simples. Com teclado: selecione o destino e use Ctrl + Enter.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

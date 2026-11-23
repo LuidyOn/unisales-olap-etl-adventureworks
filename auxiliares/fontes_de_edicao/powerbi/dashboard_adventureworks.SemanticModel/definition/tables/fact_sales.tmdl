@@ -137,6 +137,56 @@ table fact_sales
 		displayFolder: 3. Navegação
 		lineageTag: b43deee8-47bc-4b4a-b84b-34d2f7db1616
 
+	/// Medida auxiliar de apresentação do Marco 17; preserva os KPIs oficiais.
+	measure 'Variação do Ticket 2024 × 2023' =
+			VAR T23 = CALCULATE([Ticket Médio], REMOVEFILTERS(dim_date), dim_date[year] = 2023)
+			VAR T24 = CALCULATE([Ticket Médio], REMOVEFILTERS(dim_date), dim_date[year] = 2024)
+			RETURN IF(T23 > 0 && NOT ISBLANK(T24), DIVIDE(T24, T23) - 1)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 4. Apresentação · Marco 17
+		lineageTag: d5622482-ba11-5793-9cd6-9194b204b6e3
+
+	/// Medida auxiliar de apresentação do Marco 17; preserva os KPIs oficiais.
+	measure 'Participação de Bikes no Recorte' =
+			VAR TotalRecorte = CALCULATE([Receita Líquida], ALLSELECTED(dim_product))
+			VAR BikesRecorte = CALCULATE([Receita Líquida], KEEPFILTERS(dim_product[category_name] = "Bikes"))
+			RETURN DIVIDE(COALESCE(BikesRecorte, 0), TotalRecorte)
+		formatString: 0.00%
+		displayFolder: 4. Apresentação · Marco 17
+		lineageTag: afc88d15-f275-5749-b3f4-dc86a07a6103
+
+	/// Medida auxiliar de apresentação do Marco 17; preserva os KPIs oficiais.
+	measure 'Clientes Loja no Recorte' =
+			COALESCE(CALCULATE([Clientes Distintos], KEEPFILTERS(dim_customer[customer_type] = "Loja")), 0)
+		formatString: #,0
+		displayFolder: 4. Apresentação · Marco 17
+		lineageTag: 820b335e-77b9-5034-8d19-8fdfe8131162
+
+	/// Medida auxiliar de apresentação do Marco 17; preserva os KPIs oficiais.
+	measure 'Clientes Pessoa no Recorte' =
+			COALESCE(CALCULATE([Clientes Distintos], KEEPFILTERS(dim_customer[customer_type] = "Pessoa")), 0)
+		formatString: #,0
+		displayFolder: 4. Apresentação · Marco 17
+		lineageTag: 51b39257-a85f-5bd3-ad87-ec671d574f57
+
+	/// Medida auxiliar de apresentação do Marco 17; preserva os KPIs oficiais.
+	measure 'Receita Loja no Recorte (%)' =
+			VAR TotalRecorte = [Receita Líquida]
+			VAR ReceitaTipo = CALCULATE([Receita Líquida], KEEPFILTERS(dim_customer[customer_type] = "Loja"))
+			RETURN DIVIDE(COALESCE(ReceitaTipo, 0), TotalRecorte)
+		formatString: 0.00%
+		displayFolder: 4. Apresentação · Marco 17
+		lineageTag: 4c59588d-88ee-58b6-9be2-f30bd894dc3c
+
+	/// Medida auxiliar de apresentação do Marco 17; preserva os KPIs oficiais.
+	measure 'Receita Pessoa no Recorte (%)' =
+			VAR TotalRecorte = [Receita Líquida]
+			VAR ReceitaTipo = CALCULATE([Receita Líquida], KEEPFILTERS(dim_customer[customer_type] = "Pessoa"))
+			RETURN DIVIDE(COALESCE(ReceitaTipo, 0), TotalRecorte)
+		formatString: 0.00%
+		displayFolder: 4. Apresentação · Marco 17
+		lineageTag: 7bc02f34-d84c-5a92-86d0-dd87223b6068
+
 	column sales_order_detail_id
 		dataType: int64
 		isHidden

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "03860920-806a-553a-8",
   "position": {
-    "x": 1028,
-    "y": 160,
+    "x": 1280,
+    "y": 238,
     "z": 0,
-    "height": 536,
-    "width": 230,
-    "tabOrder": 9
+    "height": 154,
+    "width": 272,
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "textbox",
@@ -19,143 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Bikes gera 86,17% da receita. Os cinco maiores produtos somam 17,28% do total; todos são Mountain-200.",
+                    "value": "Bikes concentra a receita do portfólio.",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "11.5pt",
-                      "color": "#1B3C73"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "3pt",
-                      "color": "#26384C"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Foram concedidos US$ 527,51 mil em descontos: 0,48% da receita bruta.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#26384C"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#26384C"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "O QUE ISSO SUGERE",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9.5pt",
-                      "color": "#1B3C73"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Examine a dependência de Bikes e a composição do portfólio antes de decidir sobre diversificação.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#26384C"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#26384C"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "ATENÇÃO AO ESCOPO",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9.5pt",
-                      "color": "#1B3C73"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Concentração não prova margem. No drill, o % usa o grupo exibido; matriz e TOP 5 usam o recorte. Categoria única pode somar 100%.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#26384C"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#26384C"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "COMO EXPLORAR",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9.5pt",
-                      "color": "#1B3C73"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Categoria é um filtro local. Botão direito em uma barra → Fazer drill down; ↑ retorna. O + da matriz abre subcategorias. Clique de novo na barra para desfazer seleção.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#26384C"
+                      "fontSize": "23pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -185,7 +53,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Narrativa da base completa, sem filtros. Os números deste texto são fixos; os gráficos respondem aos filtros. Observações, decisões condicionais e limitações estão separadas.'"
+                  "Value": "'Bikes concentra a receita do portfólio.'"
                 }
               }
             }
@@ -220,6 +88,45 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

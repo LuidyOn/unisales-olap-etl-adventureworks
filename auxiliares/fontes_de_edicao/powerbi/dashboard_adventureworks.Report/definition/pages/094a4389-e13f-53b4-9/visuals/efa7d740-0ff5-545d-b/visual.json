@@ -3,11 +3,11 @@
   "name": "efa7d740-0ff5-545d-b",
   "position": {
     "x": 24,
-    "y": 408,
+    "y": 488,
     "z": 0,
-    "height": 32,
-    "width": 200,
-    "tabOrder": 14
+    "height": 40,
+    "width": 180,
+    "tabOrder": 15
   },
   "visual": {
     "visualType": "actionButton",
@@ -240,6 +240,45 @@
               "expr": {
                 "Literal": {
                   "Value": "'Ctrl+clique limpa os segmentadores desta página; os três gerais estão sincronizados. Não desfaz seleção de barras nem drill: clique novamente na barra ou use a seta para cima.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

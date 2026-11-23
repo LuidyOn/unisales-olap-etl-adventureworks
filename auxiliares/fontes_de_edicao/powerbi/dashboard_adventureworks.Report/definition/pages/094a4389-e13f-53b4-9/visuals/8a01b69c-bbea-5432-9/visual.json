@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "8a01b69c-bbea-5432-9",
   "position": {
-    "x": 24,
-    "y": 700,
+    "x": 240,
+    "y": 882,
     "z": 0,
-    "height": 20,
-    "width": 200,
-    "tabOrder": 19
+    "height": 16,
+    "width": 992,
+    "tabOrder": 26
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "DW AdventureWorks · US$ · Import",
+                    "value": "AdventureWorks · US$ · modelo Import · dados incorporados",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "7pt",
-                      "color": "#6A7B90"
+                      "fontSize": "8pt",
+                      "color": "#52657D"
                     }
                   }
                 ]
@@ -75,6 +75,58 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AdventureWorks · US$ · modelo Import · dados incorporados'"
                 }
               }
             }

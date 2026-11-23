@@ -1,0 +1,139 @@
+{
+  "marco": 17,
+  "date_local": "2026-11-23",
+  "status": "Fontes preparadas e regressão numérica aprovada; revisão visual do candidato pendente",
+  "git": {
+    "branch": "feat/marco17-redesign-dashboard",
+    "initial_head": "ec5c4755121ba7ed05b95dbd6b5f9cebcdce3602",
+    "push": false,
+    "merge": false
+  },
+  "official_pbix": {
+    "bytes": 2975327,
+    "sha256_before": "396500c8c0563f70626f1ad29f33d7ea2d681c11bbfbda70a541d7991d872c81",
+    "sha256_current": "396500c8c0563f70626f1ad29f33d7ea2d681c11bbfbda70a541d7991d872c81",
+    "replaced": false
+  },
+  "sources": {
+    "pages": [
+      {
+        "name": "2. Evolução das vendas",
+        "width": 1600,
+        "height": 900,
+        "visuals": 27
+      },
+      {
+        "name": "3. Produtos e categorias",
+        "width": 1600,
+        "height": 900,
+        "visuals": 29
+      },
+      {
+        "name": "4. Territórios e clientes",
+        "width": 1600,
+        "height": 900,
+        "visuals": 30
+      },
+      {
+        "name": "1. Visão executiva",
+        "width": 1600,
+        "height": 900,
+        "visuals": 27
+      }
+    ],
+    "visuals": 113,
+    "types": {
+      "card": 19,
+      "slicer": 13,
+      "pageNavigator": 4,
+      "textbox": 57,
+      "tableEx": 3,
+      "clusteredColumnChart": 3,
+      "image": 4,
+      "lineChart": 2,
+      "actionButton": 4,
+      "clusteredBarChart": 3,
+      "pivotTable": 1
+    },
+    "outside": [],
+    "overlaps": [],
+    "official_kpis_bound": 10,
+    "original_fact_sales_measures_preserved": true,
+    "new_presentation_measures": 6,
+    "schema_validation": {
+      "files": 120,
+      "compatibility_2_12_uri_normalizations": 10,
+      "errors": [],
+      "limit": "Schema público 2.14 indisponível. Normalização só no teste, sem alterar fonte. Desktop pendente."
+    }
+  },
+  "protected": {
+    "files": 12,
+    "differences": []
+  },
+  "temporary_candidate": {
+    "zip_crc": null,
+    "data_model_identical_to_baseline": false,
+    "ready_for_review": false,
+    "missing": [
+      "Revisão visual no Desktop",
+      "Salvamento nativo do redesign",
+      "Testes de filtros, navegação e drill",
+      "Reabertura e quatro páginas offline"
+    ],
+    "data_model_identical_to_native_saved_aux_model": true
+  },
+  "desktop": {
+    "runtime": "2.159.1231.0",
+    "authenticode": "Microsoft Corporation; Valid",
+    "installed_globally": false,
+    "state": "Usuário desbloqueou Windows e cancelou primeiro pedido; retomada autorizada após Escape. Candidato aguarda cancelamento de novo pedido de e-mail.",
+    "gestures_tested": [
+      "Abas 1,2,3,4 no relatório anterior",
+      "Recolhimento de Filtros, Visualizações e Dados",
+      "Maximização e Ajustar à página",
+      "Salvamento nativo do modelo com seis auxiliares"
+    ]
+  },
+  "offline": {
+    "docker_initial_state": "Daemon indisponível",
+    "postgres_5433": "Indisponível (timeouts em 127.0.0.1 e localhost)",
+    "services_modified": false,
+    "desktop_tested": false
+  },
+  "syntax": {
+    "python": "OK",
+    "powershell": "OK"
+  },
+  "pending": [
+    "Desbloqueio do Windows e cancelamento do pedido de e-mail pelo usuário",
+    "Baseline e novo modelo consultados no Desktop",
+    "Salvar e reabrir candidato",
+    "Capturas reais antes/depois",
+    "Filtros, navegação, limpeza, drill e retorno",
+    "Validação offline",
+    "Atualização do PBIX oficial e sincronização das fontes após aceite técnico"
+  ],
+  "numerical_validation": {
+    "historical_reference": {
+      "comparisons": 321,
+      "differences": 0
+    },
+    "before_after_presentation_measures": {
+      "comparisons": 502,
+      "differences": 0
+    },
+    "contexts": 11,
+    "original_measures": 17,
+    "current_measures": 23,
+    "import_partitions_ready": 6,
+    "active_relationships": 4,
+    "final_reopened_pbix_tested": false
+  },
+  "before_screenshots": [
+    "auxiliares/capturas/marco17/antes_1.png",
+    "auxiliares/capturas/marco17/antes_2.png",
+    "auxiliares/capturas/marco17/antes_3.png",
+    "auxiliares/capturas/marco17/antes_4.png"
+  ]
+}

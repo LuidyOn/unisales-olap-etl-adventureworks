@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "58713f08-a322-5c68-a",
   "position": {
-    "x": 262,
-    "y": 8,
+    "x": 260,
+    "y": 22,
     "z": 0,
-    "height": 70,
-    "width": 1006,
-    "tabOrder": 0
+    "height": 78,
+    "width": 1250,
+    "tabOrder": 3
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "4. Territórios e clientes",
+                    "value": "ADVENTUREWORKS  /  04",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "17pt",
-                      "color": "#1B3C73"
+                      "fontSize": "9pt",
+                      "color": "#52657D"
                     }
                   }
                 ]
@@ -31,11 +31,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Onde está a receita e quem a gera?",
+                    "value": "Territórios e clientes",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
-                      "color": "#5B6675"
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "27pt",
+                      "color": "#142F56"
                     }
                   }
                 ]
@@ -43,11 +43,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Gráficos: recorte atual  ·  Narrativa: análise da base completa",
+                    "value": "Onde a receita se concentra e qual perfil de cliente responde por ela?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "7.8pt",
-                      "color": "#5B6675"
+                      "fontSize": "12pt",
+                      "color": "#52657D"
                     }
                   }
                 ]
@@ -99,6 +99,58 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ADVENTUREWORKS  /  04 Territórios e clientes Onde a receita se concentra e qual perfil de cliente responde por ela?'"
                 }
               }
             }

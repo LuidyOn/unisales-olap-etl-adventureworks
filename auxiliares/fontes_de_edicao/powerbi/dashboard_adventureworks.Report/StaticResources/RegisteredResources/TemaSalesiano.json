@@ -1,5 +1,5 @@
 {
-  "name": "Tema Salesiano",
+  "name": "Salesiano · Editorial executivo",
   "dataColors": [
     "#2857A4",
     "#7E9CCF",
@@ -10,10 +10,10 @@
     "#C9892B",
     "#7A5FA6"
   ],
-  "foreground": "#1F2933",
-  "foregroundNeutralSecondary": "#5B6675",
+  "foreground": "#20334B",
+  "foregroundNeutralSecondary": "#52657D",
   "background": "#FFFFFF",
-  "backgroundLight": "#F2F4F8",
+  "backgroundLight": "#F5F7FB",
   "tableAccent": "#2857A4",
   "textClasses": {
     "callout": {
@@ -22,17 +22,17 @@
       "color": "#2857A4"
     },
     "title": {
-      "fontSize": 11,
+      "fontSize": 14,
       "fontFace": "Segoe UI Semibold",
       "color": "#1F2933"
     },
     "header": {
-      "fontSize": 11,
+      "fontSize": 12,
       "fontFace": "Segoe UI Semibold",
       "color": "#1F2933"
     },
     "label": {
-      "fontSize": 10,
+      "fontSize": 11,
       "fontFace": "Segoe UI",
       "color": "#5B6675"
     }
@@ -43,7 +43,7 @@
         "title": [
           {
             "show": true,
-            "fontSize": 11,
+            "fontSize": 14,
             "fontFamily": "Segoe UI Semibold",
             "fontColor": {
               "solid": {
@@ -55,7 +55,7 @@
         ],
         "subTitle": [
           {
-            "fontSize": 9,
+            "fontSize": 11,
             "fontFamily": "Segoe UI",
             "fontColor": {
               "solid": {

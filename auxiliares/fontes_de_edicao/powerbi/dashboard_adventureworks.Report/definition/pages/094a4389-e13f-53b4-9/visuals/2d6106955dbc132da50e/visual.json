@@ -3,11 +3,11 @@
   "name": "2d6106955dbc132da50e",
   "position": {
     "x": 24,
-    "y": 454,
+    "y": 552,
     "z": 1,
-    "width": 200,
+    "width": 180,
     "height": 22,
-    "tabOrder": 15
+    "tabOrder": 17
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "EXPLORE O RELATÓRIO",
+                    "value": "Capítulos do relatório",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8pt",
-                      "color": "#53667E"
+                      "fontSize": "11pt",
+                      "color": "#142F56"
                     }
                   }
                 ]
@@ -87,7 +87,46 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'EXPLORE O RELATÓRIO'"
+                  "Value": "'Capítulos do relatório'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

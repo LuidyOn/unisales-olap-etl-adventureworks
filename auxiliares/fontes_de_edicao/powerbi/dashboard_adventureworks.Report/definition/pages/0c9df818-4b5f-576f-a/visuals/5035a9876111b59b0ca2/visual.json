@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "5035a9876111b59b0ca2",
   "position": {
-    "x": 32,
-    "y": 644,
+    "x": 34,
+    "y": 764,
     "z": 1,
-    "width": 184,
-    "height": 52,
-    "tabOrder": 20
+    "width": 160,
+    "height": 68,
+    "tabOrder": 25
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Desktop em modo de edição:",
+                    "value": "Botões laterais",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8.2pt",
-                      "color": "#86541F"
+                      "fontSize": "10pt",
+                      "color": "#8C541B"
                     }
                   }
                 ]
@@ -31,11 +31,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ctrl + clique para navegar.",
+                    "value": "Desktop (edição): Ctrl + clique. Na leitura: clique simples.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8.2pt",
-                      "color": "#70451C"
+                      "fontSize": "10pt",
+                      "color": "#8C541B"
                     }
                   }
                 ]
@@ -43,11 +43,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Na leitura: clique simples.",
+                    "value": "Abas inferiores: clique simples.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8.2pt",
-                      "color": "#70451C"
+                      "fontSize": "9pt",
+                      "color": "#8C541B"
                     }
                   }
                 ]
@@ -111,7 +111,46 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'DESKTOP · MODO DE EDIÇÃO Ctrl + clique para navegar e limpar. Na leitura: clique simples.'"
+                  "Value": "'Botões laterais Desktop (edição): Ctrl + clique. Na leitura: clique simples. Abas inferiores: clique simples.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
