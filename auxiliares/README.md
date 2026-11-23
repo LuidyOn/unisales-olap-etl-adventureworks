@@ -2,25 +2,27 @@
 
 Esta pasta acompanha o Git e permite continuar a edicao em outro PC. Nenhum servico, DAG, SQL ou script de bootstrap depende dela. Pode ser removida da entrega; a remocao futura nao apaga o historico publico do Git.
 
-- `fontes_de_edicao/powerbi/`: projeto PBIP completo (108 arquivos), com Report, SemanticModel, recursos e temas. Abra `dashboard_adventureworks.pbip` no Power BI Desktop. O PBIP nao leva o cache de dados: para repovoar o modelo, reconstrua o banco conforme o [README principal](../README.md) e atualize usando suas credenciais locais. O PBIX principal ja contem os dados.
+- `fontes_de_edicao/powerbi/`: projeto PBIP com Report, SemanticModel, recursos e temas, sincronizado com o salvamento nativo do Marco 17. Para revisar com dados incorporados e sem atualizar a origem, abra `powerbi/dashboard_adventureworks.pbix` na raiz do repositorio. O PBIP e fonte editavel e nao leva o cache de dados; editar PBIP nao altera automaticamente o PBIX.
+- `fontes_de_edicao/design_marco17/`: direcao de arte, quatro SVGs proprios, gerador, medidas auxiliares e utilitarios de validacao/sincronizacao. Os scripts participam apenas da edicao; o PBIX abre sem eles. O gerador produz candidato separado, que exige abertura, salvamento e validacao no Desktop antes de substituir a entrega.
 - `fontes_de_edicao/design_marco16/`: quatro fundos SVG editaveis e o gerador vetorial (ReportLab + Poppler). Os PNGs prontos estao nos recursos do PBIP/PBIX; o gerador nao participa da abertura nem da ETL.
 - `fontes_de_edicao/star_schema.dbml`: fonte editavel do diagrama incorporado ao artigo.
-- `capturas/`: nove evidencias historicas selecionadas e cinco capturas reais do PBIX final em `marco15/`. As 17 capturas do Marco 16, em `marco16/`, registram antes/depois, diagnostico, drill diario, filtros, produtos e a homologacao offline. As capturas Marco 15 registram as quatro paginas e Accessories, em copia reaberta com PostgreSQL parado; as Marco 10 continuam historicas.
+- `capturas/`: nove evidencias historicas selecionadas e cinco capturas reais do PBIX final em `marco15/`. As 17 capturas do Marco 16, em `marco16/`, registram antes/depois, diagnostico, drill diario, filtros, produtos e a homologacao offline. As capturas Marco 15 registram as quatro paginas e Accessories, em copia reaberta com PostgreSQL parado; as Marco 10 continuam historicas. As 44 capturas do Marco 17, em `marco17/`, registram antes/depois na mesma resolucao, a correcao final de dois cartoes, os testes de interacao da versao final reaberta offline e 21 capturas historicas da execucao, feitas em versoes intermediarias.
 - `documentacao/`: dicionario, indicadores e matriz historica do Marco 11. Sua preservacao nao constitui nova revisao dos 22 requisitos.
 - `dados_bootstrap.json`: fontes publicas, hashes e lista dos 69 CSVs/68 cargas do instalador.
 - `verificacoes_marco11.json` e `verificacoes_marco13.json`: resultados datados e limites de verificacao, sem credenciais ou caminhos de sessoes locais.
 - [Auditoria do Marco 14](auditoria_marco14.md): matriz atual dos 22 pontos, publicacao, testes e pendencias; registros anteriores permanecem historicos.
 - [Auditoria do Marco 15](auditoria_marco15.md) e `verificacoes_marco15.json`: KPIs, narrativa, alteracoes efetivas, 338 comparacoes, desempenho medido e homologacao offline do PBIX.
 - [Auditoria do Marco 16 v2.0](auditoria_marco16.md) e `verificacoes_marco16.json`: drill mes/dia, quatro novos fundos, testes de usabilidade, 321 comparacoes numericas DAX e copia reaberta offline, sem push.
-- `inventario_portabilidade.json`: decisao, motivo e alternativa transportavel para cada um dos 312 originais externos. Todos continuam preservados no backup externo. Os hashes desse inventario sao historicos do Marco 13; os fontes Power BI evoluiram nos Marcos 15 e 16.
+- [Auditoria do Marco 17](auditoria_marco17.md), `verificacoes_marco17.json` e `consultas_marco17.json`: redesign das quatro paginas, comparacao visual real antes/depois, 52 consultas DAX com 572 valores numericos iguais na reabertura offline da versao final, 312 valores conferidos contra a referencia do Marco 16, testes de filtros, sincronizacao e drill, sem divergencias. As capturas estao em `capturas/marco17/`. Trabalho local na branch `feat/marco17-redesign-dashboard`, sem push ou merge.
+- `inventario_portabilidade.json`: decisao, motivo e alternativa transportavel para cada um dos 312 originais externos. Todos continuam preservados no backup externo. Os hashes desse inventario sao historicos do Marco 13; os fontes Power BI evoluiram nos Marcos 15, 16 e 17.
 
 Os assets Salesiano e os temas fazem parte do projeto de relatorio existente e foram mantidos para a reproducao academica, sem ampliacao de direitos sobre marcas. Nao foi localizado um template institucional separado entre os originais: o DOCX principal preserva o artigo editavel e a formatacao usada.
 
 DLLs, executaveis, caches, logs brutos, bundles, ZIPs de backups e copias repetidas nao foram versionados. Para recuperar versoes antigas, use o historico Git. Os insumos do bootstrap sao obtidos por HTTPS, com SHA-256 fixado no preparador; avisos e licencas obrigatorios estao em [scripts/LICENCAS_BOOTSTRAP.txt](../scripts/LICENCAS_BOOTSTRAP.txt), fora desta pasta opcional.
 
-## Arvore versionada completa
+## Arvore historica de referencia do Marco 16
 
-175 arquivos: 17 funcionais/de entrega e 158 auxiliares. `.env`, `data/`, volumes, logs e `.git/` nao estao nesta arvore de entrega.
+O inventario abaixo registra o Marco 16 (175 arquivos). O Marco 17 acrescenta as fontes e evidencias descritas acima; consulte `git ls-files` para a arvore atual. `.env`, `data/`, volumes, logs e `.git/` nao sao arquivos de entrega.
 
 ```text
 unisales-olap-etl-adventureworks/
