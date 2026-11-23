@@ -21,4 +21,4 @@ Os filtros gerais mantêm IDs e grupos de sincronização; Categoria continua lo
 
 A aceitação depende de capturas reais antes/depois na mesma resolução, revisão das quatro páginas salvas e reabertas, testes de filtros/drill, comparação dos KPIs e prova de abertura com PostgreSQL/Airflow indisponíveis. O PBIX oficial só será substituído depois desses testes.
 
-Execução final em 23/11/2026: os portões foram concluídos no Desktop 2.159.1231.0. A auditoria do Marco 17 reúne as quatro comparações reais, os gestos executados e a reabertura offline. A direção foi mantida; as iterações corrigiram cortes, contagens arredondadas, altura de tabelas e identificação de escopo.
+Execução final em 23/11/2026: os portões foram concluídos no Desktop 2.159.1231.0. A auditoria do Marco 17 reúne as quatro comparações reais, os gestos executados e a reabertura offline. A direção foi mantida; as iterações corrigiram cortes, contagens arredondadas, altura de tabelas e identificação de escopo. Na conferência final, os dois cartões de apoio da coluna editorial (82 px de altura) passaram de 27 para 20 pt, com preenchimento superior de 4 px, porque o valor era cortado na base.

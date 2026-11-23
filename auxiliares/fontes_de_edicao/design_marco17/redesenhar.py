@@ -77,14 +77,14 @@ def new_text(page, key, x, y, w, h, lines):
     return v
 
 
-def card(v, x, y, w, h, label, size=32, col=BLUE, units=0, precision=0, subtitle=''):
+def card(v, x, y, w, h, label, size=32, col=BLUE, units=0, precision=0, subtitle='', pad_top=12):
     pos(v, x, y, w, h)
     title(v, label, subtitle)
     container(v, 'title', fontSize=lit(12), fontColor=color('#DCE8FB' if col == '#FFFFFF' else MUTED))
     props(v, 'labels', color=color(col), fontSize=lit(size), fontFamily=lit('Segoe UI Semibold'), labelDisplayUnits=lit(1 if units == 0 else units), labelPrecision=lit(precision))
     props(v, 'categoryLabels', show=lit(False))
     container(v, 'background', show=lit(False))
-    container(v, 'padding', top=lit(12), bottom=lit(8), left=lit(18), right=lit(18))
+    container(v, 'padding', top=lit(pad_top), bottom=lit(8), left=lit(18), right=lit(18))
     container(v, 'general', altText=lit(label + '. Indicador no recorte aplicável. US$ identifica valores monetários; percentuais são participações ou variações, conforme o título.'))
 
 
@@ -181,7 +181,8 @@ def run(args):
                 pos(v, 16, yy, 196, 66)
                 props(v, 'header', textSize=lit(11), fontColor=color(INK))
                 props(v, 'items', textSize=lit(12), fontColor=color(MUTED))
-                props(v, 'selection', singleSelect=lit(False), selectAllCheckboxEnabled=lit(True), multiSelectCtrl=lit(False))
+                # singleSelect=False é o que permite marcar vários itens; o Desktop descarta propriedades que não reconhece.
+                props(v, 'selection', singleSelect=lit(False), selectAllCheckboxEnabled=lit(True))
             elif typ == 'pageNavigator':
                 pos(v, 16, 560, 196, 128)
                 for bucket in ['text', 'fill', 'accentBar']:
@@ -224,7 +225,7 @@ def run(args):
             if typ in ['tableEx', 'pivotTable']:
                 props(v, 'columnHeaders', fontSize=lit(11), bold=lit(True), fontColor=color(NAVY), backColor=color(PALE))
                 props(v, 'values', fontSize=lit(11), backColorPrimary=color('#FFFFFF'), backColorSecondary=color('#F5F7FB'))
-                props(v, 'rowHeaders', fontSize=lit(11))
+                if typ == 'pivotTable': props(v, 'rowHeaders', fontSize=lit(11))  # só a matriz tem cabeçalhos de linha
                 props(v, 'total', fontSize=lit(11), bold=lit(True))
                 props(v, 'grid', rowPadding=lit(3), gridHorizontal=lit(True), gridHorizontalColor=color('#E2E8F0'), gridVertical=lit(False))
         if i == 0:
@@ -248,7 +249,8 @@ def run(args):
             card(get('ef6859e5-fbd6-5e3e-8'), 240, 128, 480, 132, 'KPI 07 · Receita 2024 × 2023', 46, '#FFFFFF', 0, 2)
             delta = add_card('ticket_delta', 'Variação do Ticket 2024 × 2023')
             card(delta, 744, 128, 488, 132, 'Apoio · Ticket 2024 × 2023', 46, BLUE, 0, 2)
-            card(get('047442a3-792a-5b17-a'), 1272, 784, 288, 82, 'KPI 04 · Ticket no recorte (US$)', 27, BLUE, 0, 2)
+            # Cartão de apoio com 82 px de altura: 27 pt cortava a base do valor (a vírgula sumia).
+            card(get('047442a3-792a-5b17-a'), 1272, 784, 288, 82, 'KPI 04 · Ticket no recorte (US$)', 20, BLUE, 0, 2, pad_top=4)
             add_text('context', 240, 278, 992, 28, [('Destaques: 2024 × 2023 · ignoram Ano; Grupo e Tipo de cliente continuam filtrando.', 12, MUTED, False)])
             for id, x, w, label in [('3b7456fa-2ca6-5a73-b', 240, 480, 'Volume de pedidos no período'), ('9c6e14d2b13e448591fa', 744, 488, 'Ticket médio por pedido · US$')]:
                 v = get(id); pos(v, x, 312, w, 204); title(v, label, 'Recorte atual · ano → trimestre → mês')
@@ -272,7 +274,7 @@ def run(args):
             card(bikes, 240, 128, 480, 132, 'KPI 08 · Bikes na receita do recorte', 46, '#FFFFFF', 0, 2)
             card(get('009b13ed-2d2e-5e54-a'), 744, 128, 232, 132, 'KPI 10 · TOP 5 (%)', 34, BLUE, 0, 2)
             card(get('06d76814-12f0-52bb-9'), 1000, 128, 232, 132, 'KPI 05 · Desconto (US$)', 30, BLUE, 1000, 2)
-            card(get('ad9c987e-cc8b-5e43-8'), 1272, 784, 288, 82, 'Apoio · Desconto / receita bruta', 27, BLUE, 0, 2)
+            card(get('ad9c987e-cc8b-5e43-8'), 1272, 784, 288, 82, 'Apoio · Desconto / receita bruta', 20, BLUE, 0, 2, pad_top=4)
             add_text('context', 240, 280, 992, 26, [('Percentuais e rankings acompanham o recorte. Categoria filtra somente este capítulo.', 12, MUTED, False)])
             category = get('8dc2e292-7167-5b44-9'); pos(category, 240, 312, 480, 280)
             title(category, 'Categoria ≠ produto · participação (%)', 'KPI 08 · categoria → subcategoria → produto')
