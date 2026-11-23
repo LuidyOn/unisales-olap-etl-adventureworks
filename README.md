@@ -95,7 +95,7 @@ As dez consultas seguem a ordem dos aliases. No DBeaver, use PostgreSQL, `localh
 
 `dw.fact_sales` tem **uma linha por item de pedido**, identificada por `sales_order_detail_id`; pedidos usam contagem distinta de `sales_order_id`. Quatro FKs ligam data, produto, cliente e território. Produto, cliente e território têm chaves substitutas e naturais únicas; data usa AAAAMMDD. Tipos e restrições estão no DDL.
 
-A staging é esvaziada no início do run. `source_modified_at` é o maior `modifieddate` entre as nove tabelas de origem; extraem-se somente itens posteriores ao watermark. UPSERT preserva chaves e evita duplicatas. Cinco verificações conferem staging/fato, dimensões, duplicatas e cálculos. A marca avança somente após sucesso. `dw.etl_control` guarda marca, horário e quantidade do último lote.
+A staging é esvaziada no início do run. `source_modified_at` é o maior `modifieddate` entre as nove tabelas de origem. A extração lê os itens modificados a partir de um dia antes do watermark e descarta os que já estão idênticos no DW; ficam na staging só os itens novos ou alterados. A margem de um dia, igual ao intervalo do agendamento, cobre registros com a mesma data da marca e transações confirmadas com atraso. UPSERT preserva chaves e evita duplicatas. Cinco verificações conferem staging/fato, dimensões, duplicatas e cálculos. A marca avança somente após sucesso, para a maior data já carregada na fato, e nunca regride. `dw.etl_control` guarda marca, horário e quantidade do último lote.
 
 | KPI | Definição |
 |---|---|
@@ -132,6 +132,11 @@ Pare com `docker compose stop` e retome com `docker compose up -d`. Dados e logs
 
 ## Limites
 
-O watermark não detecta exclusões físicas, mudanças sem `modifieddate` atualizado nem datas iguais/anteriores à marca global. Dimensões são tipo 1. Tasks usam transações separadas: falhas podem deixar gravações parciais, sem avanço da marca. Reexecute a DAG inteira, sem sobrepor runs ou limpar tasks antigas durante outra carga.
+A carga não detecta exclusões físicas nem mudanças sem `modifieddate` atualizado, e não captura alterações cuja data seja mais de um dia anterior à marca. A última consulta de `sql/04_validation.sql` reconcilia origem e fato e mostra itens ausentes, sobrando ou com medidas diferentes. Para recuperar, zere a marca e execute a DAG: ela compara toda a origem com o DW e regrava apenas o que difere.
 
-Um commit tardio na origem também pode tornar uma alteração visível somente depois da extração, com timestamp anterior à marca já avançada. As validações conferem o lote extraído e a integridade da fato; esse cenário exige reconciliação adicional se fizer parte do uso da origem. O ensaio e a pendência estão registrados na [auditoria do Marco 14](auxiliares/auditoria_marco14.md).
+~~~powershell
+'UPDATE dw.etl_control SET last_successful_modified_at = NULL;' | docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d Adventureworks'
+docker compose exec -T airflow-scheduler airflow dags trigger adventureworks_sales_dw
+~~~
+
+Dimensões são tipo 1. Tasks usam transações separadas: uma falha pode deixar gravações parciais, sem avanço da marca; reexecute a DAG inteira, sem sobrepor runs ou limpar tasks antigas durante outra carga. Os cenários ensaiados em banco descartável, incluindo data igual à marca e commit tardio, estão em [auxiliares/testes_olap_etl](auxiliares/testes_olap_etl/README.md).

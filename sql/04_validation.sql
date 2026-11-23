@@ -38,3 +38,11 @@ FROM dw.etl_control;
 
 SELECT (SELECT COUNT(*) FROM sales.salesorderdetail) AS itens_origem,
        (SELECT COUNT(*) FROM dw.fact_sales)          AS itens_dw;
+
+SELECT COUNT(*) FILTER (WHERE f.sales_order_detail_id IS NULL)              AS itens_da_origem_ausentes_na_fato,
+       COUNT(*) FILTER (WHERE o.salesorderdetailid IS NULL)                 AS itens_da_fato_sem_origem,
+       COUNT(*) FILTER (WHERE f.order_qty <> o.orderqty
+                           OR f.unit_price <> o.unitprice
+                           OR f.unit_price_discount <> o.unitpricediscount) AS itens_com_medidas_diferentes
+FROM sales.salesorderdetail o
+FULL JOIN dw.fact_sales f ON f.sales_order_detail_id = o.salesorderdetailid;

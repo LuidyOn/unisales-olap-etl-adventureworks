@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pendulum
@@ -25,6 +25,9 @@ SQL_DIR = Path(__file__).resolve().parent.parent / "sql"
 
 
 INITIAL_WATERMARK = datetime(1900, 1, 1)
+
+
+RECHECK_WINDOW = timedelta(days=1)
 
 
 SQL_GET_WATERMARK = """
@@ -81,7 +84,23 @@ SELECT
     territory_id, territory_name, country_region_code, territory_group,
     order_qty, unit_price, unit_price_discount, source_modified_at
 FROM origem
-WHERE source_modified_at > %(watermark)s
+WHERE source_modified_at > %(lower_bound)s
+EXCEPT
+SELECT
+    f.sales_order_detail_id, f.sales_order_id, d.full_date,
+    p.product_id, p.product_name, p.subcategory_name, p.category_name,
+    c.customer_id, c.customer_name, c.customer_type,
+    t.territory_id, t.territory_name, t.country_region_code, t.territory_group,
+    f.order_qty, f.unit_price, f.unit_price_discount, f.source_modified_at
+FROM dw.fact_sales f
+JOIN dw.dim_date      d ON d.date_key      = f.date_key
+JOIN dw.dim_product   p ON p.product_key   = f.product_key
+JOIN dw.dim_customer  c ON c.customer_key  = f.customer_key
+JOIN dw.dim_territory t ON t.territory_key = f.territory_key
+WHERE f.source_modified_at > %(lower_bound)s
+  AND f.gross_amount    = f.order_qty * f.unit_price
+  AND f.discount_amount = ROUND(f.order_qty * f.unit_price * f.unit_price_discount, 4)
+  AND f.net_amount      = f.gross_amount - f.discount_amount
 """
 
 
@@ -218,9 +237,9 @@ SQL_VALIDATIONS = {
 
 SQL_UPDATE_WATERMARK = """
 UPDATE dw.etl_control
-SET last_successful_modified_at = COALESCE(
-        (SELECT MAX(source_modified_at) FROM stg.sales_incremental),
-        last_successful_modified_at),
+SET last_successful_modified_at = GREATEST(
+        last_successful_modified_at,
+        (SELECT MAX(source_modified_at) FROM dw.fact_sales)),
     last_run_at         = NOW(),
     last_rows_processed = (SELECT COUNT(*) FROM stg.sales_incremental)
 WHERE process_name = %(process_name)s
@@ -228,8 +247,6 @@ WHERE process_name = %(process_name)s
 
 
 def get_hook() -> PostgresHook:
-
-
     return PostgresHook(postgres_conn_id=POSTGRES_CONN_ID, log_sql=False)
 
 
@@ -249,10 +266,8 @@ def affected_rows(cursor) -> int:
     doc_md="Origem PostgreSQL → staging → dimensões → fato → validação → watermark. Carga diária às 06h de São Paulo.",
 )
 def adventureworks_sales_dw():
-
     @task
     def prepare_staging() -> None:
-
         hook = get_hook()
         for script in ("01_create_dw.sql", "02_create_staging.sql"):
             hook.run((SQL_DIR / script).read_text(encoding="utf-8"))
@@ -260,24 +275,23 @@ def adventureworks_sales_dw():
 
     @task
     def extract_incremental() -> int:
-
         hook = get_hook()
         row = hook.get_first(SQL_GET_WATERMARK, parameters={"process_name": PROCESS_NAME})
         watermark = row[0] if row else None
         if watermark is None:
-            log.info("Watermark inexistente: carga inicial (todos os itens).")
-            watermark = INITIAL_WATERMARK
+            log.info("Watermark inexistente: comparando toda a origem com o DW.")
+            lower_bound = INITIAL_WATERMARK
         else:
-            log.info("Watermark atual: %s. Extraindo itens modificados depois dele.", watermark)
+            lower_bound = watermark - RECHECK_WINDOW
+            log.info("Watermark atual: %s. Comparando com o DW os itens modificados depois de %s.", watermark, lower_bound)
 
-        hook.run(SQL_EXTRACT, parameters={"watermark": watermark})
+        hook.run(SQL_EXTRACT, parameters={"lower_bound": lower_bound})
         total = hook.get_first("SELECT COUNT(*) FROM stg.sales_incremental")[0]
-        log.info("%s itens extraídos para stg.sales_incremental.", total)
+        log.info("%s itens novos ou alterados extraídos para stg.sales_incremental.", total)
         return total
 
     @task
     def load_dimensions() -> None:
-
         hook = get_hook()
         for name, sql in (
             ("dim_date", SQL_LOAD_DIM_DATE),
@@ -290,7 +304,6 @@ def adventureworks_sales_dw():
 
     @task
     def load_fact_sales() -> int:
-
         hook = get_hook()
         afetadas = hook.run(SQL_LOAD_FACT_SALES, handler=affected_rows)
         log.info("fact_sales: %s linhas inseridas/atualizadas.", afetadas)
@@ -298,7 +311,6 @@ def adventureworks_sales_dw():
 
     @task
     def validate_load() -> None:
-
         hook = get_hook()
         erros = []
         for descricao, sql in SQL_VALIDATIONS.items():
@@ -313,7 +325,6 @@ def adventureworks_sales_dw():
 
     @task
     def update_watermark() -> None:
-
         hook = get_hook()
         antes = hook.get_first(SQL_GET_WATERMARK, parameters={"process_name": PROCESS_NAME})[0]
         hook.run(SQL_UPDATE_WATERMARK, parameters={"process_name": PROCESS_NAME})
