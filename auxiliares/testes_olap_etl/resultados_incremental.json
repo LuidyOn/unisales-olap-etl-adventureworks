@@ -1,0 +1,770 @@
+{
+  "executado_em": "2026-11-23T22:35:45",
+  "total": 32,
+  "aprovados": 32,
+  "reprovados": 0,
+  "resultados": [
+    {
+      "codigo": "C01",
+      "cenario": "Carga inicial: contagens, validações e dez KPIs de sql/03_kpis.sql",
+      "esperado": {
+        "itens_na_origem": 121317,
+        "fato": 121317,
+        "dim_date": 1124,
+        "dim_product": 266,
+        "dim_customer": 19119,
+        "dim_territory": 10,
+        "kpi01_receita": "109846381.39",
+        "kpi02_pedidos": 31465,
+        "kpi03_unidades": 274914,
+        "kpi04_ticket": "3491.07",
+        "kpi05_desconto": "527507.93",
+        "kpi06_clientes": 19119,
+        "kpi07_crescimento_2024": "38.18",
+        "meses_2022_2023_2024_2025": [
+          8,
+          12,
+          12,
+          6
+        ],
+        "crescimento_de_anos_parciais": [
+          null,
+          null,
+          null
+        ],
+        "kpi08_bikes": "86.17",
+        "kpi09_southwest": "22.02",
+        "grupo_north_america": "72.24",
+        "kpi10_cinco_produtos": "17.28",
+        "calculo_incoerente": 0,
+        "duplicatas": 0,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        }
+      },
+      "observado": {
+        "itens_na_origem": 121317,
+        "fato": 121317,
+        "dim_date": 1124,
+        "dim_product": 266,
+        "dim_customer": 19119,
+        "dim_territory": 10,
+        "kpi01_receita": "109846381.39",
+        "kpi02_pedidos": 31465,
+        "kpi03_unidades": 274914,
+        "kpi04_ticket": "3491.07",
+        "kpi05_desconto": "527507.93",
+        "kpi06_clientes": 19119,
+        "kpi07_crescimento_2024": "38.18",
+        "meses_2022_2023_2024_2025": [
+          8,
+          12,
+          12,
+          6
+        ],
+        "crescimento_de_anos_parciais": [
+          null,
+          null,
+          null
+        ],
+        "kpi08_bikes": "86.17",
+        "kpi09_southwest": "22.02",
+        "grupo_north_america": "72.24",
+        "kpi10_cinco_produtos": "17.28",
+        "calculo_incoerente": 0,
+        "duplicatas": 0,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        }
+      },
+      "passou": true,
+      "nota": "Instantâneo da carga inicial feita pelo Airflow real na pilha de teste."
+    },
+    {
+      "codigo": "C02",
+      "cenario": "Execução sem alteração na origem",
+      "esperado": {
+        "extraidos": 0,
+        "fato_gravadas": 0,
+        "falha": null,
+        "fato": 121317,
+        "marca_inalterada": true,
+        "conteudo_da_fato_inalterado": true,
+        "processados_no_controle": 0
+      },
+      "observado": {
+        "extraidos": 0,
+        "fato_gravadas": 0,
+        "falha": null,
+        "fato": 121317,
+        "marca_inalterada": true,
+        "conteudo_da_fato_inalterado": true,
+        "processados_no_controle": 0
+      },
+      "passou": true,
+      "nota": "Na origem recém-carregada todos os itens têm data dentro da janela; nenhum é extraído."
+    },
+    {
+      "codigo": "C03",
+      "cenario": "Pedido novo com dois itens e item novo em pedido existente",
+      "esperado": {
+        "extraidos": 3,
+        "fato_gravadas": 3,
+        "falha": null,
+        "fato": 121320,
+        "dim_date": 1125,
+        "itens_do_pedido_novo_na_fato": 2,
+        "data_do_pedido_novo": "2025-07-01",
+        "duplicatas": 0,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        },
+        "marca": "2026-11-23 20:00:00"
+      },
+      "observado": {
+        "extraidos": 3,
+        "fato_gravadas": 3,
+        "falha": null,
+        "fato": 121320,
+        "dim_date": 1125,
+        "itens_do_pedido_novo_na_fato": 2,
+        "data_do_pedido_novo": "2025-07-01",
+        "duplicatas": 0,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        },
+        "marca": "2026-11-23 20:00:00"
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C03b",
+      "cenario": "Execução seguinte, sem novas mudanças",
+      "esperado": {
+        "extraidos": 0,
+        "fato": 121320
+      },
+      "observado": {
+        "extraidos": 0,
+        "fato": 121320
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C04",
+      "cenario": "Quantidade, preço e desconto alterados em três itens",
+      "esperado": {
+        "extraidos": 3,
+        "fato_gravadas": 3,
+        "falha": null,
+        "fato": 121317,
+        "itens_com_valores_e_receita_corretos": 3,
+        "calculo_incoerente": 0,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        },
+        "marca": "2026-11-23 20:00:00"
+      },
+      "observado": {
+        "extraidos": 3,
+        "fato_gravadas": 3,
+        "falha": null,
+        "fato": 121317,
+        "itens_com_valores_e_receita_corretos": 3,
+        "calculo_incoerente": 0,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        },
+        "marca": "2026-11-23 20:00:00"
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C05a",
+      "cenario": "Produto renomeado",
+      "esperado": {
+        "extraidos": 2,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "nome_igual_ao_da_origem": true,
+        "chave_substituta_preservada": true,
+        "itens_com_a_nova_data": 2
+      },
+      "observado": {
+        "extraidos": 2,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "nome_igual_ao_da_origem": true,
+        "chave_substituta_preservada": true,
+        "itens_com_a_nova_data": 2
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C05b",
+      "cenario": "Subcategoria renomeada (dependência indireta do item)",
+      "esperado": {
+        "extraidos": 200,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "produtos_com_subcategoria_diferente_da_origem": 0
+      },
+      "observado": {
+        "extraidos": 200,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "produtos_com_subcategoria_diferente_da_origem": 0
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C05c",
+      "cenario": "Categoria renomeada (dependência indireta do item)",
+      "esperado": {
+        "extraidos": 18698,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "produtos_com_categoria_diferente_da_origem": 0
+      },
+      "observado": {
+        "extraidos": 18698,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "produtos_com_categoria_diferente_da_origem": 0
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C05d",
+      "cenario": "Pessoa renomeada (cliente do tipo Pessoa)",
+      "esperado": {
+        "extraidos": 8,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "clientes_pessoa_com_nome_diferente_da_origem": 0
+      },
+      "observado": {
+        "extraidos": 8,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "clientes_pessoa_com_nome_diferente_da_origem": 0
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C05e",
+      "cenario": "Loja renomeada (cliente do tipo Loja)",
+      "esperado": {
+        "extraidos": 1,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "clientes_loja_com_nome_diferente_da_origem": 0
+      },
+      "observado": {
+        "extraidos": 1,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "clientes_loja_com_nome_diferente_da_origem": 0
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C05f",
+      "cenario": "Território renomeado",
+      "esperado": {
+        "extraidos": 5832,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "territorios_diferentes_da_origem": 0,
+        "chave_substituta_preservada": true
+      },
+      "observado": {
+        "extraidos": 5832,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "territorios_diferentes_da_origem": 0,
+        "chave_substituta_preservada": true
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C05g",
+      "cenario": "Pedido transferido para cliente que ainda não estava no DW",
+      "esperado": {
+        "extraidos": 12,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "clientes_novos_na_dimensao": 1,
+        "itens_do_pedido_com_o_novo_cliente": 12
+      },
+      "observado": {
+        "extraidos": 12,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "clientes_novos_na_dimensao": 1,
+        "itens_do_pedido_com_o_novo_cliente": 12
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C05h",
+      "cenario": "Produto fica sem subcategoria (valores nulos)",
+      "esperado": {
+        "extraidos": 9,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "subcategoria_e_categoria_nulas": true,
+        "chave_substituta_preservada": true
+      },
+      "observado": {
+        "extraidos": 9,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "subcategoria_e_categoria_nulas": true,
+        "chave_substituta_preservada": true
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C05i",
+      "cenario": "Produto volta a ter subcategoria (nulo para valor)",
+      "esperado": {
+        "extraidos": 9,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "subcategoria_e_categoria_preenchidas": true
+      },
+      "observado": {
+        "extraidos": 9,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "subcategoria_e_categoria_preenchidas": true
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C05j",
+      "cenario": "Execução seguinte, sem novas mudanças",
+      "esperado": {
+        "extraidos": 0,
+        "falha": null,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        }
+      },
+      "observado": {
+        "extraidos": 0,
+        "falha": null,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        }
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C06a",
+      "cenario": "Item alterado com data igual à marca e item novo com data anterior (código anterior)",
+      "esperado": {
+        "extraidos": 0,
+        "falha": null,
+        "marca_inalterada": true,
+        "auditoria": {
+          "ausentes_na_fato": 1,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 1
+        }
+      },
+      "observado": {
+        "extraidos": 0,
+        "falha": null,
+        "auditoria": {
+          "ausentes_na_fato": 1,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 1
+        },
+        "marca_inalterada": true
+      },
+      "passou": true,
+      "nota": "A data composta dos dois itens continua igual à marca, porque a data do cliente é a maior."
+    },
+    {
+      "codigo": "C06b",
+      "cenario": "Item alterado com data igual à marca e item novo com data anterior (código novo)",
+      "esperado": {
+        "extraidos": 2,
+        "falha": null,
+        "marca_inalterada": true,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        }
+      },
+      "observado": {
+        "extraidos": 2,
+        "falha": null,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        },
+        "marca_inalterada": true
+      },
+      "passou": true,
+      "nota": "A data composta dos dois itens continua igual à marca, porque a data do cliente é a maior."
+    },
+    {
+      "codigo": "C07a",
+      "cenario": "Transação A confirmada depois de B já ter sido carregada (código anterior)",
+      "esperado": {
+        "primeira_extraidos": 1,
+        "marca_apos_primeira": "2026-11-23 20:00:05",
+        "segunda_extraidos": 0,
+        "falha": null,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 1
+        },
+        "marca_final": "2026-11-23 20:00:05"
+      },
+      "observado": {
+        "primeira_extraidos": 1,
+        "marca_apos_primeira": "2026-11-23 20:00:05",
+        "segunda_extraidos": 0,
+        "falha": null,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 1
+        },
+        "marca_final": "2026-11-23 20:00:05"
+      },
+      "passou": true,
+      "nota": "Duas sessões reais: A altera às 20:00:00 e fica aberta; B altera às 20:00:05 e confirma; a carga roda; A confirma."
+    },
+    {
+      "codigo": "C07b",
+      "cenario": "Transação A confirmada depois de B já ter sido carregada (código novo)",
+      "esperado": {
+        "primeira_extraidos": 1,
+        "marca_apos_primeira": "2026-11-23 20:00:05",
+        "segunda_extraidos": 1,
+        "falha": null,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        },
+        "marca_final": "2026-11-23 20:00:05"
+      },
+      "observado": {
+        "primeira_extraidos": 1,
+        "marca_apos_primeira": "2026-11-23 20:00:05",
+        "segunda_extraidos": 1,
+        "falha": null,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        },
+        "marca_final": "2026-11-23 20:00:05"
+      },
+      "passou": true,
+      "nota": "Duas sessões reais: A altera às 20:00:00 e fica aberta; B altera às 20:00:05 e confirma; a carga roda; A confirma."
+    },
+    {
+      "codigo": "C08a",
+      "cenario": "Alteração com data dois dias anterior à marca (fora da janela)",
+      "esperado": {
+        "extraidos": 0,
+        "falha": null,
+        "medidas_diferentes": 1,
+        "marca": "2026-11-23 20:00:00"
+      },
+      "observado": {
+        "extraidos": 0,
+        "falha": null,
+        "medidas_diferentes": 1,
+        "marca": "2026-11-23 20:00:00"
+      },
+      "passou": true,
+      "nota": "Limite declarado: a carga não captura; a consulta de reconciliação acusa a divergência."
+    },
+    {
+      "codigo": "C08b",
+      "cenario": "Recuperação: marca zerada, a carga compara toda a origem com o DW",
+      "esperado": {
+        "extraidos": 1,
+        "fato_gravadas": 1,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        },
+        "marca": "2026-11-23 20:00:00"
+      },
+      "observado": {
+        "extraidos": 1,
+        "fato_gravadas": 1,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        },
+        "marca": "2026-11-23 20:00:00"
+      },
+      "passou": true,
+      "nota": "Só o item divergente é regravado; a marca volta à maior data carregada."
+    },
+    {
+      "codigo": "C08c",
+      "cenario": "Execução seguinte, sem novas mudanças",
+      "esperado": {
+        "extraidos": 0
+      },
+      "observado": {
+        "extraidos": 0
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C09a",
+      "cenario": "Execução interrompida depois da carga da fato",
+      "esperado": {
+        "extraidos": 1,
+        "fato_gravadas": 1,
+        "marca_inalterada": true
+      },
+      "observado": {
+        "extraidos": 1,
+        "fato_gravadas": 1,
+        "marca_inalterada": true
+      },
+      "passou": true,
+      "nota": "As tasks gravam em transações separadas: a fato já tem o valor novo e a marca ainda é a anterior."
+    },
+    {
+      "codigo": "C09b",
+      "cenario": "Reexecução completa da DAG depois da interrupção",
+      "esperado": {
+        "extraidos": 0,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        },
+        "marca": "2026-11-23 20:00:00"
+      },
+      "observado": {
+        "extraidos": 0,
+        "falha": null,
+        "fato": 121317,
+        "duplicatas": 0,
+        "auditoria": {
+          "ausentes_na_fato": 0,
+          "fato_sem_origem": 0,
+          "medidas_diferentes": 0
+        },
+        "marca": "2026-11-23 20:00:00"
+      },
+      "passou": true,
+      "nota": "Nada é regravado porque o DW já está igual à origem; a marca avança para a maior data validada."
+    },
+    {
+      "codigo": "C10a",
+      "cenario": "Desconto da fato adulterado antes da validação",
+      "esperado": {
+        "falhou_na_validacao": true,
+        "marca_inalterada": true,
+        "calculo_incoerente": 1
+      },
+      "observado": {
+        "falhou_na_validacao": true,
+        "marca_inalterada": true,
+        "calculo_incoerente": 1
+      },
+      "passou": true,
+      "nota": "validate_load: Validação da carga falhou -> linhas da fato com calculo financeiro incoerente: 1"
+    },
+    {
+      "codigo": "C10b",
+      "cenario": "Reexecução completa depois da falha de validação",
+      "esperado": {
+        "extraidos": 1,
+        "falha": null,
+        "calculo_incoerente": 0,
+        "fato": 121317,
+        "duplicatas": 0,
+        "marca": "2026-11-23 20:00:00"
+      },
+      "observado": {
+        "extraidos": 1,
+        "falha": null,
+        "calculo_incoerente": 0,
+        "fato": 121317,
+        "duplicatas": 0,
+        "marca": "2026-11-23 20:00:00"
+      },
+      "passou": true,
+      "nota": "A linha incoerente não conta como já carregada: é extraída de novo e regravada com os valores calculados."
+    },
+    {
+      "codigo": "C10c",
+      "cenario": "Linha antiga da fato adulterada, fora da janela",
+      "esperado": {
+        "falhou_na_validacao": true,
+        "marca": "2026-11-23 20:00:00"
+      },
+      "observado": {
+        "falhou_na_validacao": true,
+        "marca": "2026-11-23 20:00:00"
+      },
+      "passou": true,
+      "nota": "validate_load: Validação da carga falhou -> linhas da fato com calculo financeiro incoerente: 1"
+    },
+    {
+      "codigo": "C10d",
+      "cenario": "Recuperação da linha antiga com a marca zerada",
+      "esperado": {
+        "extraidos": 1,
+        "falha": null,
+        "calculo_incoerente": 0,
+        "marca": "2026-11-23 20:00:00"
+      },
+      "observado": {
+        "extraidos": 1,
+        "falha": null,
+        "calculo_incoerente": 0,
+        "marca": "2026-11-23 20:00:00"
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C11",
+      "cenario": "Maior data da fato diminui; a marca não regride",
+      "esperado": {
+        "extraidos": 1,
+        "falha": null,
+        "maior_data_na_fato": "2026-11-23 19:00:00",
+        "marca": "2026-11-23 20:00:00"
+      },
+      "observado": {
+        "extraidos": 1,
+        "falha": null,
+        "maior_data_na_fato": "2026-11-23 19:00:00",
+        "marca": "2026-11-23 20:00:00"
+      },
+      "passou": true,
+      "nota": ""
+    },
+    {
+      "codigo": "C12",
+      "cenario": "Fronteira da janela: data exatamente um dia antes da marca e um microssegundo depois",
+      "esperado": {
+        "extraidos": 1,
+        "falha": null,
+        "item_apos_o_limite_carregado": true,
+        "item_no_limite_carregado": false
+      },
+      "observado": {
+        "extraidos": 1,
+        "falha": null,
+        "item_apos_o_limite_carregado": true,
+        "item_no_limite_carregado": false
+      },
+      "passou": true,
+      "nota": "A comparação com o limite é estrita (maior que)."
+    },
+    {
+      "codigo": "C13",
+      "cenario": "Item excluído fisicamente da origem (fora do contrato)",
+      "esperado": {
+        "extraidos": 0,
+        "falha": null,
+        "fato": 121317,
+        "fato_sem_origem": 1
+      },
+      "observado": {
+        "extraidos": 0,
+        "falha": null,
+        "fato": 121317,
+        "fato_sem_origem": 1
+      },
+      "passou": true,
+      "nota": "A carga não remove a linha da fato; a consulta de reconciliação mostra a sobra."
+    },
+    {
+      "codigo": "C14",
+      "cenario": "Datas de controle sem fuso horário",
+      "esperado": {
+        "tipos_sem_fuso": true,
+        "marca_igual_em_tres_fusos": true
+      },
+      "observado": {
+        "tipos_sem_fuso": true,
+        "marca_igual_em_tres_fusos": true
+      },
+      "passou": true,
+      "nota": "Marca lida: 2025-09-11 11:15:07.497. Origem, staging, fato e controle usam timestamp without time zone."
+    }
+  ]
+}
