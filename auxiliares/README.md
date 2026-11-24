@@ -10,6 +10,8 @@ Esta pasta acompanha o Git e permite continuar a edicao em outro PC. Nenhum serv
 - `capturas/olap_etl/`: 21 capturas reais de 23/11/2026 (12 da interface do Airflow e 9 do DBeaver) e o registro textual das oito execucoes da versao final da ETL, todas feitas em pilha de teste isolada, alem da folha com as dez paginas do artigo renderizadas pelo Word. A descricao de cada arquivo esta em [checkpoints_olap_etl/checkpoint_03_evidencias.md](checkpoints_olap_etl/checkpoint_03_evidencias.md) e em [checkpoints_olap_etl/checkpoint_04_artigo.md](checkpoints_olap_etl/checkpoint_04_artigo.md).
 - `checkpoints_olap_etl/`: checkpoints do Marco 18, com o estado real de cada etapa, pendencias e instrucoes para retomar o trabalho em outro computador. Comece por [checkpoints_olap_etl/README.md](checkpoints_olap_etl/README.md).
 - `testes_olap_etl/`: roteiro, instrucoes e resultados dos testes da carga incremental em banco descartavel. Nao roda no ambiente real.
+- [Guia de estudo e de defesa](guia_estudo_defesa.md): explicacao do projeto, roteiro da apresentacao de cerca de cinco minutos, preparo da demonstracao e perguntas provaveis. O estudo e o ensaio sao do aluno.
+- [Matriz consolidada dos 22 pontos](matriz_22_pontos.md): estado de cada ponto ao fim do Marco 18, com evidencia e pendencia. Substitui, como retrato atual, a matriz da auditoria do Marco 14, que permanece como historico.
 - `documentacao/`: dicionario, indicadores e matriz historica do Marco 11. Sua preservacao nao constitui nova revisao dos 22 requisitos.
 - `dados_bootstrap.json`: fontes publicas, hashes e lista dos 69 CSVs/68 cargas do instalador.
 - `verificacoes_marco11.json` e `verificacoes_marco13.json`: resultados datados e limites de verificacao, sem credenciais ou caminhos de sessoes locais.
