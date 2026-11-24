@@ -1,26 +1,28 @@
 # Pendências do Marco 18
 
-Lista única e atual. Itens resolvidos saem daqui e ficam registrados no checkpoint correspondente.
+Lista única e atual. O desenvolvimento está encerrado no [checkpoint 05](checkpoint_05_homologacao.md); o que segue depende do aluno. Entrega do trabalho de OLAP e ETL: 01/12/2026, 18h (São Paulo).
 
-## Dependem do aluno
+## Antes da entrega
 
-| Pendência | Por quê | Como resolver |
-|---|---|---|
-| Publicar a `main` | A `origin/main` está em `ec5c475`; a `main` local já contém o Marco 17 (`7f73d11`). O envio da `main` não foi autorizado nesta etapa. | No GitHub Desktop, selecionar `main` e usar **Push origin**; ou `git push origin main`. |
-| Apagar a branch remota `feat/marco17-redesign-dashboard` | Só é seguro depois que a `origin/main` contiver `7f73d11`. | Depois do item anterior: `git push origin --delete feat/marco17-redesign-dashboard`. |
-| Exportar a figura do dbdiagram.io e trocar a Figura 1 | O site desenha o modelo sem login, mas só exporta com login. Não foi feita autenticação em nome do aluno. | Abrir `https://dbdiagram.io`, entrar com a própria conta, colar `auxiliares/fontes_de_edicao/star_schema.dbml` e usar **Export → PNG**. No Word, botão direito na Figura 1 → **Alterar imagem**; manter largura de até 16 cm e altura de até 9,2 cm. A legenda e a fonte não precisam mudar. Conferir depois se o artigo continua com no máximo dez páginas. |
-| Ler o artigo e conferir a nota de rodapé | O texto foi reescrito em vários trechos; nome, e-mail e instituição da nota vieram de versões anteriores. | Ler `docs/artigo_olap_etl_adventureworks.docx` inteiro; a lista do que mudou e do que saiu está no [checkpoint 04](checkpoint_04_artigo.md). |
-| Abrir o DBeaver no próprio computador | As capturas foram feitas em pilha de teste, com DBeaver portátil. A demonstração ao professor é no ambiente do aluno. | Instalar o DBeaver Community, criar conexão PostgreSQL em `localhost:5433`, banco `Adventureworks`, usuário e senha do `.env`, e abrir `sql/03_kpis.sql`. |
-| Acesso do professor ao repositório | O repositório é privado; acesso anônimo retornava 404 na auditoria do Marco 14. | Convidar o professor como colaborador ou decidir a visibilidade, depois de revisar o histórico. |
-| Estudo e defesa oral de cerca de cinco minutos | Compreensão e ensaio não são verificáveis por teste. | Usar o guia de estudo que será preparado no checkpoint 05. |
-| Envio ao AVA | Decisão e ação do aluno. | Após a homologação final. |
-| Atualizar o ambiente real com a DAG nova | O ambiente real ainda executa a DAG anterior. | Depois de revisar a branch, atualizar o checkout usado pelo Docker e deixar a próxima execução rodar; com o DW íntegro ela não regrava nada. |
-| Confirmar o enunciado formal | O texto original não está neste computador; a referência usada é o resumo de 26/10/2026 preservado no histórico. | Conferir no AVA se há exigência além das registradas no checkpoint 01. |
+| Ordem | Pendência | Por quê | Como resolver |
+|---|---|---|---|
+| 1 | Ler o artigo e conferir a nota de rodapé | O texto foi reescrito em vários trechos; nome, e-mail e instituição da nota vieram de versões anteriores. | Ler `docs/artigo_olap_etl_adventureworks.docx` inteiro. O que mudou e o que saiu está no [checkpoint 04](checkpoint_04_artigo.md). |
+| 2 | Exportar a figura do dbdiagram.io e trocar a Figura 1 | O site desenha o modelo sem login, mas só exporta com login. Não foi feita autenticação em nome do aluno. | Abrir `https://dbdiagram.io`, entrar com a própria conta, colar `auxiliares/fontes_de_edicao/star_schema.dbml` e usar **Export → PNG**. No Word, botão direito na Figura 1 → **Alterar imagem**; manter largura de até 16 cm e altura de até 9,2 cm. Legenda e fonte não mudam. Conferir se o artigo continua com no máximo dez páginas. |
+| 3 | Atualizar o ambiente real e rodar a DAG nova | O ambiente real ainda executa a DAG anterior; as evidências novas são de pilha de teste. | Atualizar o checkout usado pelo Docker para esta branch, `docker compose up -d` e disparar a DAG. Com o DW íntegro, o log deve mostrar zero itens extraídos. Se possível, deixar ligado para ver a execução das 06h. |
+| 4 | Abrir o DBeaver no próprio computador | A demonstração ao professor é no ambiente do aluno. | Instalar o DBeaver Community, conectar em `localhost:5433`, banco `Adventureworks`, usuário e senha do `.env`, e executar `sql/03_kpis.sql`. |
+| 5 | Estudar e ensaiar a defesa de cerca de cinco minutos | Compreensão e ensaio não são verificáveis por teste. | [guia_estudo_defesa.md](../guia_estudo_defesa.md). |
+| 6 | Publicar a `main` | A `origin/main` está em `ec5c475`; a `main` local contém o Marco 17 (`7f73d11`). O envio da `main` não foi autorizado nesta etapa. | Revisar a branch `feat/marco18-finalizacao-olap-etl`; integrá-la à `main` quando aprovar; `git push origin main`. |
+| 7 | Dar acesso ao professor | O repositório é privado. | Convidar o professor como colaborador ou decidir a visibilidade, depois de revisar o histórico. |
+| 8 | Enviar ao AVA | Decisão e ação do aluno. | Depois dos itens anteriores. |
+
+## Sem urgência
+
+| Pendência | Como resolver |
+|---|---|
+| Apagar a branch remota `feat/marco17-redesign-dashboard` | Só depois que a `origin/main` contiver `7f73d11`: `git push origin --delete feat/marco17-redesign-dashboard`. |
+| Confirmar o enunciado formal | O texto original não está neste computador. Conferir no AVA se há exigência além das registradas no checkpoint 01 e na [matriz](../matriz_22_pontos.md). |
+| Apagar o bundle de segurança | `%LOCALAPPDATA%\Temp\aw_m18\salvaguarda`, depois que a `main` estiver publicada. |
 
 ## Bloqueios técnicos
 
-Nenhum até o checkpoint 04.
-
-## Próximos passos do desenvolvimento
-
-1. Guia de estudo, regressão e homologação (checkpoint 05).
+Nenhum.

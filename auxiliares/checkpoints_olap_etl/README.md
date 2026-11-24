@@ -25,9 +25,9 @@ Esta pasta permite retomar o trabalho em outro computador ou por outra pessoa se
 | 02 | [checkpoint_02_incremental.md](checkpoint_02_incremental.md) | Incrementalidade e testes em isolamento | Concluído |
 | 03 | [checkpoint_03_evidencias.md](checkpoint_03_evidencias.md) | Evidências reais, DBeaver e diagrama | Concluído |
 | 04 | [checkpoint_04_artigo.md](checkpoint_04_artigo.md) | Artigo e normalização institucional | Concluído |
-| 05 | checkpoint_05_homologacao.md | Guia de estudo, regressão e homologação | A fazer |
+| 05 | [checkpoint_05_homologacao.md](checkpoint_05_homologacao.md) | Guia de estudo, regressão e homologação | Concluído |
 
-Último checkpoint concluído: **04**.
+Último checkpoint concluído: **05**. O desenvolvimento do Marco 18 está encerrado; o que falta depende do aluno e está em [pendencias.md](pendencias.md).
 
 ## Árvore mínima
 
