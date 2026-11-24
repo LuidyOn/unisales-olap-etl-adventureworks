@@ -24,10 +24,10 @@ Esta pasta permite retomar o trabalho em outro computador ou por outra pessoa se
 | 01 | [checkpoint_01_diagnostico.md](checkpoint_01_diagnostico.md) | Leitura do projeto, lacunas e plano técnico | Concluído |
 | 02 | [checkpoint_02_incremental.md](checkpoint_02_incremental.md) | Incrementalidade e testes em isolamento | Concluído |
 | 03 | [checkpoint_03_evidencias.md](checkpoint_03_evidencias.md) | Evidências reais, DBeaver e diagrama | Concluído |
-| 04 | checkpoint_04_artigo.md | Artigo e normalização institucional | A fazer |
+| 04 | [checkpoint_04_artigo.md](checkpoint_04_artigo.md) | Artigo e normalização institucional | Concluído |
 | 05 | checkpoint_05_homologacao.md | Guia de estudo, regressão e homologação | A fazer |
 
-Último checkpoint concluído: **03**.
+Último checkpoint concluído: **04**.
 
 ## Árvore mínima
 
