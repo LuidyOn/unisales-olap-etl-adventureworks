@@ -103,3 +103,23 @@ Em [matriz_22_pontos.md](../matriz_22_pontos.md): 20 comprovados (quatro com res
 - As evidências novas são de pilha de teste e estão identificadas assim no artigo.
 - A paginação do artigo foi conferida neste computador; qualquer edição pede nova conferência do limite de dez páginas.
 - O enunciado formal não estava disponível; se houver exigência não registrada, a matriz precisa ser revista.
+
+## Adendo de 24/11/2026
+
+Depois da homologação, o artigo recebeu ajustes de normalização pelo guia institucional. O detalhe está na seção “Atualização de 24/11/2026” do [checkpoint 04](checkpoint_04_artigo.md). Nenhum arquivo de execução mudou e nenhum serviço foi iniciado.
+
+A conferência foi repetida em clone novo e autenticado da branch, depois removido:
+
+| Item | Resultado |
+|---|---|
+| Commit do clone | `302b94b0f008fc8b83c94fb896b191659415b2bd`, igual ao local e ao `git ls-remote` |
+| Arquivos rastreados | 299 |
+| Artigo | SHA-256 `e6a6cea66f1e25317826018d1de52ec2cfe6b20f93e77dfacbc7242dba02827c`; 10 páginas no Word e no LibreOffice |
+| PBIX | SHA-256 `15332d154825937e392de72e3c317a73c90d6bdeb7fc033d3bcc2d8f7acb663c` |
+| `dags/`, `sql/`, `scripts/`, `docker/`, `docker-compose.yml`, `.env.example` | Iguais aos do commit testado `b669fce` |
+| Árvores e arquivos protegidos do Marco 17 | Iguais aos do checkpoint 00 |
+| `git diff --check` desde `7f73d11` | Limpo; 41 arquivos alterados |
+| Commits da branch | 12, todos com a identidade Git do aluno, sem coautoria nem crédito de ferramenta |
+| `.env` e `data/` | Ausentes do clone |
+
+O resultado da homologação não muda: **GO técnico** e **GO acadêmico condicionado**.

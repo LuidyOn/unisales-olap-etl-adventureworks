@@ -35,7 +35,7 @@ O modelo `templateArtigodocx.docx` (Revista de Extensão UniSales), localizado n
 | Referências em ordem alfabética, alinhadas à esquerda, com linha em branco entre elas | Atende; nove referências, todas citadas |
 | Mínimo de 5 e máximo de 10 páginas | **10 páginas** |
 
-O guia geral de normalização da instituição não foi relido item a item; o modelo do artigo é a norma específica e prevaleceu.
+Em 23/11 o guia geral de normalização da instituição ainda não tinha sido relido item a item. Isso foi feito em 24/11 e está na seção “Atualização de 24/11/2026”, no fim deste arquivo.
 
 ## O que mudou no conteúdo
 
@@ -94,3 +94,34 @@ Checkpoint 05: guia de estudo e defesa, matriz consolidada dos 22 pontos, regres
 
 - Risco: o aluno editar o artigo e ultrapassar dez páginas. Mitigação: folga na última página e aviso em `pendencias.md`.
 - Critério: artigo coerente com a DAG final, números conferidos, dez páginas renderizadas e lidas, arquivos protegidos inalterados. **GO** para o checkpoint 05.
+
+## Atualização de 24/11/2026
+
+Depois da homologação, as regras gerais de apresentação do guia institucional (*Guia de elaboração e normalização de trabalhos acadêmicos e de pesquisa*, 6ª edição, 2024, seção 1.2) foram lidas e comparadas com o artigo. O que já atendia: papel, margens, fonte, parágrafos, títulos de seção, ilustrações com borda, título acima e fonte abaixo, tabelas abertas nas laterais e quadros fechados. O que foi ajustado:
+
+| Regra do guia | Ajuste |
+|---|---|
+| Número de página em Arial, tamanho 10 | Estava em Calibri 11; corrigido no rodapé |
+| Texto de quadro em tamanho 10 | O trecho de SQL do Quadro 2 passou de 9 para 10; a fonte de largura fixa foi mantida para preservar o alinhamento do código |
+| Forma completa antes da sigla | “*Database Markup Language* (DBML)” e “Tempo Universal Coordenado (UTC)”; “sem ler CSVs” virou “sem ler arquivos” |
+| Expressões em língua estrangeira em itálico | Itálico também em *script*, *log* e *metadatabase* |
+
+Outros acabamentos da mesma revisão:
+
+- Cada referência fica inteira na mesma página.
+- O Quadro 2 mostra a primeira das três condições de coerência (`gross_amount = order_qty * unit_price`), na ordem em que aparecem no código.
+- O parágrafo que descreve as tasks, em 3.3, perdeu uma linha para dar folga à página mais cheia: saíram “resolvidos” (nomes de produto, cliente e território) e a enumeração “de bruto, desconto e líquido”, que virou “cálculos financeiros incoerentes”.
+- Uma frase em 4.1 informa que as datas da marca na Tabela 1 seguem o relógio do banco, em UTC.
+
+Estado depois da revisão:
+
+| Item | Valor |
+|---|---|
+| SHA-256 do artigo | `e6a6cea66f1e25317826018d1de52ec2cfe6b20f93e77dfacbc7242dba02827c` |
+| Páginas | 10 no Word e 10 no LibreOffice |
+| Palavras | 3.535; resumo com 148 e abstract com 139 |
+| Validação do XML contra o esquema | Aprovada |
+| Folga | Cerca de 1 cm na página 5, a mais cheia; cerca de 14 cm livres na última página |
+| Leitura das páginas renderizadas | Refeita nas dez páginas; folha atualizada em `auxiliares/capturas/olap_etl/artigo_paginas_renderizadas.jpg` |
+
+Dois pontos do guia ficaram como estavam, por decisão registrada: as referências não usam os sinais `<` e `>` em volta dos endereços, como no exemplo mais recente do modelo do artigo e na norma atual da ABNT; e, entre uma ilustração e um título de seção, há uma linha em branco, não duas. O guia cita “Aluno” e “Orientador” na estrutura do artigo de conclusão de curso; este trabalho de disciplina lista só o aluno, e incluir o professor é decisão do aluno.
