@@ -1,6 +1,6 @@
-# Matriz consolidada dos 22 pontos — Marco 20
+# Matriz consolidada dos 22 pontos — Marco 20.1
 
-Verificação de 28–29/11/2026 na branch `feat/marco18-finalizacao-olap-etl`. As classes e situações anteriores vêm da [auditoria do Marco 14](auditoria_marco14.md). O [checkpoint 06](checkpoints_olap_etl/checkpoint_06_homologacao_pc_pessoal.md) documenta o que foi testado no computador pessoal. O [checkpoint 07](checkpoints_olap_etl/checkpoint_07_refinamento_final_artigo.md) registra a revisão de contato e o formato da arguição.
+Verificação de 28–29/11/2026 na branch `feat/marco18-finalizacao-olap-etl`. As classes e situações anteriores vêm da [auditoria do Marco 14](auditoria_marco14.md). O [checkpoint 06](checkpoints_olap_etl/checkpoint_06_homologacao_pc_pessoal.md) documenta o que foi testado no computador pessoal. O [checkpoint 07](checkpoints_olap_etl/checkpoint_07_refinamento_final_artigo.md) registra o contato, o formato da arguição e a verificação da Figura 1.
 
 | Nº | Ponto (classe) | Marco 14 | Estado atual | Evidência | Ressalva |
 |---|---|---|---|---|---|
@@ -14,10 +14,10 @@ Verificação de 28–29/11/2026 na branch `feat/marco18-finalizacao-olap-etl`. 
 | 8 | Inicialização (orientação) | Comprovado para a solução adotada | Comprovado | DDL idempotente reaplicado por `prepare_staging` no PC. Controle inicial com `ON CONFLICT DO NOTHING`. | — |
 | 9 | Agendamento (exigência) | Comprovado na configuração e em duas datas | Comprovado na configuração | Cron `0 6 * * *` em `America/Sao_Paulo`, sem catchup e com próxima data nominal consultada. Houve run manual da versão atual bem-sucedida. | A agendada de 28/11 iniciou às 08:53:20, com log da versão anterior. Pontualidade às 06h da versão atual pendente. |
 | 10 | Carga incremental (exigência) | **Parcial** | Comprovado no contrato | Execução real do PC extraiu e gravou 0 linhas, sem duplicidade ou avanço da marca. Marco 18 comprovou data igual, commit tardio, falha e recuperação em isolamento. | Janela exclusiva de um dia. Exclusões, mudanças sem `modifieddate` e eventos na fronteira ou anteriores ficam fora do contrato. |
-| 11 | Star Schema; dbdiagram.io é orientação (exigência) | Comprovado estruturalmente | Comprovado no modelo | DBML, DDL e catálogo comparados. Uma fato no grão de item, quatro dimensões, 34 colunas, cinco PKs, quatro chaves únicas e quatro FKs. | Figura 1 provisória do PlantUML. O DBML foi reconferido no Marco 20. A imagem do dbdiagram.io depende de acesso ao editor ou de envio da exportação. |
+| 11 | Star Schema; dbdiagram.io é orientação (exigência) | Comprovado estruturalmente | Comprovado no modelo | DBML, DDL e catálogo comparados. Uma fato no grão de item, quatro dimensões, 34 colunas, cinco PKs, quatro chaves únicas e quatro FKs. Figura 1 com a [captura original do dbdiagram.io](capturas/olap_etl/figura1_dbdiagram.png), conferida com o DBML. | — |
 | 12 | Dez KPIs distintos (exigência) | Comprovado | Comprovado | `sql/03_kpis.sql` executado no DW real. Dez KPIs conferidos, incluindo US$ 109.846.381,39 de receita e 38,18% de crescimento anual. | — |
 | 13 | Demonstração no DBeaver (preferência) | **Parcial** | Comprovado em teste isolado | DBeaver 26.2.5 e nove capturas autênticas do Marco 18. | SQL do computador pessoal conferido no `psql`. As imagens do DBeaver são de teste isolado. A arguição será sobre o artigo e o código no GitHub. |
-| 14 | Artigo no padrão institucional (exigência) | **Parcial** | Comprovado no conteúdo e na renderização | DOCX no modelo existente, 10 páginas visualmente conferidas, quatro figuras incorporadas. Guia institucional consultado. Quadro e tabelas editáveis com fonte XLSX. | Contato corrigido com a nota ¹ preservada. Figura 1 do dbdiagram.io e revisão final do estudante pendentes. |
+| 14 | Artigo no padrão institucional (exigência) | **Parcial** | Comprovado no conteúdo e na renderização | DOCX no modelo existente, 10 páginas visualmente conferidas, quatro figuras incorporadas. Guia institucional consultado. Quadro e tabelas editáveis com fonte XLSX. | Contato e Figura 1 atualizados. Comparação visual confirmou dez páginas. Revisão final do estudante pendente. |
 | 15 | Explicar o conteúdo real (exigência) | Comprovado tecnicamente | Comprovado | Artigo, README e guia explicam a origem, parâmetros, modelo, tarefas, janela, recuperação, dificuldades, resultados e limitações. Números recalculados. | — |
 | 16 | Evidências reais (exigência) | **Parcial** | Comprovado com registros locais | Metadados e logs da execução `marco19_pc_pessoal_20261128_222827` e resultados dos três scripts no PC. O Marco 18 fornece as imagens do ambiente isolado. | Capturas gráficas novas de Airflow e DBeaver bloqueadas. |
 | 17 | Simplicidade; sem `lambda` e `yield` (orientação) | Comprovado | Comprovado | AST das três fontes Python de execução sem `lambda`, `yield` ou `yield from`. Sem mudança de código necessária na homologação. | — |
@@ -52,5 +52,5 @@ FTP, cidades, três DAGs, `@once` e cron de dez minutos foram exemplos de aula. 
 
 ## Resumo
 
-- **14 comprovados sem ressalva de entrega**, **6 comprovados no alcance indicado com ressalva** (2, 9, 11, 13, 14 e 16) e **2 dependentes do estudante** (20 e 21).
+- **15 comprovados sem ressalva de entrega**, **5 comprovados no alcance indicado com ressalva** (2, 9, 13, 14 e 16) e **2 dependentes do estudante** (20 e 21).
 - As verificações, resultados da DAG, limites e origem das evidências estão no [checkpoint 06](checkpoints_olap_etl/checkpoint_06_homologacao_pc_pessoal.md). A [lista única de pendências](checkpoints_olap_etl/pendencias.md) registra as ações de entrega e preparação.

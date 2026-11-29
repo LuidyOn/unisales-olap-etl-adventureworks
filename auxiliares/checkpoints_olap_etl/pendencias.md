@@ -1,13 +1,13 @@
 # Pendências da homologação do OLAP e ETL
 
-Estado em 29/11/2026 após o [checkpoint 07](checkpoint_07_refinamento_final_artigo.md). Entrega prevista para 01/12/2026 às 18h, horário de São Paulo.
+Estado em 29/11/2026 após o [adendo do Marco 20.1](checkpoint_07_refinamento_final_artigo.md). Entrega prevista para 01/12/2026 às 18h, horário de São Paulo.
 
 ## Antes da entrega
 
 | Ação | Estado e como resolver |
 |---|---|
-| Revisar o artigo e os dados de autoria | O contato foi atualizado na nota da página 1, mantendo a referência ¹ e as dez páginas. O estudante faz a revisão final com a Figura 1 atualizada e confere o formato do AVA. |
-| Finalizar a Figura 1 | Falta a imagem do dbdiagram.io. Uma permissão salva bloqueou a navegação pelo Codex. O estudante pode liberar o domínio ou enviar o arquivo exportado. Abrir [o editor](https://dbdiagram.io/home), colar o [DBML conferido](../fontes_de_edicao/star_schema.dbml), posicionar a fato no centro e exportar PNG ou capturar o diagrama legível. Usar a conta própria se o site exigir login. Substituir só a imagem, ajustar para até 16 × 9,2 cm, identificar a fonte como dbdiagram.io e revisar a paginação. |
+| Revisar o artigo e os dados de autoria | A Figura 1 usa a captura aprovada do dbdiagram.io. O DOCX e o PDF preservam as dez páginas e a nota ¹ com o contato atualizado. O estudante faz a revisão final e confere o formato do AVA. |
+| Decidir sobre a limpeza final dos auxiliares | A pasta permanece versionada até autorização expressa do estudante, depois do estudo e da aprovação. |
 | Integrar e publicar a `main` | Aguardar a aprovação do estudante sobre a branch `feat/marco18-finalizacao-olap-etl`. No Marco 19, `main` local e remota foram observadas em `ec5c475`. |
 | Confirmar acesso do professor | O link do artigo retornou 404 em consulta anônima. O Git autenticado confirmou o repositório. O estudante deve conceder e conferir o acesso do professor à versão integrada. |
 | Enviar ao AVA | Ação do estudante após revisão, integração e confirmação do acesso. |
