@@ -45,7 +45,7 @@ Tudo roda em Docker: PostgreSQL 16 e Apache Airflow 3.3.1.
 Três ideias que sustentam o código:
 
 - As tasks são encadeadas com `>>`. Se uma falha, as seguintes não rodam e **a marca não avança**.
-- Todas as gravações usam `INSERT ... ON CONFLICT ... DO UPDATE` (UPSERT). Repetir a carga não duplica linhas.
+- Produto, cliente, território e fato gravam com `ON CONFLICT ... DO UPDATE`. A dimensão de data ignora datas já existentes com `DO NOTHING`. A última task atualiza o controle. Repetir a carga não duplica linhas.
 - A DAG roda todo dia às 06h de São Paulo (`schedule="0 6 * * *"`), uma execução por vez.
 
 ## 4. A carga incremental, passo a passo
@@ -63,7 +63,7 @@ Três ideias que sustentam o código:
 
 **A solução usada.** A extração faz duas coisas:
 
-1. lê os itens modificados a partir de **um dia antes da marca** (um dia é o intervalo entre duas cargas);
+1. lê itens com data estritamente posterior a **um dia antes da marca**. Um dia é o intervalo previsto entre as cargas.
 2. com `EXCEPT`, **tira dessa lista os itens que já estão idênticos no DW**.
 
 Em uma frase: *pego o que mudou há pouco na origem e retiro o que já está igual no DW; o que sobra é o que preciso gravar.*
@@ -93,7 +93,7 @@ Detalhes que completam a regra:
 - **Grão (granularidade):** uma linha da fato = um item de pedido. Por isso o número de pedidos usa `COUNT(DISTINCT sales_order_id)`.
 - **Fato `dw.fact_sales`:** quantidade, preço, fração de desconto e os três valores calculados: bruto = quantidade × preço; desconto = bruto × fração; líquido = bruto − desconto.
 - **Dimensões:** `dim_date` (quando), `dim_product` (o quê), `dim_customer` (quem), `dim_territory` (onde).
-- **Chaves:** cada dimensão tem uma chave substituta (`*_key`, criada no DW) e a chave natural da origem (`*_id`, única). A substituta liga a fato à dimensão; a natural permite o UPSERT.
+- **Chaves.** Produto, cliente e território têm chaves substitutas (`*_key`) e naturais (`*_id`, únicas). A substituta liga a fato à dimensão. A natural identifica a linha para o UPSERT. Em data, `date_key` deriva de `full_date` no formato AAAAMMDD.
 - **Por que estrela:** as dimensões ligam direto na fato; produto, subcategoria e categoria ficam juntos em `dim_product`. Menos junções, consultas mais curtas.
 - **`dw.etl_control`:** não é dimensão; é a tabela de controle da carga.
 
@@ -160,15 +160,15 @@ Durante a apresentação, não altere dados da origem no ambiente real. As execu
 
 1. **Por que um DW, se o OLTP já tem os dados?** O OLTP é normalizado para gravar; uma pergunta gerencial exige muitas junções e disputa recursos com a operação. O DW organiza os mesmos dados para leitura e agregação.
 2. **Qual é o grão da fato?** Um item de pedido de venda.
-3. **Como a carga sabe o que é novo?** Lê os itens modificados a partir de um dia antes da marca e descarta os que já estão idênticos no DW.
-4. **Por que um dia?** É o intervalo entre duas cargas. Cobre a data igual à da marca e a transação confirmada com atraso.
+3. **Como a carga sabe o que é novo?** Lê os itens modificados depois do limite de um dia antes da marca e descarta os que já estão idênticos no DW.
+4. **Por que um dia?** É o intervalo entre duas cargas. Cobre a data igual à da marca e a transação tardia cuja data esteja dentro da janela.
 5. **O que é o `EXCEPT`?** Uma operação de conjuntos: devolve as linhas da primeira consulta que não aparecem na segunda. Aqui, origem menos DW.
 6. **E se a carga falhar no meio?** A marca não avança. Reexecuta-se a DAG inteira; o UPSERT evita duplicatas.
 7. **Como você provou que é incremental?** Execução sem alterações extraiu zero itens; com alterações, extraiu só os afetados (1, 5, 3 e 9), contra 121.317 da carga inicial.
 8. **O que a validação confere?** Itens da staging ausentes na fato, valores ou dimensões diferentes, linhas sem dimensão, chaves duplicadas e cálculos incoerentes.
 9. **Por que chave substituta e chave natural?** A substituta liga fato e dimensão sem depender da origem; a natural identifica o registro da origem e permite atualizar em vez de duplicar.
 10. **O que acontece quando um produto muda de nome?** A data do produto muda, os itens dele entram na extração, a dimensão é atualizada e a chave substituta continua a mesma.
-11. **O que a carga não faz?** Não percebe exclusões físicas, nem mudanças que não atualizam `modifieddate`, nem alterações com data mais de um dia anterior à marca. A última consulta de `sql/04_validation.sql` acusa itens ausentes, sobrando ou com medidas diferentes.
+11. **O que a carga não faz?** Não percebe exclusões físicas, nem mudanças que não atualizam `modifieddate`, nem alterações com data igual ou anterior ao limite de um dia antes da marca. A última consulta de `sql/04_validation.sql` acusa itens ausentes, sobrando ou com medidas diferentes.
 12. **E como se corrige?** Zera-se a marca e roda-se a DAG: ela compara toda a origem com o DW e regrava o que difere. Linhas excluídas na origem continuam na fato.
 13. **As dimensões guardam histórico?** Não. Guardam a versão atual (tipo 1).
 14. **Por que o DW está no mesmo banco da origem?** Para manter a extração em SQL simples. Em produção ficaria em outro servidor.
@@ -190,8 +190,8 @@ Durante a apresentação, não altere dados da origem no ambiente real. As execu
 
 ## 11. O que dizer com honestidade
 
-- As evidências novas (Tabela 1, figuras do Airflow e do DBeaver) vêm de uma pilha de teste, não do seu ambiente. Antes da defesa, rode a DAG nova no seu ambiente pelo menos uma vez.
-- A Figura 1 do artigo ainda precisa ser trocada pela exportação do dbdiagram.io, que pede o seu login.
+- A Tabela 1 e as imagens de Airflow e DBeaver vêm da pilha isolada. No computador pessoal, a execução manual de 28/11 concluiu as seis tarefas, extraiu zero itens e preservou a marca. Use a referência do [checkpoint 06](checkpoints_olap_etl/checkpoint_06_homologacao_pc_pessoal.md) para apresentar esse caso.
+- Para finalizar a Figura 1, renderize o DBML no dbdiagram.io e insira o PNG ou uma captura legível do site.
 - A carga não é uma captura completa de mudanças. Os três limites estão no artigo e no README.
 - O agendamento diário está configurado; o acompanhamento por vários dias depende de deixar o ambiente ligado.
 

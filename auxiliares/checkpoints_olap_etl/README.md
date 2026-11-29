@@ -1,4 +1,4 @@
-# Checkpoints do Marco 18 — finalização do OLAP e ETL
+# Checkpoints de finalização do OLAP e ETL
 
 Esta pasta permite retomar o trabalho em outro computador ou por outra pessoa sem depender de memória de sessão. Cada checkpoint descreve o estado real verificado no momento em que foi escrito, não um plano.
 
@@ -12,7 +12,7 @@ Esta pasta permite retomar o trabalho em outro computador ou por outra pessoa se
 
 ## Regras desta etapa
 
-- Todo o desenvolvimento acontece em `feat/marco18-finalizacao-olap-etl`. A `main` só recebe a integração feita no checkpoint 00.
+- Todo o desenvolvimento acontece em `feat/marco18-finalizacao-olap-etl`. A integração na `main` depende da revisão do estudante.
 - `powerbi/dashboard_adventureworks.pbix`, as fontes em `auxiliares/fontes_de_edicao/powerbi/` e os materiais do Marco 17 estão congelados.
 - Testes que alteram dados usam somente bancos e volumes Docker descartáveis, com nome de projeto próprio. O banco e os volumes do ambiente real não são modificados.
 
@@ -26,8 +26,9 @@ Esta pasta permite retomar o trabalho em outro computador ou por outra pessoa se
 | 03 | [checkpoint_03_evidencias.md](checkpoint_03_evidencias.md) | Evidências reais, DBeaver e diagrama | Concluído |
 | 04 | [checkpoint_04_artigo.md](checkpoint_04_artigo.md) | Artigo e normalização institucional | Concluído |
 | 05 | [checkpoint_05_homologacao.md](checkpoint_05_homologacao.md) | Guia de estudo, regressão e homologação | Concluído |
+| 06 | [checkpoint_06_homologacao_pc_pessoal.md](checkpoint_06_homologacao_pc_pessoal.md) | Execução real no computador pessoal, revisão do artigo e matriz final | GO técnico, entrega acadêmica condicionada |
 
-Último checkpoint concluído: **05**. O desenvolvimento do Marco 18 está encerrado; o que falta depende do aluno e está em [pendencias.md](pendencias.md).
+O checkpoint mais recente é o **06**. Consulte [pendencias.md](pendencias.md) antes da revisão, integração e defesa.
 
 ## Árvore mínima
 

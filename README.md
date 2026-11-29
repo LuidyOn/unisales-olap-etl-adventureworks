@@ -20,7 +20,7 @@ AdventureWorks OLTP no PostgreSQL → staging `stg` → Star Schema em `dw` → 
 | [Auxiliares](auxiliares/README.md) | PBIP editável, DBML, evidências históricas e verificações transportáveis |
 | [Licenças do bootstrap](scripts/LICENCAS_BOOTSTRAP.txt) | Atribuições e avisos dos insumos públicos e da adaptação do preparador |
 
-`auxiliares/` é versionada e acompanha o clone, mas não participa da execução. Pode ser retirada da entrega após a edição; removê-la num commit futuro não apaga seu conteúdo do histórico público.
+`auxiliares/` é versionada e acompanha o clone, mas não participa da execução. Pode ser retirada da entrega após a edição; removê-la num commit futuro não apaga seu conteúdo do histórico do Git.
 
 ## Preparar o ambiente
 
@@ -132,11 +132,11 @@ Pare com `docker compose stop` e retome com `docker compose up -d`. Dados e logs
 
 ## Limites
 
-A carga não detecta exclusões físicas nem mudanças sem `modifieddate` atualizado, e não captura alterações cuja data seja mais de um dia anterior à marca. A última consulta de `sql/04_validation.sql` reconcilia origem e fato e mostra itens ausentes, sobrando ou com medidas diferentes. Para recuperar, zere a marca e execute a DAG: ela compara toda a origem com o DW e regrava apenas o que difere.
+A carga não detecta exclusões físicas nem mudanças sem `modifieddate` atualizado, e deixa fora as alterações com data igual ou anterior ao limite de um dia antes da marca. A última consulta de `sql/04_validation.sql` reconcilia origem e fato e mostra itens ausentes, sobrando ou com medidas diferentes. Para recuperar, zere a marca e execute a DAG: ela compara toda a origem com o DW e regrava apenas o que difere.
 
 ~~~powershell
 'UPDATE dw.etl_control SET last_successful_modified_at = NULL;' | docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d Adventureworks'
 docker compose exec -T airflow-scheduler airflow dags trigger adventureworks_sales_dw
 ~~~
 
-Dimensões são tipo 1. Tasks usam transações separadas: uma falha pode deixar gravações parciais, sem avanço da marca; reexecute a DAG inteira, sem sobrepor runs ou limpar tasks antigas durante outra carga. Os cenários ensaiados em banco descartável, incluindo data igual à marca e commit tardio, estão em [auxiliares/testes_olap_etl](auxiliares/testes_olap_etl/README.md).
+Dimensões são tipo 1. Tasks usam transações separadas: uma falha pode deixar gravações parciais, sem avanço da marca; reexecute a DAG inteira, sem sobrepor runs ou limpar tasks antigas durante outra carga. Os cenários ensaiados em banco descartável, incluindo data igual à marca e commit tardio, estão em [auxiliares/testes_olap_etl](auxiliares/testes_olap_etl/README.md). A execução manual no computador pessoal, com zero itens extraídos e validação dos dez KPIs, está no [checkpoint 06](auxiliares/checkpoints_olap_etl/checkpoint_06_homologacao_pc_pessoal.md).
