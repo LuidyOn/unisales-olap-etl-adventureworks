@@ -1,6 +1,6 @@
-# Matriz consolidada dos 22 pontos — Marco 19
+# Matriz consolidada dos 22 pontos — Marco 20
 
-Verificação de 28–29/11/2026 na branch `feat/marco18-finalizacao-olap-etl`. As classes e situações anteriores vêm da [auditoria do Marco 14](auditoria_marco14.md). O [checkpoint 06](checkpoints_olap_etl/checkpoint_06_homologacao_pc_pessoal.md) documenta o que foi testado no computador pessoal.
+Verificação de 28–29/11/2026 na branch `feat/marco18-finalizacao-olap-etl`. As classes e situações anteriores vêm da [auditoria do Marco 14](auditoria_marco14.md). O [checkpoint 06](checkpoints_olap_etl/checkpoint_06_homologacao_pc_pessoal.md) documenta o que foi testado no computador pessoal. O [checkpoint 07](checkpoints_olap_etl/checkpoint_07_refinamento_final_artigo.md) registra a revisão de contato e o formato da arguição.
 
 | Nº | Ponto (classe) | Marco 14 | Estado atual | Evidência | Ressalva |
 |---|---|---|---|---|---|
@@ -14,18 +14,18 @@ Verificação de 28–29/11/2026 na branch `feat/marco18-finalizacao-olap-etl`. 
 | 8 | Inicialização (orientação) | Comprovado para a solução adotada | Comprovado | DDL idempotente reaplicado por `prepare_staging` no PC. Controle inicial com `ON CONFLICT DO NOTHING`. | — |
 | 9 | Agendamento (exigência) | Comprovado na configuração e em duas datas | Comprovado na configuração | Cron `0 6 * * *` em `America/Sao_Paulo`, sem catchup e com próxima data nominal consultada. Houve run manual da versão atual bem-sucedida. | A agendada de 28/11 iniciou às 08:53:20, com log da versão anterior. Pontualidade às 06h da versão atual pendente. |
 | 10 | Carga incremental (exigência) | **Parcial** | Comprovado no contrato | Execução real do PC extraiu e gravou 0 linhas, sem duplicidade ou avanço da marca. Marco 18 comprovou data igual, commit tardio, falha e recuperação em isolamento. | Janela exclusiva de um dia. Exclusões, mudanças sem `modifieddate` e eventos na fronteira ou anteriores ficam fora do contrato. |
-| 11 | Star Schema; dbdiagram.io é orientação (exigência) | Comprovado estruturalmente | Comprovado no modelo | DBML, DDL e catálogo comparados. Uma fato no grão de item, quatro dimensões, 34 colunas, cinco PKs, quatro chaves únicas e quatro FKs. | Figura 1 PlantUML ainda no artigo. Navegação ao dbdiagram.io recusada pela ferramenta. |
+| 11 | Star Schema; dbdiagram.io é orientação (exigência) | Comprovado estruturalmente | Comprovado no modelo | DBML, DDL e catálogo comparados. Uma fato no grão de item, quatro dimensões, 34 colunas, cinco PKs, quatro chaves únicas e quatro FKs. | Figura 1 provisória do PlantUML. O DBML foi reconferido no Marco 20. A imagem do dbdiagram.io depende de acesso ao editor ou de envio da exportação. |
 | 12 | Dez KPIs distintos (exigência) | Comprovado | Comprovado | `sql/03_kpis.sql` executado no DW real. Dez KPIs conferidos, incluindo US$ 109.846.381,39 de receita e 38,18% de crescimento anual. | — |
-| 13 | Demonstração no DBeaver (preferência) | **Parcial** | Comprovado em teste isolado | DBeaver 26.2.5 e nove capturas autênticas do Marco 18. | No computador pessoal o portátil não abriu janela controlável. Acesso pelo controle de aplicativos recusado. SQL local conferido no `psql`. Demonstração no DBeaver pendente. |
-| 14 | Artigo no padrão institucional (exigência) | **Parcial** | Comprovado no conteúdo e na renderização | DOCX no modelo existente, 10 páginas visualmente conferidas, quatro figuras incorporadas. Guia institucional consultado. Quadro e tabelas editáveis com fonte XLSX. | Figura 1 do dbdiagram.io, leitura de autoria e conferência no Excel pendentes. Template separado não localizado neste PC. |
+| 13 | Demonstração no DBeaver (preferência) | **Parcial** | Comprovado em teste isolado | DBeaver 26.2.5 e nove capturas autênticas do Marco 18. | SQL do computador pessoal conferido no `psql`. As imagens do DBeaver são de teste isolado. A arguição será sobre o artigo e o código no GitHub. |
+| 14 | Artigo no padrão institucional (exigência) | **Parcial** | Comprovado no conteúdo e na renderização | DOCX no modelo existente, 10 páginas visualmente conferidas, quatro figuras incorporadas. Guia institucional consultado. Quadro e tabelas editáveis com fonte XLSX. | Contato corrigido com a nota ¹ preservada. Figura 1 do dbdiagram.io e revisão final do estudante pendentes. |
 | 15 | Explicar o conteúdo real (exigência) | Comprovado tecnicamente | Comprovado | Artigo, README e guia explicam a origem, parâmetros, modelo, tarefas, janela, recuperação, dificuldades, resultados e limitações. Números recalculados. | — |
 | 16 | Evidências reais (exigência) | **Parcial** | Comprovado com registros locais | Metadados e logs da execução `marco19_pc_pessoal_20261128_222827` e resultados dos três scripts no PC. O Marco 18 fornece as imagens do ambiente isolado. | Capturas gráficas novas de Airflow e DBeaver bloqueadas. |
 | 17 | Simplicidade; sem `lambda` e `yield` (orientação) | Comprovado | Comprovado | AST das três fontes Python de execução sem `lambda`, `yield` ou `yield from`. Sem mudança de código necessária na homologação. | — |
 | 18 | Comentários (orientação) | Comprovado | Comprovado | Busca de comentários em três fontes Python e seis SQLs de execução, sem comentários dispensáveis. Arquivos de licença preservados. | — |
 | 19 | Parâmetros explicáveis (orientação) | Comprovado | Comprovado | `.env.example`, configuração efetiva, limites globais e por DAG, horário nominal, separação de portas e janela documentados. | — |
-| 20 | Defesa de cerca de cinco minutos (exigência futura) | **Pendente** | Depende do estudante | Roteiro de cinco minutos no [guia](guia_estudo_defesa.md), seção 7. | Leitura, ensaio e apresentação pelo estudante. |
+| 20 | Arguição técnica (exigência) | **Pendente** | Depende do estudante | Estudo do artigo e do código no GitHub, com [guia](guia_estudo_defesa.md) de apoio. | Professor escolhe os trechos a explicar. Roteiro de cinco minutos e demonstração ao vivo ficam fora da avaliação. |
 | 21 | Autoria e compreensão (exigência) | Parcial | Depende do estudante | Guia com perguntas, referências e explicação dos arquivos reais. | Compreensão e autoria são avaliadas pelo estudante e pelo professor. |
-| 22 | Caminho percorrido verdadeiro (orientação) | Comprovado | Comprovado | Checkpoints 00–06, origem das imagens, ensaios isolados e execução real distinguidos. | — |
+| 22 | Caminho percorrido verdadeiro (orientação) | Comprovado | Comprovado | Checkpoints 00–07, origem das imagens, ensaios isolados e execução real distinguidos. | — |
 
 ## Requisitos escritos
 

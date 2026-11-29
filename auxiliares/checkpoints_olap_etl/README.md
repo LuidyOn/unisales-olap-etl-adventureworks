@@ -27,8 +27,9 @@ Esta pasta permite retomar o trabalho em outro computador ou por outra pessoa se
 | 04 | [checkpoint_04_artigo.md](checkpoint_04_artigo.md) | Artigo e normalização institucional | Concluído |
 | 05 | [checkpoint_05_homologacao.md](checkpoint_05_homologacao.md) | Guia de estudo, regressão e homologação | Concluído |
 | 06 | [checkpoint_06_homologacao_pc_pessoal.md](checkpoint_06_homologacao_pc_pessoal.md) | Execução real no computador pessoal, revisão do artigo e matriz final | GO técnico, entrega acadêmica condicionada |
+| 07 | [checkpoint_07_refinamento_final_artigo.md](checkpoint_07_refinamento_final_artigo.md) | Contato, verificação do artigo e orientação para arguição | Figura 1 pendente |
 
-O checkpoint mais recente é o **06**. Consulte [pendencias.md](pendencias.md) antes da revisão, integração e defesa.
+O checkpoint mais recente é o **07**. Consulte [pendencias.md](pendencias.md) antes da revisão, integração e defesa.
 
 ## Árvore mínima
 

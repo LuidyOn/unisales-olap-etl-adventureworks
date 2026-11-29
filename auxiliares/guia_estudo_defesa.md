@@ -1,6 +1,6 @@
 # Guia de estudo e de defesa — OLAP e ETL AdventureWorks
 
-Este guia serve para estudar o projeto e preparar a apresentação de cerca de cinco minutos. Ele é um roteiro: o estudo e o ensaio são seus, e nada aqui registra que eles já aconteceram. Leia com os arquivos abertos ao lado e explique cada parte em voz alta, com as suas palavras.
+Este guia apoia o estudo para a arguição sobre o artigo e o código no GitHub. O professor pode escolher funções, consultas, configurações ou linhas para você explicar. Leia com os arquivos abertos e explique cada parte com as suas palavras.
 
 ## 1. O trabalho em uma frase
 
@@ -114,23 +114,23 @@ Detalhes que completam a regra:
 
 Os seis primeiros dizem **quanto**; os quatro últimos dizem **como mudou e onde está concentrado**. O crescimento só compara 2024 com 2023 porque 2022 começa em maio e 2025 termina em junho. Receita não é lucro: a base não tem custos.
 
-## 7. Roteiro da defesa (cerca de cinco minutos)
+## 7. Roteiro opcional de estudo
 
-| Tempo | O que dizer | O que mostrar |
+Use a sequência de cerca de cinco minutos para revisar o encadeamento das ideias.
+
+| Tempo | O que explicar | Onde conferir |
 |---|---|---|
 | 0:00–0:30 | O problema: o banco operacional registra bem, mas responde mal a perguntas gerenciais. O objetivo: DW de vendas com carga incremental e dez indicadores | Título do artigo |
-| 0:30–1:10 | A arquitetura: origem no PostgreSQL, Airflow orquestrando, staging, DW em estrela, KPIs em SQL. Tudo em Docker | `docker compose ps` ou a seção 3.1 do artigo |
+| 0:30–1:10 | A arquitetura: origem no PostgreSQL, Airflow orquestrando, staging, DW em estrela, KPIs em SQL. Tudo em Docker | `docker-compose.yml` e seção 3.1 do artigo |
 | 1:10–1:50 | O modelo: grão de item de pedido, quatro dimensões, chaves substitutas e naturais | Figura 1 e Quadro 1 |
-| 1:50–3:20 | **A carga incremental**: seis tasks; marca; por que “maior que” não basta; janela de um dia com `EXCEPT`; validação antes de avançar a marca | Grafo no Airflow (Figura 2), Quadro 2 e log (Figura 3) |
+| 1:50–3:20 | **A carga incremental**: seis tasks; marca; por que “maior que” não basta; janela de um dia com `EXCEPT`; validação antes de avançar a marca | Figuras 2 e 3 e Quadro 2 do artigo |
 | 3:20–4:00 | As provas: Tabela 1, em especial as execuções 3, 5, 6 e 8 | Tabela 1 |
-| 4:00–4:35 | Os indicadores: quanto, como mudou e onde está concentrado | `sql/03_kpis.sql` no DBeaver ou a Tabela 2 |
+| 4:00–4:35 | Os indicadores: quanto, como mudou e onde está concentrado | `sql/03_kpis.sql` e Tabela 2 |
 | 4:35–5:00 | Os limites e o que faria depois | Seção 4.3 |
 
-Se o tempo apertar, corte os 30 segundos da arquitetura, nunca a carga incremental.
+## 8. Conferência local opcional durante o estudo
 
-## 8. Preparar a demonstração
-
-Antes do dia:
+A arguição é baseada nos arquivos do GitHub. Os passos abaixo servem para quem quiser reproduzir a conferência local durante o estudo.
 
 1. Atualize o seu ambiente com esta branch (ver `checkpoints_olap_etl/pendencias.md`).
 2. Suba os serviços e confirme que estão saudáveis:
@@ -154,7 +154,7 @@ Antes do dia:
    docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d Adventureworks -f /sql/04_validation.sql'
    ```
 
-Durante a apresentação, não altere dados da origem no ambiente real. As execuções com alterações já estão documentadas na Tabela 1 e em `capturas/olap_etl/`. Se o Docker falhar na hora, use essas capturas e o artigo: elas são reais e identificadas.
+As execuções com alterações foram feitas em ambiente isolado. Consulte a Tabela 1 e `capturas/olap_etl/` para estudá-las.
 
 ## 9. Perguntas prováveis sobre o projeto
 
