@@ -17,7 +17,8 @@ AdventureWorks OLTP no PostgreSQL → staging `stg` → Star Schema em `dw` → 
 | `docker-compose.yml`, `docker/postgres-init/` | Serviços, volumes e criação inicial do banco |
 | [Artigo em PDF](docs/artigo_olap_etl_adventureworks.pdf) e [DOCX editável](docs/artigo_olap_etl_adventureworks.docx) | Artigo OLAP/ETL com diagrama, evidências e dez indicadores |
 | [Dashboard](powerbi/dashboard_adventureworks.pbix) | Quatro páginas com modelo, visuais e dados incorporados |
-| [Modelo dimensional](docs/star_schema.dbml) e [evidências](docs/evidencias/README.md) | Star Schema e comprovação das execuções citadas no artigo |
+| [Diagrama do Star Schema](docs/evidencias/figura1_dbdiagram.png) | Modelo dimensional implementado em [SQL](sql/01_create_dw.sql) |
+| [Grafo](docs/evidencias/airflow_grafo_execucao7.png) e [log do Airflow](docs/evidencias/airflow_log_extracao_execucao7.png), [resultado no DBeaver](docs/evidencias/dbeaver_kpi09_territorios.png) | Capturas dos ensaios citados no artigo |
 | [Licenças do bootstrap](scripts/LICENCAS_BOOTSTRAP.txt) | Atribuições e avisos dos insumos públicos e da adaptação do preparador |
 
 ## Preparar o ambiente
@@ -112,17 +113,17 @@ Bruto = quantidade × preço; desconto = bruto × fração, arredondado a quatro
 
 ## Power BI e persistência
 
-Abra `powerbi/dashboard_adventureworks.pbix` diretamente no Desktop. Ele contém seis tabelas em Importação e permite visualização/edição sem PostgreSQL ou PBIP. As quatro páginas são visão executiva, evolução, produtos/categorias e territórios/clientes.
+Abra `powerbi/dashboard_adventureworks.pbix` diretamente no Desktop. Ele contém seis tabelas em Importação e permite visualização/edição sem PostgreSQL. As quatro páginas são visão executiva, evolução, produtos/categorias e territórios/clientes.
 
 Ano, grupo e tipo de cliente sincronizam entre páginas; categoria é local da página 3. O cartão KPI 07 e a sazonalidade fixam 2023/2024 e ignoram Ano, respeitando Grupo e Tipo. Participações e TOP 5 usam o universo selecionado; o ranking desempata por nome. A narrativa lateral é fixa da base completa e está identificada em todas as páginas. O histórico mensal tem a hierarquia mês/ano → data real: botão direito no ponto → Fazer drill down abre os dias desse mês; ↑ no topo do gráfico retorna, preservando os segmentadores externos. O título identifica o período. Clique comum seleciona o ponto e filtra outros visuais. Pedidos e ticket têm escalas separadas.
 
-“Limpar segmentadores” limpa os filtros dos segmentadores desta página, incluindo os gerais sincronizados. Seleções de barras são desfeitas clicando novamente nelas; o drill detalha somente o próprio gráfico, com ↑ para retornar. No modo de edição do Desktop, os botões de navegação/limpeza usam Ctrl+clique; suas ações foram testadas selecionando a opção e usando Ctrl+Enter. O aviso laranja junto ao navegador distingue edição e leitura. Os segmentadores permitem marcar múltiplos valores sem Ctrl.
+O botão “Limpar segmentadores” redefine os segmentadores da página, incluindo os gerais sincronizados. Clique novamente em uma barra para desfazer a seleção. No modo de edição do Desktop, use Ctrl+clique ou selecione o botão e pressione Ctrl+Enter para navegar ou limpar. Os segmentadores aceitam múltiplos valores sem Ctrl.
 
-O PBIX final foi salvo no Power BI Desktop 2.159.1231.0. Uma cópia idêntica foi reaberta com PostgreSQL e Airflow indisponíveis e conferida em 52 consultas DAX, além dos testes de filtros, sincronização e drill. A carga incorporada é de 26/10/2026 às 18h19 UTC.
+O PBIX foi salvo no Power BI Desktop 2.159.1231.0 com a carga incorporada de 26/10/2026 às 18h19 UTC.
 
 Para importar dados novos, faça uma cópia do PBIX, inicie o banco e use Atualizar. Parâmetros: `PostgresServidor=localhost:5433`, `PostgresBanco=Adventureworks`; informe credenciais se solicitado. Confira seis tabelas, quatro páginas e indicadores antes de salvar. Nenhuma atualização é necessária para abrir a entrega.
 
-Pare com `docker compose stop` e retome com `docker compose up -d`. Dados e logs persistem em `unisales-etl_postgres-db-volume` e `unisales-etl_airflow-logs`. Preserve os volumes. A operação e a entrega não dependem de diretórios auxiliares externos.
+Pare com `docker compose stop` e retome com `docker compose up -d`. Dados e logs persistem em `unisales-etl_postgres-db-volume` e `unisales-etl_airflow-logs`. Preserve os volumes.
 
 ## Limites
 
@@ -133,4 +134,4 @@ A carga não detecta exclusões físicas nem mudanças sem `modifieddate` atuali
 docker compose exec -T airflow-scheduler airflow dags trigger adventureworks_sales_dw
 ~~~
 
-Dimensões são tipo 1. Tasks usam transações separadas: uma falha pode deixar gravações parciais, sem avanço da marca; reexecute a DAG inteira, sem sobrepor runs ou limpar tasks antigas durante outra carga. Os [registros de execução](docs/evidencias/README.md) incluem os ensaios em base descartável e a homologação local com zero itens extraídos e conferência dos dez KPIs.
+Dimensões são tipo 1. Tasks usam transações separadas: uma falha pode deixar gravações parciais, sem avanço da marca; reexecute a DAG inteira, sem sobrepor runs ou limpar tasks antigas durante outra carga.
