@@ -15,12 +15,10 @@ AdventureWorks OLTP no PostgreSQL → staging `stg` → Star Schema em `dw` → 
 | `scripts/prepare_adventureworks.py` | Download e preparação inicial da origem |
 | `scripts/configure_airflow_connection.py` | Cadastro da conexão usada pela DAG |
 | `docker-compose.yml`, `docker/postgres-init/` | Serviços, volumes e criação inicial do banco |
-| [Artigo OLAP/ETL](docs/artigo_olap_etl_adventureworks.docx) | Artigo editável com diagrama e evidências incorporados |
+| [Artigo em PDF](docs/artigo_olap_etl_adventureworks.pdf) e [DOCX editável](docs/artigo_olap_etl_adventureworks.docx) | Artigo OLAP/ETL com diagrama, evidências e dez indicadores |
 | [Dashboard](powerbi/dashboard_adventureworks.pbix) | Quatro páginas com modelo, visuais e dados incorporados |
-| [Auxiliares](auxiliares/README.md) | PBIP editável, DBML, evidências históricas e verificações transportáveis |
+| [Modelo dimensional](docs/star_schema.dbml) e [evidências](docs/evidencias/README.md) | Star Schema e comprovação das execuções citadas no artigo |
 | [Licenças do bootstrap](scripts/LICENCAS_BOOTSTRAP.txt) | Atribuições e avisos dos insumos públicos e da adaptação do preparador |
-
-`auxiliares/` é versionada e acompanha o clone, mas não participa da execução. Pode ser retirada da entrega após a edição; removê-la num commit futuro não apaga seu conteúdo do histórico do Git.
 
 ## Preparar o ambiente
 
@@ -63,7 +61,7 @@ docker compose run --rm --no-deps --entrypoint python airflow-init /opt/airflow/
 docker compose exec -T postgres sh -c 'cd /data/adventureworks && psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d Adventureworks -f install.sql'
 ~~~
 
-O [pacote Microsoft](https://github.com/microsoft/sql-server-samples/releases/tag/adventureworks) fornece 69 CSVs para o bootstrap OLTP. O [instalador PostgreSQL fixado](https://github.com/lorint/AdventureWorks-for-Postgres/blob/b474991f0df1c4bf55ca4735eb0254ca0709eed2/install.sql) carrega 68 tabelas e não usa `AWBuildVersion.csv`. O preparador confere SHA-256 do ZIP e do instalador e adapta 15 CSVs; constantes e URLs ficam no próprio script, sem depender de auxiliares. O inventário completo está em [dados_bootstrap.json](auxiliares/dados_bootstrap.json).
+O [pacote Microsoft](https://github.com/microsoft/sql-server-samples/releases/tag/adventureworks) fornece 69 CSVs para o bootstrap OLTP. O [instalador PostgreSQL fixado](https://github.com/lorint/AdventureWorks-for-Postgres/blob/b474991f0df1c4bf55ca4735eb0254ca0709eed2/install.sql) carrega 68 tabelas e não usa `AWBuildVersion.csv`. O preparador confere SHA-256 do ZIP e do instalador e adapta 15 CSVs; constantes e URLs estão no [script de preparação](scripts/prepare_adventureworks.py).
 
 Os downloads ficam em `data/adventureworks`, fora do Git. Não repita o instalador sobre uma origem existente. Computadores novos precisam de internet para baixar imagens e insumos públicos, sem depender dos CSVs desta máquina. Se usar Python local e houver erro de certificados, utilize o comando Docker acima, mantendo a verificação TLS ativa.
 
@@ -120,11 +118,7 @@ Ano, grupo e tipo de cliente sincronizam entre páginas; categoria é local da p
 
 “Limpar segmentadores” limpa os filtros dos segmentadores desta página, incluindo os gerais sincronizados. Seleções de barras são desfeitas clicando novamente nelas; o drill detalha somente o próprio gráfico, com ↑ para retornar. No modo de edição do Desktop, os botões de navegação/limpeza usam Ctrl+clique; suas ações foram testadas selecionando a opção e usando Ctrl+Enter. O aviso laranja junto ao navegador distingue edição e leitura. Os segmentadores permitem marcar múltiplos valores sem Ctrl.
 
-O [Marco 15](auxiliares/auditoria_marco15.md) registra auditoria dos dez KPIs, 338 comparações SQL/DAX, testes reais e cinco capturas finais. O PBIX foi salvo pelo Desktop 2.159.883.0 e reaberto numa cópia idêntica com os serviços do projeto parados, sem atualizar dados. A carga incorporada preservada é de 26/10/2026 18:19 UTC; a data no cartão não consulta o servidor ao vivo. A entrega ao AVA é o PBIX com dados, não o PBIP editável.
-
-O [Marco 16 v2.0](auxiliares/auditoria_marco16.md) corrige o drill mensal/diário, renova os quatro fundos e registra 321 comparações numéricas DAX, os testes reais de interação e a reabertura offline de uma cópia idêntica. As 16 medidas anteriores foram preservadas; foi acrescentado um título dinâmico de navegação. As fontes PBIP e os SVGs estão versionados em `auxiliares/`. A revisão estética e a publicação deste marco aguardam o usuário.
-
-O [Marco 17](auxiliares/auditoria_marco17.md) redesenha as quatro páginas em 1600 × 900 com hierarquia editorial: receita dominante na abertura, crescimento da receita ao lado da queda do ticket, protagonismo de Bikes e contraste entre Loja e Pessoa. As 17 medidas anteriores foram preservadas e seis medidas auxiliares de apresentação foram acrescentadas, sem substituir os dez KPIs. O PBIX foi salvo pelo Desktop 2.159.1231.0 e uma cópia idêntica foi reaberta com PostgreSQL e Airflow indisponíveis: 52 consultas DAX e 572 valores numéricos sem divergências, além dos testes de filtros, sincronização e drill. A avaliação estética final e a publicação deste marco cabem ao usuário.
+O PBIX final foi salvo no Power BI Desktop 2.159.1231.0. Uma cópia idêntica foi reaberta com PostgreSQL e Airflow indisponíveis e conferida em 52 consultas DAX, além dos testes de filtros, sincronização e drill. A carga incorporada é de 26/10/2026 às 18h19 UTC.
 
 Para importar dados novos, faça uma cópia do PBIX, inicie o banco e use Atualizar. Parâmetros: `PostgresServidor=localhost:5433`, `PostgresBanco=Adventureworks`; informe credenciais se solicitado. Confira seis tabelas, quatro páginas e indicadores antes de salvar. Nenhuma atualização é necessária para abrir a entrega.
 
@@ -139,4 +133,4 @@ A carga não detecta exclusões físicas nem mudanças sem `modifieddate` atuali
 docker compose exec -T airflow-scheduler airflow dags trigger adventureworks_sales_dw
 ~~~
 
-Dimensões são tipo 1. Tasks usam transações separadas: uma falha pode deixar gravações parciais, sem avanço da marca; reexecute a DAG inteira, sem sobrepor runs ou limpar tasks antigas durante outra carga. Os cenários ensaiados em banco descartável, incluindo data igual à marca e commit tardio, estão em [auxiliares/testes_olap_etl](auxiliares/testes_olap_etl/README.md). A execução manual no computador pessoal, com zero itens extraídos e validação dos dez KPIs, está no [checkpoint 06](auxiliares/checkpoints_olap_etl/checkpoint_06_homologacao_pc_pessoal.md).
+Dimensões são tipo 1. Tasks usam transações separadas: uma falha pode deixar gravações parciais, sem avanço da marca; reexecute a DAG inteira, sem sobrepor runs ou limpar tasks antigas durante outra carga. Os [registros de execução](docs/evidencias/README.md) incluem os ensaios em base descartável e a homologação local com zero itens extraídos e conferência dos dez KPIs.
